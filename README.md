@@ -15,7 +15,12 @@ docs/       计划书骨架、痛点分析、研究资料、早期纯前端 demo
 
 ## 行业语料库
 
-首页下拉框里的行业来自 `data/industries.json`，每个行业带一份中西/中葡术语对照。新增行业只需在 `industries.json` 的 `industries` 数组里加一项（`id`、`zh`、`es`、`pt`、`terms`），然后执行 `cp data/industries.json public/industries.json`，前端下拉框会自动出现新选项。
+新增行业要改**两个地方**，缺一不可：
+
+1. `data/industries.json` 的 `industries` 数组里加一项（`id`、`zh`、`es`、`pt`、`terms`），这是识别和提示词用的语料。
+2. `public/index.html` 里搜 `id='ind'`，在 `<select>` 中加一个 `<option value="行业名">行业名</option>`，两处行业名必须完全一致——后端靠中文名匹配。
+
+然后执行 `cp data/industries.json public/industries.json`（浏览器里补读用）。只改第 1 处时，本地双击打开页面看不到新行业；只改第 2 处时，识别不到该行业术语。
 
 当前 11 个行业：工业配件、消费电子、汽车与摩托车配件、新能源（光伏与储能）、家居与家具、纺织服装与鞋、食品与农产品、医疗器械与耗材、安防与监控、五金建材、玩具与礼品。
 

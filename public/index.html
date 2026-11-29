@@ -85,7 +85,7 @@ mark{background:#F5A62333;color:var(--la);border-radius:4px;padding:0 3px;cursor
 <div class='panel'>
 <textarea id='src' placeholder='在此粘贴西语邮件或 WhatsApp 消息…'></textarea>
 <div class='row'>
-<div>行业：<select id='ind'><option value="工业配件">工业配件</option><option value="消费电子">消费电子</option></select> <button class='ghost' id='sample' type='button'>填入示例</button></div>
+<div>行业：<select id='ind'><option value="工业配件">工业配件</option><option value="消费电子">消费电子</option><option value="汽车与摩托车配件">汽车与摩托车配件</option><option value="新能源（光伏与储能）">新能源（光伏与储能）</option><option value="家居与家具">家居与家具</option><option value="纺织服装与鞋">纺织服装与鞋</option><option value="食品与农产品">食品与农产品</option><option value="医疗器械与耗材">医疗器械与耗材</option><option value="安防与监控">安防与监控</option><option value="五金建材">五金建材</option><option value="玩具与礼品">玩具与礼品</option></select> <button class='ghost' id='sample' type='button'>填入示例</button></div>
 <button id='go' type='button'>分析 →</button>
 </div>
 </div>
@@ -466,7 +466,7 @@ document.getElementById('back2').onclick=()=>show(2);
 document.getElementById('again').onclick=()=>{document.getElementById('src').value='';show(1)};
 document.getElementById('copyCons').onclick=e=>copyText(consText(),e.target);
 
-// 行业下拉框：从 industries.json 读取，新增行业只需改数据文件
+// 行业下拉框：HTML 里已写死一份，这里再从 industries.json 补上缺的（两边都改最稳）
 (async function loadIndustries(){
   try{
     const r=await fetch('industries.json');if(!r.ok)return;
@@ -475,9 +475,10 @@ document.getElementById('copyCons').onclick=e=>copyText(consText(),e.target);
     if(!list.length)return;
     const sel=document.getElementById('ind');
     const keep=sel.value;
-    sel.innerHTML=list.map(x=>'<option value="'+esc(x.zh)+'">'+esc(x.zh)+'</option>').join('');
-    if(list.some(x=>x.zh===keep))sel.value=keep;
-  }catch(e){/* 读取失败时保留写死的两个选项 */}
+    const have=new Set(Array.from(sel.options).map(o=>o.value));
+    for(const x of list) if(!have.has(x.zh)) sel.appendChild(new Option(x.zh,x.zh));
+    if(Array.from(sel.options).some(o=>o.value===keep))sel.value=keep;
+  }catch(e){/* 本地双击打开时读不到 json，保留 HTML 里写死的选项 */}
 })();
 </script>
 </body>
