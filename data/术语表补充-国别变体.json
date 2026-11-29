@@ -1,0 +1,9 @@
+{
+ "source": "ASALE《美洲词典》(https://www.asale.org/damer/) 词条 aguacate / palta / choclo / elote / pila；NAL 农业叙词表 avocados (https://lod.nal.usda.gov/nalt/en/page/14240)。国别缩写沿用 ASALE：Mx墨西哥 Gu危地马拉 Ho洪都拉斯 ES萨尔瓦多 Ni尼加拉瓜 CR哥斯达黎加 Pa巴拿马 Cu古巴 RD多米尼加 PR波多黎各 Ve委内瑞拉 Py巴拉圭 Ec厄瓜多尔 Pe秘鲁 Bo玻利维亚 Ch智利 Ar阿根廷 Ur乌拉圭 Co哥伦比亚。待母语者复核。",
+ "variants": [
+  {"zh": "鳄梨（牛油果）", "cat": "农业", "forms": [{"w": "aguacate", "where": ["Mx","Gu","Ho","ES","Ni","CR","Pa","Cu","RD","PR","Ve","Py"]}, {"w": "palta", "where": ["Gu","Ec","Pe","Bo","Ch","Ar","Ur"]}], "note": "同一水果两种叫法，写给智利、秘鲁、阿根廷客户用 palta，写给墨西哥客户用 aguacate。palta 在秘鲁口语另有“错误、羞耻”义，在智利口语另有“淤青”义，注意语境。"},
+  {"zh": "玉米（带粒的玉米棒）", "cat": "农业", "forms": [{"w": "elote", "where": ["Mx","Gu","Ho","ES","Ni","CR","Ec"]}, {"w": "choclo", "where": ["Co(部分地区)","Ec","Pe","Bo","Ch","Py","Ar","Ur"]}], "note": "墨西哥说 elote，安第斯和南锥体说 choclo。choclo 在阿根廷口语还有“又长又沉闷的东西”义，在乌拉圭有“夸大的说法”义，仅限口语。"},
+  {"zh": "电池", "cat": "消费电子", "forms": [{"w": "batería", "where": ["通用，建议默认"]}, {"w": "pila", "where": ["标准西语中也指干电池"]}], "note": "ASALE 美洲词典中 pila 列出的多是地区口语义：Gu/Ni/Ch/Py/Ar 指“精力”，Cu东部/Ve/Bo 指“水龙头”，Pe 指“尿”，RD 指“粪便”，ES 指“妓女”等。词典该条没有列出电池义，电池义属标准西语，需母语者确认各国习惯。建议报价单中默认写 batería 或 batería seca，避免单独使用 pila，尤其是对秘鲁、萨尔瓦多客户。"}
+ ],
+ "todo": ["螺栓：perno / tornillo 各国分工", "卡车、挖掘机等机械名称国别对照", "建议用 ASALE 逐词核对后再并入主术语表"]
+}

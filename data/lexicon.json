@@ -1,0 +1,767 @@
+{
+ "source": "南美贸易沟通用语与语气识别.md（团队整理，待母语者复核）",
+ "entries": [
+  {
+   "phrase": "Buenos días / Buenas tardes",
+   "variants": [
+    "Buenos días",
+    "Buenas tardes"
+   ],
+   "region": "拉美通用",
+   "zh": "早上好 / 下午好",
+   "function": "礼貌开场",
+   "hint": "进入议题前的常见问候"
+  },
+  {
+   "phrase": "Mucho gusto",
+   "variants": [
+    "Mucho gusto"
+   ],
+   "region": "拉美通用",
+   "zh": "很高兴认识您",
+   "function": "友好、正式",
+   "hint": "常用于初次会面"
+  },
+  {
+   "phrase": "Gracias por su tiempo",
+   "variants": [
+    "Gracias por su tiempo"
+   ],
+   "region": "拉美通用",
+   "zh": "感谢您抽出时间",
+   "function": "尊重、感谢",
+   "hint": "常用于会谈结束"
+  },
+  {
+   "phrase": "Disculpe",
+   "variants": [
+    "Disculpe"
+   ],
+   "region": "拉美通用",
+   "zh": "不好意思 / 请问",
+   "function": "礼貌打断、引起注意或道歉",
+   "hint": "比 disculpa 正式"
+  },
+  {
+   "phrase": "¿Sería posible…?",
+   "variants": [
+    "Sería posible"
+   ],
+   "region": "拉美通用",
+   "zh": "是否可以……？",
+   "function": "委婉请求",
+   "hint": "不代表对方一定答应"
+  },
+  {
+   "phrase": "¿Podría…?",
+   "variants": [
+    "Podría"
+   ],
+   "region": "拉美通用",
+   "zh": "您能否……？",
+   "function": "礼貌请求",
+   "hint": "常见于邮件和正式沟通"
+  },
+  {
+   "phrase": "Le agradecería si…",
+   "variants": [
+    "Le agradecería si"
+   ],
+   "region": "拉美通用",
+   "zh": "如能……我将不胜感激",
+   "function": "正式请求",
+   "hint": "带有期待，但还不是承诺"
+  },
+  {
+   "phrase": "Por supuesto",
+   "variants": [
+    "Por supuesto"
+   ],
+   "region": "拉美通用",
+   "zh": "当然",
+   "function": "明确、积极回应",
+   "hint": "仍需核对具体事项"
+  },
+  {
+   "phrase": "Claro",
+   "variants": [
+    "Claro"
+   ],
+   "region": "拉美通用",
+   "zh": "好 / 当然 / 明白",
+   "function": "肯定或表示听懂",
+   "hint": "不一定等于正式同意"
+  },
+  {
+   "phrase": "De acuerdo",
+   "variants": [
+    "De acuerdo"
+   ],
+   "region": "拉美通用",
+   "zh": "同意 / 好的",
+   "function": "接受某项提议或安排",
+   "hint": "确认同意范围和条件"
+  },
+  {
+   "phrase": "Entendido",
+   "variants": [
+    "Entendido"
+   ],
+   "region": "拉美通用",
+   "zh": "明白了",
+   "function": "收到并理解信息",
+   "hint": "不代表赞同"
+  },
+  {
+   "phrase": "Perfecto",
+   "variants": [
+    "Perfecto"
+   ],
+   "region": "拉美通用",
+   "zh": "很好 / 没问题",
+   "function": "积极回应、推进对话",
+   "hint": "有时只是“收到”，需确认承诺项"
+  },
+  {
+   "phrase": "Me parece bien",
+   "variants": [
+    "Me parece bien"
+   ],
+   "region": "拉美通用",
+   "zh": "我觉得可以",
+   "function": "初步认可",
+   "hint": "应确认是否接受价格、数量和交期"
+  },
+  {
+   "phrase": "Está bien",
+   "variants": [
+    "Está bien"
+   ],
+   "region": "拉美通用",
+   "zh": "好吧 / 可以",
+   "function": "接受，也可能勉强接受或结束话题",
+   "hint": "语调和上下文很关键"
+  },
+  {
+   "phrase": "Bueno…",
+   "variants": [
+    "Bueno"
+   ],
+   "region": "拉美通用",
+   "zh": "好吧 / 那么……",
+   "function": "转折、迟疑、让步或结束话题",
+   "hint": "看后续内容判断"
+  },
+  {
+   "phrase": "A ver…",
+   "variants": [
+    "A ver"
+   ],
+   "region": "拉美通用",
+   "zh": "我看看 / 让我们看看",
+   "function": "思考、评估、引出说明",
+   "hint": "不一定表示不耐烦"
+  },
+  {
+   "phrase": "Déjeme revisarlo",
+   "variants": [
+    "Déjeme revisarlo"
+   ],
+   "region": "拉美通用",
+   "zh": "请让我核实一下",
+   "function": "暂不承诺、需要确认",
+   "hint": "标记为待核实，而非拒绝"
+  },
+  {
+   "phrase": "Lo revisamos / Lo vemos",
+   "variants": [
+    "Lo revisamos",
+    "Lo vemos"
+   ],
+   "region": "拉美通用",
+   "zh": "我们再核实 / 再看看",
+   "function": "暂缓、内部评估",
+   "hint": "追问负责人和回复时间"
+  },
+  {
+   "phrase": "Puede ser",
+   "variants": [
+    "Puede ser"
+   ],
+   "region": "拉美通用",
+   "zh": "有可能 / 也行",
+   "function": "不确定、留有余地",
+   "hint": "不是明确同意"
+  },
+  {
+   "phrase": "Quizás / Tal vez",
+   "variants": [
+    "Quizás",
+    "Tal vez"
+   ],
+   "region": "拉美通用",
+   "zh": "也许",
+   "function": "保留、试探",
+   "hint": "尚未决定"
+  },
+  {
+   "phrase": "En principio",
+   "variants": [
+    "En principio"
+   ],
+   "region": "拉美通用",
+   "zh": "原则上 / 目前看来",
+   "function": "有条件的初步认可",
+   "hint": "可能有后续条件"
+  },
+  {
+   "phrase": "Por ahora / De momento",
+   "variants": [
+    "Por ahora",
+    "De momento"
+   ],
+   "region": "拉美通用",
+   "zh": "目前 / 暂时",
+   "function": "当前状态或暂缓",
+   "hint": "可能随情况变化"
+  },
+  {
+   "phrase": "Estamos evaluando",
+   "variants": [
+    "Estamos evaluando"
+   ],
+   "region": "拉美通用",
+   "zh": "我们正在评估",
+   "function": "尚未决定",
+   "hint": "可询问决定时间"
+  },
+  {
+   "phrase": "Tenemos que consultarlo internamente",
+   "variants": [
+    "Tenemos que consultarlo internamente"
+   ],
+   "region": "拉美通用",
+   "zh": "我们需要内部商议",
+   "function": "需要审批或意见",
+   "hint": "尚未构成承诺"
+  },
+  {
+   "phrase": "No lo veo claro",
+   "variants": [
+    "No lo veo claro"
+   ],
+   "region": "拉美通用",
+   "zh": "我觉得不太清楚 / 不太看好",
+   "function": "疑虑、反对倾向",
+   "hint": "追问具体顾虑"
+  },
+  {
+   "phrase": "Me preocupa…",
+   "variants": [
+    "Me preocupa"
+   ],
+   "region": "拉美通用",
+   "zh": "我担心……",
+   "function": "提出风险",
+   "hint": "把后续内容提取为待解决事项"
+  },
+  {
+   "phrase": "No sería conveniente",
+   "variants": [
+    "No sería conveniente"
+   ],
+   "region": "拉美通用",
+   "zh": "这样可能不合适",
+   "function": "委婉反对",
+   "hint": "不一定是最终拒绝"
+  },
+  {
+   "phrase": "No nos resulta posible",
+   "variants": [
+    "No nos resulta posible"
+   ],
+   "region": "拉美通用",
+   "zh": "我们目前无法做到",
+   "function": "礼貌拒绝或能力限制",
+   "hint": "可询问替代方案"
+  },
+  {
+   "phrase": "Lamentablemente",
+   "variants": [
+    "Lamentablemente"
+   ],
+   "region": "拉美通用",
+   "zh": "很遗憾",
+   "function": "负面消息前的缓和",
+   "hint": "后面常接限制或拒绝"
+  },
+  {
+   "phrase": "Por el momento no",
+   "variants": [
+    "Por el momento no"
+   ],
+   "region": "拉美通用",
+   "zh": "目前不行",
+   "function": "暂时拒绝",
+   "hint": "“目前”保留将来可能性"
+  },
+  {
+   "phrase": "No podemos aceptar esas condiciones",
+   "variants": [
+    "No podemos aceptar esas condiciones"
+   ],
+   "region": "拉美通用",
+   "zh": "我们无法接受这些条件",
+   "function": "明确拒绝当前条款",
+   "hint": "拒绝对象是当前条件，可继续协商"
+  },
+  {
+   "phrase": "¿Cuál sería su mejor precio?",
+   "variants": [
+    "Cuál sería su mejor precio"
+   ],
+   "region": "拉美通用",
+   "zh": "您能给出的最好价格是多少？",
+   "function": "议价、探底价",
+   "hint": "谈判信号，不等于不满意产品"
+  },
+  {
+   "phrase": "¿Hay margen para negociar?",
+   "variants": [
+    "Hay margen para negociar"
+   ],
+   "region": "拉美通用",
+   "zh": "还有协商空间吗？",
+   "function": "探测价格或条款弹性",
+   "hint": "关注后续交换条件"
+  },
+  {
+   "phrase": "Es un poco elevado",
+   "variants": [
+    "Es un poco elevado"
+   ],
+   "region": "拉美通用",
+   "zh": "有点高",
+   "function": "委婉压价或预算担忧",
+   "hint": "可询问目标价格"
+  },
+  {
+   "phrase": "Está fuera de nuestro presupuesto",
+   "variants": [
+    "Está fuera de nuestro presupuesto"
+   ],
+   "region": "拉美通用",
+   "zh": "超出我们的预算",
+   "function": "预算限制或议价理由",
+   "hint": "询问预算区间或配置调整空间"
+  },
+  {
+   "phrase": "Sujeto a aprobación",
+   "variants": [
+    "Sujeto a aprobación"
+   ],
+   "region": "拉美通用",
+   "zh": "需经批准",
+   "function": "尚未最终确认",
+   "hint": "标记审批依赖"
+  },
+  {
+   "phrase": "Confirmado / Aprobado",
+   "variants": [
+    "Confirmado",
+    "Aprobado"
+   ],
+   "region": "拉美通用",
+   "zh": "已确认 / 已批准",
+   "function": "明确确认或审批",
+   "hint": "确认对象、版本、数量和日期"
+  },
+  {
+   "phrase": "Queda pendiente…",
+   "variants": [
+    "Queda pendiente"
+   ],
+   "region": "拉美通用",
+   "zh": "……仍待处理",
+   "function": "提示未完成事项",
+   "hint": "可转成跟进任务"
+  },
+  {
+   "phrase": "A la brevedad / cuanto antes",
+   "variants": [
+    "A la brevedad",
+    "cuanto antes"
+   ],
+   "region": "拉美通用",
+   "zh": "尽快",
+   "function": "有时间压力",
+   "hint": "“尽快”无固定期限，应问具体日期"
+  },
+  {
+   "phrase": "Cuando pueda",
+   "variants": [
+    "Cuando pueda"
+   ],
+   "region": "拉美通用",
+   "zh": "您方便时",
+   "function": "礼貌、不强催",
+   "hint": "通常不表示紧急"
+  },
+  {
+   "phrase": "Seguimos en contacto",
+   "variants": [
+    "Seguimos en contacto"
+   ],
+   "region": "拉美通用",
+   "zh": "我们保持联系",
+   "function": "友好收尾",
+   "hint": "不是具体行动承诺"
+  },
+  {
+   "phrase": "che",
+   "variants": [
+    "che"
+   ],
+   "region": "阿根廷、乌拉圭",
+   "zh": "欸、朋友、引起注意",
+   "function": "地区口语",
+   "hint": "亲切随意；不一定是不礼貌，但首次商务沟通偏熟络"
+  },
+  {
+   "phrase": "dale",
+   "variants": [
+    "dale"
+   ],
+   "region": "阿根廷、乌拉圭",
+   "zh": "好、行、来吧",
+   "function": "地区口语",
+   "hint": "同意、鼓励推进，也可能是催促；确认具体事项"
+  },
+  {
+   "phrase": "buenísimo",
+   "variants": [
+    "buenísimo"
+   ],
+   "region": "阿根廷、乌拉圭",
+   "zh": "太好了",
+   "function": "地区口语",
+   "hint": "热情肯定，不必然构成正式订单确认"
+  },
+  {
+   "phrase": "bárbaro",
+   "variants": [
+    "bárbaro"
+   ],
+   "region": "阿根廷、乌拉圭",
+   "zh": "很棒、不错",
+   "function": "地区口语",
+   "hint": "积极、口语化"
+  },
+  {
+   "phrase": "¿viste?",
+   "variants": [
+    "viste"
+   ],
+   "region": "阿根廷、乌拉圭",
+   "zh": "你看 / 你知道吧",
+   "function": "地区口语",
+   "hint": "寻求共识或强调，常是口头习惯"
+  },
+  {
+   "phrase": "vos tenés / querés / podés",
+   "variants": [
+    "vos tenés",
+    "querés",
+    "podés"
+   ],
+   "region": "阿根廷、乌拉圭、巴拉圭等",
+   "zh": "你有 / 想要 / 可以",
+   "function": "地区口语",
+   "hint": "voseo（vos 的动词形式）是地方用法，本身不代表不尊重"
+  },
+  {
+   "phrase": "boludo/a",
+   "variants": [
+    "boludo",
+    "a"
+   ],
+   "region": "阿根廷、乌拉圭等",
+   "zh": "哥们；也可作侮辱语",
+   "function": "地区口语",
+   "hint": "熟人间可亲昵打趣，对陌生人可能冒犯，须结合关系和语调"
+  },
+  {
+   "phrase": "po",
+   "variants": [
+    "po"
+   ],
+   "region": "智利",
+   "zh": "句尾语气词，近似“啊、嘛”",
+   "function": "地区口语",
+   "hint": "如 sí, po（对啊）；通常是口语习惯"
+  },
+  {
+   "phrase": "cachai?",
+   "variants": [
+    "cachai"
+   ],
+   "region": "智利",
+   "zh": "明白吗？懂吧？",
+   "function": "地区口语",
+   "hint": "确认对方理解、拉近距离；很口语"
+  },
+  {
+   "phrase": "ya",
+   "variants": [
+    "ya"
+   ],
+   "region": "智利",
+   "zh": "好、知道了",
+   "function": "地区口语",
+   "hint": "接受、催促或结束话题；短促语调有时显得不耐烦"
+  },
+  {
+   "phrase": "al tiro",
+   "variants": [
+    "al tiro"
+   ],
+   "region": "智利",
+   "zh": "马上、立刻",
+   "function": "地区口语",
+   "hint": "快速承诺或催促；应确认具体时间"
+  },
+  {
+   "phrase": "bacán",
+   "variants": [
+    "bacán"
+   ],
+   "region": "智利",
+   "zh": "很棒",
+   "function": "地区口语",
+   "hint": "轻松、积极，非正式"
+  },
+  {
+   "phrase": "weón / huevón",
+   "variants": [
+    "weón",
+    "huevón"
+   ],
+   "region": "智利",
+   "zh": "朋友、家伙；也可侮辱",
+   "function": "地区口语",
+   "hint": "语气跨度很大，属于高风险粗俗口语"
+  },
+  {
+   "phrase": "pe / pues",
+   "variants": [
+    "pe",
+    "pues"
+   ],
+   "region": "秘鲁",
+   "zh": "句尾语气词",
+   "function": "地区口语",
+   "hint": "强调或口语收尾；不宜单独判定情绪"
+  },
+  {
+   "phrase": "causa",
+   "variants": [
+    "causa"
+   ],
+   "region": "秘鲁",
+   "zh": "朋友、哥们",
+   "function": "地区口语",
+   "hint": "亲切熟络，非正式"
+  },
+  {
+   "phrase": "chévere",
+   "variants": [
+    "chévere"
+   ],
+   "region": "秘鲁",
+   "zh": "很好、不错",
+   "function": "地区口语",
+   "hint": "积极肯定，但不是订单确认"
+  },
+  {
+   "phrase": "parce / parcero",
+   "variants": [
+    "parce",
+    "parcero"
+   ],
+   "region": "哥伦比亚",
+   "zh": "朋友、哥们",
+   "function": "地区口语",
+   "hint": "亲近、非正式，不适合作首次称呼"
+  },
+  {
+   "phrase": "listo",
+   "variants": [
+    "listo"
+   ],
+   "region": "哥伦比亚",
+   "zh": "好、准备好了",
+   "function": "地区口语",
+   "hint": "表示理解、接受下一步或已准备；确认具体动作"
+  },
+  {
+   "phrase": "de una",
+   "variants": [
+    "de una"
+   ],
+   "region": "哥伦比亚",
+   "zh": "马上、当然",
+   "function": "地区口语",
+   "hint": "热情接受或快速推进；确认时限"
+  },
+  {
+   "phrase": "qué pena",
+   "variants": [
+    "qué pena"
+   ],
+   "region": "哥伦比亚",
+   "zh": "不好意思 / 真遗憾",
+   "function": "地区口语",
+   "hint": "道歉或表达不便，依上下文而变"
+  },
+  {
+   "phrase": "con mucho gusto",
+   "variants": [
+    "con mucho gusto"
+   ],
+   "region": "哥伦比亚",
+   "zh": "很乐意",
+   "function": "地区口语",
+   "hint": "友善回应请求，不保证事情已完成"
+  },
+  {
+   "phrase": "chamo/chama",
+   "variants": [
+    "chamo",
+    "chama"
+   ],
+   "region": "委内瑞拉",
+   "zh": "朋友、年轻人",
+   "function": "地区口语",
+   "hint": "亲切随意，正式商务场景慎用"
+  },
+  {
+   "phrase": "chévere / fino",
+   "variants": [
+    "chévere",
+    "fino"
+   ],
+   "region": "委内瑞拉",
+   "zh": "不错 / 很好",
+   "function": "地区口语",
+   "hint": "积极肯定，仍须确认具体条件"
+  },
+  {
+   "phrase": "ñaño/ñaña",
+   "variants": [
+    "ñaño",
+    "ñaña"
+   ],
+   "region": "厄瓜多尔、玻利维亚等",
+   "zh": "兄弟/姐妹、亲近称呼",
+   "function": "地区口语",
+   "hint": "亲切熟络，含义随地区变化"
+  },
+  {
+   "phrase": "jopara",
+   "variants": [
+    "jopara"
+   ],
+   "region": "巴拉圭",
+   "zh": "西班牙语与瓜拉尼语混用",
+   "function": "地区口语",
+   "hint": "需要支持混合语种，不能简单当作西语错误"
+  },
+  {
+   "phrase": "tudo bem? / beleza?",
+   "variants": [
+    "tudo bem",
+    "beleza"
+   ],
+   "region": "巴西",
+   "zh": "一切好吗？/ 好吗？",
+   "function": "地区口语",
+   "hint": "葡萄牙语寒暄；巴西语料应单独处理"
+  }
+ ],
+ "labels": [
+  {
+   "label": "积极接受",
+   "clues": [
+    "de acuerdo",
+    "por supuesto",
+    "perfecto",
+    "listo"
+   ],
+   "advice": "对方积极回应；请确认接受的是哪些具体条款"
+  },
+  {
+   "label": "初步认可",
+   "clues": [
+    "me parece bien",
+    "en principio",
+    "puede ser"
+   ],
+   "advice": "对方倾向认可，但仍可能有条件或未最终确认"
+  },
+  {
+   "label": "保留或犹豫",
+   "clues": [
+    "quizás",
+    "tal vez",
+    "no estoy seguro",
+    "lo revisamos"
+   ],
+   "advice": "对方尚未明确决定；建议询问所需信息和回复时间"
+  },
+  {
+   "label": "委婉反对",
+   "clues": [
+    "lo veo complicado",
+    "no sería conveniente",
+    "no lo veo claro"
+   ],
+   "advice": "对方表达顾虑或阻力；建议追问原因"
+  },
+  {
+   "label": "明确拒绝",
+   "clues": [
+    "no podemos aceptar",
+    "no es posible",
+    "rechazamos"
+   ],
+   "advice": "对方拒绝当前方案；识别拒绝范围及替代空间"
+  },
+  {
+   "label": "议价",
+   "clues": [
+    "está elevado",
+    "mejor precio",
+    "margen para negociar"
+   ],
+   "advice": "对方探讨价格弹性；不等于关系紧张"
+  },
+  {
+   "label": "催办",
+   "clues": [
+    "a la brevedad",
+    "seguimos a la espera",
+    "cuanto antes"
+   ],
+   "advice": "存在时间压力；期限不明确时询问具体日期"
+  },
+  {
+   "label": "道歉或缓和",
+   "clues": [
+    "disculpe",
+    "lamentablemente",
+    "qué pena"
+   ],
+   "advice": "对方使用缓和或道歉表达；结合后续内容判断"
+  }
+ ]
+}

@@ -1,0 +1,493 @@
+{
+ "source": "团队整理的外贸常用术语（西语 es / 巴西葡语 pt），待母语者与从业者复核",
+ "terms": [
+  {
+   "zh": "FOB 船上交货",
+   "cat": "贸易术语",
+   "codes": [
+    "FOB"
+   ],
+   "es": [],
+   "pt": [],
+   "note": "国际贸易术语缩写，翻译时保留原文，不要意译。"
+  },
+  {
+   "zh": "CIF 成本加保险费加运费",
+   "cat": "贸易术语",
+   "codes": [
+    "CIF"
+   ],
+   "es": [],
+   "pt": [],
+   "note": "国际贸易术语缩写，保留原文；确认运费和保险由谁承担。"
+  },
+  {
+   "zh": "EXW 工厂交货",
+   "cat": "贸易术语",
+   "codes": [
+    "EXW"
+   ],
+   "es": [],
+   "pt": [],
+   "note": "保留原文；买方承担出口清关和全部运输。"
+  },
+  {
+   "zh": "CFR 成本加运费",
+   "cat": "贸易术语",
+   "codes": [
+    "CFR"
+   ],
+   "es": [],
+   "pt": [],
+   "note": "保留原文。"
+  },
+  {
+   "zh": "DAP 目的地交货",
+   "cat": "贸易术语",
+   "codes": [
+    "DAP"
+   ],
+   "es": [],
+   "pt": [],
+   "note": "保留原文；进口关税通常由买方承担。"
+  },
+  {
+   "zh": "DDP 完税后交货",
+   "cat": "贸易术语",
+   "codes": [
+    "DDP"
+   ],
+   "es": [],
+   "pt": [],
+   "note": "保留原文；卖方承担进口关税，拉美部分国家税费复杂，报价前务必核算。"
+  },
+  {
+   "zh": "T/T 电汇",
+   "cat": "付款方式",
+   "codes": [
+    "T/T",
+    "TT"
+   ],
+   "es": [
+    "transferencia bancaria",
+    "transferencia"
+   ],
+   "pt": [
+    "transferencia bancaria"
+   ],
+   "note": "确认是全款还是定金比例。"
+  },
+  {
+   "zh": "L/C 信用证",
+   "cat": "付款方式",
+   "codes": [
+    "L/C",
+    "LC"
+   ],
+   "es": [
+    "carta de credito"
+   ],
+   "pt": [
+    "carta de credito"
+   ],
+   "note": "单证必须与信用证条款严格一致。"
+  },
+  {
+   "zh": "定金 / 预付款",
+   "cat": "付款方式",
+   "codes": [],
+   "es": [
+    "anticipo",
+    "adelanto",
+    "pago anticipado"
+   ],
+   "pt": [
+    "sinal",
+    "adiantamento",
+    "pagamento antecipado"
+   ],
+   "note": "确认比例和支付时间。"
+  },
+  {
+   "zh": "赊销 / 账期付款",
+   "cat": "付款方式",
+   "codes": [
+    "O/A"
+   ],
+   "es": [
+    "credito a 30 dias",
+    "credito a 60 dias",
+    "credito a 90 dias",
+    "pago a credito"
+   ],
+   "pt": [
+    "prazo de 30 dias",
+    "prazo de 60 dias",
+    "prazo de 90 dias",
+    "pagamento a prazo"
+   ],
+   "note": "账期付款回款风险较高，具体风险因国家而异，建议评估买方资信。"
+  },
+  {
+   "zh": "提单",
+   "cat": "单证",
+   "codes": [
+    "B/L",
+    "BL"
+   ],
+   "es": [
+    "conocimiento de embarque"
+   ],
+   "pt": [
+    "conhecimento de embarque"
+   ],
+   "note": "核对收货人、品名、件数与发票一致。"
+  },
+  {
+   "zh": "形式发票",
+   "cat": "单证",
+   "codes": [
+    "PI"
+   ],
+   "es": [
+    "factura proforma",
+    "proforma"
+   ],
+   "pt": [
+    "fatura proforma",
+    "proforma"
+   ],
+   "note": "PI 上的价格、交期、付款条件即谈判结果，务必与沟通内容一致。"
+  },
+  {
+   "zh": "商业发票",
+   "cat": "单证",
+   "codes": [],
+   "es": [
+    "factura comercial"
+   ],
+   "pt": [
+    "fatura comercial",
+    "nota fiscal"
+   ],
+   "note": "巴西的 nota fiscal 是本地税务发票，与出口商业发票不同。"
+  },
+  {
+   "zh": "装箱单",
+   "cat": "单证",
+   "codes": [],
+   "es": [
+    "lista de empaque",
+    "packing list"
+   ],
+   "pt": [
+    "romaneio",
+    "packing list"
+   ],
+   "note": "件数、毛净重要与发票和提单一致。"
+  },
+  {
+   "zh": "原产地证",
+   "cat": "单证",
+   "codes": [],
+   "es": [
+    "certificado de origen"
+   ],
+   "pt": [
+    "certificado de origem"
+   ],
+   "note": "与有自贸协定的国家（如智利、秘鲁）贸易时可能影响关税。"
+  },
+  {
+   "zh": "报价单",
+   "cat": "交易环节",
+   "codes": [],
+   "es": [
+    "cotizacion",
+    "presupuesto"
+   ],
+   "pt": [
+    "cotacao",
+    "orcamento"
+   ],
+   "note": "西语 presupuesto 也可指“预算”，结合上下文判断。"
+  },
+  {
+   "zh": "起订量",
+   "cat": "交易环节",
+   "codes": [
+    "MOQ"
+   ],
+   "es": [
+    "pedido minimo",
+    "cantidad minima"
+   ],
+   "pt": [
+    "pedido minimo",
+    "quantidade minima"
+   ],
+   "note": "确认是按款式、颜色还是总量计算。"
+  },
+  {
+   "zh": "样品",
+   "cat": "交易环节",
+   "codes": [],
+   "es": [
+    "muestra",
+    "muestras"
+   ],
+   "pt": [
+    "amostra",
+    "amostras"
+   ],
+   "note": "确认样品费和运费由谁承担。"
+  },
+  {
+   "zh": "交期",
+   "cat": "交易环节",
+   "codes": [],
+   "es": [
+    "plazo de entrega",
+    "tiempo de entrega",
+    "fecha de entrega"
+   ],
+   "pt": [
+    "prazo de entrega",
+    "data de entrega"
+   ],
+   "note": "区分“生产完成”“装船”“到港”三种交期。"
+  },
+  {
+   "zh": "集装箱",
+   "cat": "物流",
+   "codes": [
+    "FCL",
+    "LCL"
+   ],
+   "es": [
+    "contenedor"
+   ],
+   "pt": [
+    "conteiner",
+    "contentor"
+   ],
+   "note": "FCL 整箱、LCL 拼箱，保留缩写。"
+  },
+  {
+   "zh": "运费",
+   "cat": "物流",
+   "codes": [],
+   "es": [
+    "flete"
+   ],
+   "pt": [
+    "frete"
+   ],
+   "note": "拉美航线运费波动较大，报价注明有效期。"
+  },
+  {
+   "zh": "海关 / 清关",
+   "cat": "物流",
+   "codes": [],
+   "es": [
+    "aduana",
+    "despacho aduanero"
+   ],
+   "pt": [
+    "alfandega",
+    "desembaraco aduaneiro"
+   ],
+   "note": "目的国清关通常由买方负责，除非是 DDP。"
+  },
+  {
+   "zh": "关税",
+   "cat": "物流",
+   "codes": [],
+   "es": [
+    "arancel",
+    "aranceles"
+   ],
+   "pt": [
+    "imposto de importacao",
+    "tarifa de importacao"
+   ],
+   "note": "税率因国家和 HS 编码而异。"
+  },
+  {
+   "zh": "止回阀",
+   "cat": "工业配件",
+   "codes": [],
+   "es": [
+    "valvula de retencion",
+    "valvula check"
+   ],
+   "pt": [
+    "valvula de retencao"
+   ],
+   "note": "常被机翻成“检查阀”，正确是止回阀。"
+  },
+  {
+   "zh": "外螺纹",
+   "cat": "工业配件",
+   "codes": [],
+   "es": [
+    "rosca macho"
+   ],
+   "pt": [
+    "rosca macho"
+   ],
+   "note": "不要直译成“男螺纹”。"
+  },
+  {
+   "zh": "内螺纹",
+   "cat": "工业配件",
+   "codes": [],
+   "es": [
+    "rosca hembra"
+   ],
+   "pt": [
+    "rosca femea"
+   ],
+   "note": "不要直译成“女螺纹”。"
+  },
+  {
+   "zh": "不锈钢",
+   "cat": "工业配件",
+   "codes": [],
+   "es": [
+    "acero inoxidable"
+   ],
+   "pt": [
+    "aco inoxidavel"
+   ],
+   "note": "确认牌号，如 304 / 316。"
+  },
+  {
+   "zh": "法兰",
+   "cat": "工业配件",
+   "codes": [],
+   "es": [
+    "brida",
+    "bridas"
+   ],
+   "pt": [
+    "flange",
+    "flanges"
+   ],
+   "note": "DIN、ANSI 等标准号必须原样保留，不要翻译。"
+  },
+  {
+   "zh": "轴承",
+   "cat": "工业配件",
+   "codes": [],
+   "es": [
+    "rodamiento",
+    "rodamientos"
+   ],
+   "pt": [
+    "rolamento",
+    "rolamentos"
+   ],
+   "note": ""
+  },
+  {
+   "zh": "螺丝 / 螺栓",
+   "cat": "工业配件",
+   "codes": [],
+   "es": [
+    "tornillo",
+    "tornillos",
+    "perno",
+    "pernos"
+   ],
+   "pt": [
+    "parafuso",
+    "parafusos"
+   ],
+   "note": "确认规格和标准。"
+  },
+  {
+   "zh": "螺母",
+   "cat": "工业配件",
+   "codes": [],
+   "es": [
+    "tuerca",
+    "tuercas"
+   ],
+   "pt": [
+    "porca",
+    "porcas"
+   ],
+   "note": ""
+  },
+  {
+   "zh": "电压",
+   "cat": "消费电子",
+   "codes": [],
+   "es": [
+    "voltaje"
+   ],
+   "pt": [
+    "voltagem",
+    "tensao"
+   ],
+   "note": "拉美各国电压不同（如墨西哥 127V、巴西 127V/220V 并存），务必核对。"
+  },
+  {
+   "zh": "电池",
+   "cat": "消费电子",
+   "codes": [],
+   "es": [
+    "bateria",
+    "baterias",
+    "pila"
+   ],
+   "pt": [
+    "bateria",
+    "baterias",
+    "pilha"
+   ],
+   "note": "含锂电池的产品有运输限制（UN38.3）。报价单建议写 batería，不要单独写 pila：pila 在秘鲁、萨尔瓦多等地有口语或粗俗含义，电池义属标准西语但各国习惯不同。"
+  },
+  {
+   "zh": "充电器",
+   "cat": "消费电子",
+   "codes": [],
+   "es": [
+    "cargador"
+   ],
+   "pt": [
+    "carregador"
+   ],
+   "note": "确认插头规格。"
+  },
+  {
+   "zh": "质保",
+   "cat": "售后",
+   "codes": [],
+   "es": [
+    "garantia"
+   ],
+   "pt": [
+    "garantia"
+   ],
+   "note": "写明期限和范围。"
+  },
+  {
+   "zh": "标准号 / 认证",
+   "cat": "标准与认证",
+   "codes": [
+    "DIN",
+    "ANSI",
+    "ISO",
+    "CE",
+    "NOM",
+    "INMETRO",
+    "ANATEL"
+   ],
+   "es": [],
+   "pt": [],
+   "note": "标准与认证名称必须原样保留。NOM 为墨西哥官方标准，INMETRO 和 ANATEL 为巴西认证。"
+  }
+ ]
+}

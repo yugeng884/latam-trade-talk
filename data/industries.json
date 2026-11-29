@@ -1,0 +1,959 @@
+{
+  "source": "行业语料库。西语/葡语译法依据常用商务用法整理，国别差异处标注 where；标注“待复核”的条目需母语者确认后再用于正式报价单。新增行业：在 industries 数组里加一项即可，前端下拉框与识别规则会自动读取。",
+  "version": 2,
+  "industries": [
+    {
+      "id": "industrial",
+      "zh": "工业配件",
+      "es": "partes y repuestos industriales",
+      "pt": "peças e componentes industriais",
+      "terms": [
+        {
+          "zh": "轴承",
+          "es": [
+            "rodamiento"
+          ],
+          "pt": [
+            "rolamento"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "密封圈（油封）",
+          "es": [
+            "retén",
+            "sello"
+          ],
+          "pt": [
+            "retentor",
+            "vedação"
+          ],
+          "note": "retén 多指油封，sello 泛指密封件。"
+        },
+        {
+          "zh": "液压缸",
+          "es": [
+            "cilindro hidráulico"
+          ],
+          "pt": [
+            "cilindro hidráulico"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "阀门",
+          "es": [
+            "válvula"
+          ],
+          "pt": [
+            "válvula"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "止回阀",
+          "es": [
+            "válvula de retención"
+          ],
+          "pt": [
+            "válvula de retenção"
+          ],
+          "note": "墨西哥也说 válvula check。"
+        },
+        {
+          "zh": "螺栓",
+          "es": [
+            "perno"
+          ],
+          "pt": [
+            "parafuso"
+          ],
+          "note": "螺丝是 tornillo，螺栓是 perno，不要混用。"
+        },
+        {
+          "zh": "螺母",
+          "es": [
+            "tuerca"
+          ],
+          "pt": [
+            "porca"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "垫圈",
+          "es": [
+            "arandela"
+          ],
+          "pt": [
+            "arruela"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "齿轮",
+          "es": [
+            "engranaje"
+          ],
+          "pt": [
+            "engrenagem"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "皮带轮",
+          "es": [
+            "polea"
+          ],
+          "pt": [
+            "polia"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "联轴器",
+          "es": [
+            "acoplamiento"
+          ],
+          "pt": [
+            "acoplamento"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "外螺纹",
+          "es": [
+            "rosca macho"
+          ],
+          "pt": [
+            "rosca macho"
+          ],
+          "note": "内螺纹是 rosca hembra。"
+        }
+      ]
+    },
+    {
+      "id": "electronics",
+      "zh": "消费电子",
+      "es": "electrónica de consumo",
+      "pt": "eletrônicos de consumo",
+      "terms": [
+        {
+          "zh": "充电器",
+          "es": [
+            "cargador"
+          ],
+          "pt": [
+            "carregador"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "数据线",
+          "es": [
+            "cable de datos"
+          ],
+          "pt": [
+            "cabo de dados"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "蓝牙耳机",
+          "es": [
+            "audífonos Bluetooth"
+          ],
+          "pt": [
+            "fones de ouvido Bluetooth"
+          ],
+          "note": "西班牙本土用 auriculares，拉美普遍用 audífonos。"
+        },
+        {
+          "zh": "充电宝",
+          "es": [
+            "batería portátil",
+            "power bank"
+          ],
+          "pt": [
+            "carregador portátil",
+            "power bank"
+          ],
+          "note": "power bank 在拉美口语里广泛直接使用。"
+        },
+        {
+          "zh": "保修",
+          "es": [
+            "garantía"
+          ],
+          "pt": [
+            "garantia"
+          ],
+          "note": "分清 garantía（保修）与 fiador（担保人）。"
+        },
+        {
+          "zh": "主板",
+          "es": [
+            "tarjeta madre",
+            "placa base"
+          ],
+          "pt": [
+            "placa-mãe"
+          ],
+          "note": "拉美多说 tarjeta madre。"
+        },
+        {
+          "zh": "屏幕",
+          "es": [
+            "pantalla"
+          ],
+          "pt": [
+            "tela"
+          ],
+          "note": "葡萄牙语 tela 既指屏幕也指布，注意语境。"
+        },
+        {
+          "zh": "使用说明",
+          "es": [
+            "manual de usuario"
+          ],
+          "pt": [
+            "manual do usuário"
+          ],
+          "note": "拉美海关常要求西语说明书。"
+        }
+      ]
+    },
+    {
+      "id": "autoparts",
+      "zh": "汽车与摩托车配件",
+      "es": "autopartes y repuestos",
+      "pt": "autopeças e reposição",
+      "terms": [
+        {
+          "zh": "刹车片",
+          "es": [
+            "pastillas de freno"
+          ],
+          "pt": [
+            "pastilhas de freio"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "刹车盘",
+          "es": [
+            "disco de freno"
+          ],
+          "pt": [
+            "disco de freio"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "轮胎",
+          "es": [
+            "neumático",
+            "llanta",
+            "caucho",
+            "cubierta",
+            "neumaticos"
+          ],
+          "pt": [
+            "pneu"
+          ],
+          "note": "国别差异大：neumático 较通用（智利、阿根廷书面常用）；llanta 用于墨西哥、哥伦比亚、中美洲；caucho 用于委内瑞拉、哥伦比亚部分地区；cubierta 用于阿根廷、乌拉圭部分地区且多指外胎。报价单建议写 neumático 并附规格。"
+        },
+        {
+          "zh": "减震器",
+          "es": [
+            "amortiguador"
+          ],
+          "pt": [
+            "amortecedor"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "离合器",
+          "es": [
+            "embrague",
+            "clutch"
+          ],
+          "pt": [
+            "embreagem"
+          ],
+          "note": "clutch 是拉美口语常用，正式单据用 embrague。"
+        },
+        {
+          "zh": "火花塞",
+          "es": [
+            "bujía"
+          ],
+          "pt": [
+            "vela de ignição"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "滤清器",
+          "es": [
+            "filtro"
+          ],
+          "pt": [
+            "filtro"
+          ],
+          "note": "机油滤清器 filtro de aceite，空气滤清器 filtro de aire。"
+        },
+        {
+          "zh": "变速箱",
+          "es": [
+            "caja de cambios"
+          ],
+          "pt": [
+            "câmbio"
+          ],
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "newenergy",
+      "zh": "新能源（光伏与储能）",
+      "es": "energía solar y almacenamiento",
+      "pt": "energia solar e armazenamento",
+      "terms": [
+        {
+          "zh": "光伏组件",
+          "es": [
+            "panel solar",
+            "paneles solares",
+            "panel fotovoltaico"
+          ],
+          "pt": [
+            "painel solar",
+            "paineis solares"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "逆变器",
+          "es": [
+            "inversor"
+          ],
+          "pt": [
+            "inversor"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "储能系统",
+          "es": [
+            "sistema de almacenamiento de energía"
+          ],
+          "pt": [
+            "sistema de armazenamento de energia"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "锂电池",
+          "es": [
+            "batería de litio"
+          ],
+          "pt": [
+            "bateria de lítio"
+          ],
+          "note": "注意运输需 UN38.3 报告，客户常直接问。"
+        },
+        {
+          "zh": "并网",
+          "es": [
+            "conexión a la red"
+          ],
+          "pt": [
+            "conexão à rede"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "离网",
+          "es": [
+            "fuera de la red"
+          ],
+          "pt": [
+            "fora da rede"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "装机容量",
+          "es": [
+            "capacidad instalada"
+          ],
+          "pt": [
+            "capacidade instalada"
+          ],
+          "note": "单位 kWp 常直接写，不要翻译。"
+        },
+        {
+          "zh": "安装商",
+          "es": [
+            "instalador"
+          ],
+          "pt": [
+            "instalador"
+          ],
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "furniture",
+      "zh": "家居与家具",
+      "es": "muebles y hogar",
+      "pt": "móveis e decoração",
+      "terms": [
+        {
+          "zh": "沙发",
+          "es": [
+            "sofá"
+          ],
+          "pt": [
+            "sofá"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "床垫",
+          "es": [
+            "colchón"
+          ],
+          "pt": [
+            "colchão"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "衣柜",
+          "es": [
+            "armario",
+            "clóset"
+          ],
+          "pt": [
+            "guarda-roupa",
+            "armário"
+          ],
+          "note": "墨西哥口语用 clóset。"
+        },
+        {
+          "zh": "抽屉",
+          "es": [
+            "cajón"
+          ],
+          "pt": [
+            "gaveta"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "板材",
+          "es": [
+            "tablero"
+          ],
+          "pt": [
+            "painel"
+          ],
+          "note": "MDF 直接写 MDF，不要意译。"
+        },
+        {
+          "zh": "五金配件",
+          "es": [
+            "herrajes"
+          ],
+          "pt": [
+            "ferragens"
+          ],
+          "note": "家具行业的“五金件”专用 herrajes。"
+        },
+        {
+          "zh": "组装",
+          "es": [
+            "armar",
+            "ensamblar"
+          ],
+          "pt": [
+            "montar"
+          ],
+          "note": "“需自行组装” armar en destino。"
+        }
+      ]
+    },
+    {
+      "id": "textile",
+      "zh": "纺织服装与鞋",
+      "es": "textil, confección y calzado",
+      "pt": "têxtil, confecção e calçados",
+      "terms": [
+        {
+          "zh": "面料",
+          "es": [
+            "tela",
+            "tejido"
+          ],
+          "pt": [
+            "tecido"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "涤纶",
+          "es": [
+            "poliéster"
+          ],
+          "pt": [
+            "poliéster"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "棉",
+          "es": [
+            "algodón"
+          ],
+          "pt": [
+            "algodão"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "尺码",
+          "es": [
+            "talla"
+          ],
+          "pt": [
+            "tamanho",
+            "numeração"
+          ],
+          "note": "巴西鞋类常用 numeração。"
+        },
+        {
+          "zh": "色卡",
+          "es": [
+            "carta de colores"
+          ],
+          "pt": [
+            "carta de cores"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "打样",
+          "es": [
+            "muestra"
+          ],
+          "pt": [
+            "amostra"
+          ],
+          "note": "打样费 costo de muestra。"
+        },
+        {
+          "zh": "大货",
+          "es": [
+            "producción en serie"
+          ],
+          "pt": [
+            "produção em série"
+          ],
+          "note": "口语常说 pedido grande，正式单据用 producción en serie。"
+        },
+        {
+          "zh": "刺绣",
+          "es": [
+            "bordado"
+          ],
+          "pt": [
+            "bordado"
+          ],
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "zh": "食品与农产品",
+      "es": "alimentos y agro",
+      "pt": "alimentos e agro",
+      "terms": [
+        {
+          "zh": "咖啡",
+          "es": [
+            "café"
+          ],
+          "pt": [
+            "café"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "大豆",
+          "es": [
+            "soja"
+          ],
+          "pt": [
+            "soja"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "牛肉",
+          "es": [
+            "carne de res"
+          ],
+          "pt": [
+            "carne bovina"
+          ],
+          "note": "阿根廷、乌拉圭口语常说 carne vacuna。"
+        },
+        {
+          "zh": "牛油果",
+          "es": [
+            "aguacate",
+            "palta"
+          ],
+          "pt": [
+            "abacate"
+          ],
+          "note": "墨西哥、中美洲、加勒比说 aguacate；秘鲁、智利、阿根廷、乌拉圭、玻利维亚、厄瓜多尔说 palta。"
+        },
+        {
+          "zh": "冷冻",
+          "es": [
+            "congelado"
+          ],
+          "pt": [
+            "congelado"
+          ],
+          "note": "冷藏是 refrigerado，两个词不要混。"
+        },
+        {
+          "zh": "保质期",
+          "es": [
+            "fecha de vencimiento",
+            "fecha de caducidad"
+          ],
+          "pt": [
+            "data de validade"
+          ],
+          "note": "拉美用 vencimiento，西班牙用 caducidad。"
+        },
+        {
+          "zh": "植物检疫证书",
+          "es": [
+            "certificado fitosanitario"
+          ],
+          "pt": [
+            "certificado fitossanitário"
+          ],
+          "note": "农产品出口必查，客户会直接点名。"
+        },
+        {
+          "zh": "原产地证",
+          "es": [
+            "certificado de origen"
+          ],
+          "pt": [
+            "certificado de origem"
+          ],
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "medical",
+      "zh": "医疗器械与耗材",
+      "es": "dispositivos médicos e insumos",
+      "pt": "dispositivos médicos e insumos",
+      "terms": [
+        {
+          "zh": "一次性手套",
+          "es": [
+            "guantes desechables"
+          ],
+          "pt": [
+            "luvas descartáveis"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "口罩",
+          "es": [
+            "mascarilla",
+            "cubrebocas",
+            "tapabocas"
+          ],
+          "pt": [
+            "máscara"
+          ],
+          "note": "墨西哥用 cubrebocas，哥伦比亚、委内瑞拉用 tapabocas，其他拉美国家多用 mascarilla。"
+        },
+        {
+          "zh": "注射器",
+          "es": [
+            "jeringa"
+          ],
+          "pt": [
+            "seringa"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "血压计",
+          "es": [
+            "tensiómetro"
+          ],
+          "pt": [
+            "esfigmomanômetro",
+            "tensiômetro"
+          ],
+          "note": "口语常说 aparato de presión。"
+        },
+        {
+          "zh": "灭菌",
+          "es": [
+            "estéril"
+          ],
+          "pt": [
+            "estéril"
+          ],
+          "note": "“一次性使用” de un solo uso。"
+        },
+        {
+          "zh": "卫生注册",
+          "es": [
+            "registro sanitario"
+          ],
+          "pt": [
+            "registro na ANVISA"
+          ],
+          "note": "巴西必须走 ANVISA 注册，是清关与投标的前置条件。"
+        },
+        {
+          "zh": "病床",
+          "es": [
+            "cama de hospital"
+          ],
+          "pt": [
+            "leito hospitalar"
+          ],
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "zh": "安防与监控",
+      "es": "seguridad y videovigilancia",
+      "pt": "segurança e videomonitoramento",
+      "terms": [
+        {
+          "zh": "摄像头",
+          "es": [
+            "cámara de seguridad"
+          ],
+          "pt": [
+            "câmera de segurança"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "硬盘录像机",
+          "es": [
+            "grabador de video"
+          ],
+          "pt": [
+            "gravador de vídeo"
+          ],
+          "note": "DVR、NVR 直接写缩写。"
+        },
+        {
+          "zh": "报警主机",
+          "es": [
+            "panel de alarma"
+          ],
+          "pt": [
+            "central de alarme"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "门禁",
+          "es": [
+            "control de acceso"
+          ],
+          "pt": [
+            "controle de acesso"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "红外",
+          "es": [
+            "infrarrojo"
+          ],
+          "pt": [
+            "infravermelho"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "球机",
+          "es": [
+            "cámara domo"
+          ],
+          "pt": [
+            "câmera dome"
+          ],
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "hardware",
+      "zh": "五金建材",
+      "es": "ferretería y materiales de construcción",
+      "pt": "ferragens e materiais de construção",
+      "terms": [
+        {
+          "zh": "水泥",
+          "es": [
+            "cemento"
+          ],
+          "pt": [
+            "cimento"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "瓷砖",
+          "es": [
+            "cerámica",
+            "baldosa"
+          ],
+          "pt": [
+            "cerâmica",
+            "ladrilho"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "钢材",
+          "es": [
+            "acero"
+          ],
+          "pt": [
+            "aço"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "管材",
+          "es": [
+            "tubería"
+          ],
+          "pt": [
+            "tubulação"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "电缆",
+          "es": [
+            "cable eléctrico"
+          ],
+          "pt": [
+            "cabo elétrico"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "油漆",
+          "es": [
+            "pintura"
+          ],
+          "pt": [
+            "tinta"
+          ],
+          "note": "葡语 tinta 也指墨水，语境区分。"
+        },
+        {
+          "zh": "合页",
+          "es": [
+            "bisagra"
+          ],
+          "pt": [
+            "dobradiça"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "锁",
+          "es": [
+            "cerradura"
+          ],
+          "pt": [
+            "fechadura"
+          ],
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "toys",
+      "zh": "玩具与礼品",
+      "es": "juguetes y regalos",
+      "pt": "brinquedos e presentes",
+      "terms": [
+        {
+          "zh": "毛绒玩具",
+          "es": [
+            "peluche"
+          ],
+          "pt": [
+            "pelúcia"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "拼装玩具",
+          "es": [
+            "juguete de armar"
+          ],
+          "pt": [
+            "brinquedo de montar"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "礼品盒",
+          "es": [
+            "caja de regalo"
+          ],
+          "pt": [
+            "caixa de presente"
+          ],
+          "note": ""
+        },
+        {
+          "zh": "安全标准",
+          "es": [
+            "norma de seguridad"
+          ],
+          "pt": [
+            "norma de segurança"
+          ],
+          "note": "玩具出口常需符合当地安全标准，客户会直接问认证。"
+        }
+      ]
+    }
+  ]
+}
