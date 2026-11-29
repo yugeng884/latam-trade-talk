@@ -1,10 +1,14 @@
 {
   "name": "latam-trade-talk",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "中拉贸易沟通台：拉美客户消息解读与回复生成",
   "engines": { "node": ">=18" },
   "scripts": {
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "start": "node server.js",
+    "test": "node tests/detect-cases.js && node tests/data-sync.js",
+    "sync": "cp data/industries.json public/industries.json",
+    "sync:win": "copy /Y data\\industries.json public\\industries.json"
   }
 }

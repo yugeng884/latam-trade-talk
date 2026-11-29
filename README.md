@@ -7,10 +7,10 @@
 ```
 api/        后端接口：analyze（解读）、reply（生成回复）、backtranslate（回译校验）
 lib/        模型调用、提示词、地域/术语识别、行业语料加载、限流、演示模式
-data/       词库：lexicon.json（商务表达与语气标签）、terms.json（术语）、regions.json（地域标记词）、术语表补充-国别变体.json
-public/     网页前端 index.html
-tests/      detect-cases.js 地域与术语识别测试用例
-docs/       计划书骨架、痛点分析、研究资料、早期纯前端 demo（latam-demo.html）
+data/       词库：lexicon.json（商务表达与语气标签）、terms.json（通用术语）、industries.json（11 个行业语料）、regions.json（地域标记词）、术语表补充-国别变体.json
+public/     网页前端 index.html + industries.json（浏览器补读的行业列表副本）
+tests/      detect-cases.js（地域与术语识别）、data-sync.js（三处行业数据一致性校验）
+docs/       计划书骨架、痛点分析、研究资料、历史原型；先看 docs/index.md
 ```
 
 ## 行业语料库
@@ -32,8 +32,8 @@ docs/       计划书骨架、痛点分析、研究资料、早期纯前端 demo
 
 ```bash
 cp .env.example .env      # 填入自己的 API Key；不填则进入演示模式
-node server.js            # 打开 http://localhost:3000
-node tests/detect-cases.js
+npm run dev               # 打开 http://localhost:3000
+npm test                  # 识别测试 + 行业数据一致性校验
 ```
 
 `.env` 里放的是私人 Key，已在 `.gitignore` 中排除，**不要提交**。
