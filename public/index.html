@@ -14,7 +14,7 @@ header{padding:14px 24px;border-bottom:1px solid var(--line);display:flex;justif
 .steps span{padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
 .steps span.on{color:var(--tx);border-color:var(--cn)}
 main{max-width:1200px;margin:0 auto;padding:28px 24px}
-.chatlog{max-height:340px;overflow:auto;display:flex;flex-direction:column;gap:10px;margin:10px 0}.bub{max-width:80%;padding:10px 12px;border-radius:10px;font-size:14px;line-height:1.5;white-space:pre-line}.bub.c{align-self:flex-start;background:#2a2112;border:1px solid #F5A623}.bub.m{align-self:flex-end;background:#12233a;border:1px solid #4A9EFF}.bub small{display:block;opacity:.7;margin-top:4px}.bub b{font-size:12px;opacity:.8}.screen{display:none}.screen.active{display:block}
+.chatlog{max-height:340px;overflow:auto;display:flex;flex-direction:column;gap:10px;margin:10px 0}.bub{max-width:80%;padding:10px 12px;border-radius:10px;font-size:14px;line-height:1.5;white-space:pre-line}.bub.c{align-self:flex-start;background:#2a2112;border:1px solid #F5A623}.bub.m{align-self:flex-end;background:#12233a;border:1px solid #4A9EFF}.bub small{display:block;opacity:.7;margin-top:4px}.bub b{font-size:12px;opacity:.8}.pinbtn{float:right;background:none;border:none;cursor:pointer;font-size:15px;opacity:.45;padding:0 2px;color:inherit}.pinbtn.on{opacity:1;color:#FFD666}.pinitem{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #2a2f3a;font-size:14px}.pinitem .who{font-size:12px;opacity:.75;white-space:nowrap}.pinitem input{flex:1;background:transparent;border:1px solid #2a2f3a;color:inherit;border-radius:6px;padding:3px 6px;font-size:12px;margin-top:4px;width:100%}.screen{display:none}.screen.active{display:block}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
 h1{font-size:28px;margin:8px 0}h2{font-size:16px;margin:0 0 12px;color:var(--tx2);font-weight:600}
 .sub{color:var(--tx2);margin:0 0 20px}
@@ -87,6 +87,11 @@ mark{background:#F5A62333;color:var(--la);border-radius:4px;padding:0 3px;cursor
 <div class='row'><h2 style='margin:0'>对话记录 <span class='sub' id='chatCount' style='margin:0'></span></h2><div><button class='ghost' id='addMine' type='button'>把输入框内容记为我方已发</button> <button class='ghost' id='endChat' type='button'>结束对话</button></div></div>
 <div class='chatlog' id='chatLog'></div>
 <p class='sub' style='margin:0;font-size:13px'>对话会保存在本浏览器里，刷新也不会丢；分析和生成回复时会带上最近的记录。点“结束对话”后清空。</p>
+</div>
+<div class='panel' id='pinBox' style='display:none;margin-bottom:16px;border-left:4px solid #FFD666'>
+<div class='row'><h2 style='margin:0'>⭐ 重点记录 <span class='sub' id='pinCount' style='margin:0'></span></h2><div><button class='ghost' id='copyPins' type='button'>复制重点</button> <button class='ghost' id='clearPins' type='button'>清空重点</button></div></div>
+<div id='pinList'></div>
+<p class='sub' style='margin:6px 0 0;font-size:13px'>点对话或解读里句子旁的 ☆ 标为重点。重点会全部带给模型，不受“最近 12 条”的限制；可以写备注，例如“已确认”“对方承诺”。</p>
 </div>
 <div class='panel'>
 <textarea id='src' placeholder='在此粘贴西语邮件或 WhatsApp 消息…'></textarea>
@@ -203,7 +208,7 @@ const DATA={
 };
 const SAMPLE='Hola, gracias por su cotización. Muy caro, tenemos otras opciones. Nuestro objetivo es 10 USD por pieza. Ahorita lo vemos con el jefe y le avisamos. Necesitamos la mercancía antes de fin de mes.';
 const CHIPS=['最低12美元，不能再降，但量到1000件可以再谈','可以降到11美元，但要T/T全款，月底前交货','先寄样品给他确认质量，价格之后再谈','12美元是底价，必须这周内确认，否则不保留产能'];
-let MODE=localStorage.getItem('latam_mode')||'mail',CHAT=JSON.parse(localStorage.getItem('latam_chat')||'[]');
+let MODE=localStorage.getItem('latam_mode')||'mail',CHAT=JSON.parse(localStorage.getItem('latam_chat')||'[]'),PINS=JSON.parse(localStorage.getItem('latam_pins')||'[]');
 let LANG='es',CUR=DATA.replies,picked=1,FROM_INTENT=false,SRC='';
 const DEMO=JSON.parse(JSON.stringify(DATA));
 async function API(p,b){
@@ -224,7 +229,7 @@ async function runAnalyze(){
   const btn=document.getElementById('go');
   btn.disabled=true;btn.textContent='分析中…';
   try{
-    const j=await API('/api/analyze',{text:SRC,industry:document.getElementById('ind').value,history:MODE==='chat'?CHAT:undefined});
+    const j=await API('/api/analyze',{text:SRC,industry:document.getElementById('ind').value,history:MODE==='chat'?CHAT:undefined,pins:MODE==='chat'?PINS:undefined});
     if(!j.segs||!j.segs.length)throw new Error('模型没有返回逐句结果');
     Object.assign(DATA,{segs:j.segs,summary:j.summary,risks:j.risks,kv:j.kv,lights:j.lights,cons:j.cons});
     if(MODE==='chat'){CHAT.push({who:'client',text:SRC,zh:j.segs.map(s=>s.zh).join(' '),t:Date.now()});saveChat()}
@@ -241,8 +246,9 @@ function renderAnalysis(){
   document.getElementById('segs').innerHTML=DATA.segs.map((s,i)=>{
     let es=esc(s.es);
     if(s.mark){es=es.replace(esc(s.mark),'<mark data-i="'+i+'">'+esc(s.mark)+'</mark>')}
-    return '<div class="seg"><div class="es">'+es+'</div><div class="zh">'+esc(s.zh)+'</div><span class="tag '+s.tag[0]+'">'+esc(s.tag[1])+'</span>'+(s.note?'<div class="note" id="note'+i+'">'+esc(s.note)+'</div>':'')+'</div>';
+    return '<div class="seg">'+(MODE==='chat'?'<button class="pinbtn'+(isPinned(s.es)?' on':'')+'" data-pseg="'+i+'" title="标为重点" type="button">'+(isPinned(s.es)?'★':'☆')+'</button>':'')+'<div class="es">'+es+'</div><div class="zh">'+esc(s.zh)+'</div><span class="tag '+s.tag[0]+'">'+esc(s.tag[1])+'</span>'+(s.note?'<div class="note" id="note'+i+'">'+esc(s.note)+'</div>':'')+'</div>';
   }).join('');
+  document.querySelectorAll('#segs button[data-pseg]').forEach(b=>b.onclick=()=>{const s=DATA.segs[+b.dataset.pseg];togglePin({who:'client',text:s.es,zh:s.zh});renderAnalysis()});
   document.querySelectorAll('#segs mark').forEach(m=>{
     m.onclick=()=>document.getElementById('note'+m.dataset.i).classList.toggle('open');
   });
@@ -346,7 +352,7 @@ async function genFromIntent(text){
   const btn=document.getElementById('genIntent');
   btn.disabled=true;btn.textContent='生成中…';
   try{
-    const j=await API('/api/reply',{intent:text,lang:LANG,context:SRC,industry:document.getElementById('ind').value,history:MODE==='chat'?CHAT.slice(0,-1):undefined});
+    const j=await API('/api/reply',{intent:text,lang:LANG,context:SRC,industry:document.getElementById('ind').value,history:MODE==='chat'?CHAT.slice(0,-1):undefined,pins:MODE==='chat'?PINS:undefined});
     if(!j.replies||!j.replies.length)throw new Error('模型没有返回回复');
     CUR=j.replies.map(r=>Object.assign(r,{bk:'回译中…'}));
     FROM_INTENT=true;picked=0;
@@ -454,8 +460,20 @@ function show(n){
 function saveChat(){localStorage.setItem('latam_chat',JSON.stringify(CHAT));renderChat()}
 function renderChat(){
   document.getElementById('chatCount').textContent=CHAT.length?'（'+CHAT.length+' 条）':'（还没有消息）';
-  document.getElementById('chatLog').innerHTML=CHAT.length?CHAT.map(m=>'<div class="bub '+(m.who==='me'?'m':'c')+'"><b>'+(m.who==='me'?'我方':'客户')+'</b>\n'+esc(m.text)+(m.zh?'<small>'+esc(m.zh)+'</small>':'')+'</div>').join(''):'<p class="sub" style="margin:0">把客户发来的第一条消息贴到下面，点“分析”开始。</p>';
+  document.getElementById('chatLog').innerHTML=CHAT.length?CHAT.map((m,i)=>'<div class="bub '+(m.who==='me'?'m':'c')+'"><button class="pinbtn'+(isPinned(m.text)?' on':'')+'" data-pchat="'+i+'" title="标为重点" type="button">'+(isPinned(m.text)?'★':'☆')+'</button><b>'+(m.who==='me'?'我方':'客户')+'</b>\n'+esc(m.text)+(m.zh?'<small>'+esc(m.zh)+'</small>':'')+'</div>').join(''):'<p class="sub" style="margin:0">把客户发来的第一条消息贴到下面，点“分析”开始。</p>';
+  document.querySelectorAll('#chatLog button[data-pchat]').forEach(b=>b.onclick=()=>{const m=CHAT[+b.dataset.pchat];togglePin({who:m.who,text:m.text,zh:m.zh})});
   const l=document.getElementById('chatLog');l.scrollTop=l.scrollHeight;
+  renderPins();
+}
+function isPinned(t){return PINS.some(p=>p.text===t)}
+function togglePin(x){const i=PINS.findIndex(p=>p.text===x.text);if(i>=0)PINS.splice(i,1);else PINS.push(Object.assign({memo:'',t:Date.now()},x));savePins()}
+function savePins(){localStorage.setItem('latam_pins',JSON.stringify(PINS));renderChat()}
+function renderPins(){
+  document.getElementById('pinBox').style.display=MODE==='chat'?'block':'none';
+  document.getElementById('pinCount').textContent='（'+PINS.length+' 条）';
+  document.getElementById('pinList').innerHTML=PINS.length?PINS.map((p,i)=>'<div class="pinitem"><span class="who">'+(p.who==='me'?'我方':'客户')+'</span><div style="flex:1">'+esc(p.text)+(p.zh?'<div class="sub" style="margin:2px 0 0;font-size:12px">'+esc(p.zh)+'</div>':'')+'<input data-memo="'+i+'" placeholder="备注（可选）" value="'+esc(p.memo||'')+'"></div><button class="pinbtn on" data-unpin="'+i+'" title="移出重点" type="button">✕</button></div>').join(''):'<p class="sub" style="margin:6px 0">还没有重点。</p>';
+  document.querySelectorAll('#pinList input[data-memo]').forEach(el=>el.onchange=()=>{PINS[+el.dataset.memo].memo=el.value;localStorage.setItem('latam_pins',JSON.stringify(PINS))});
+  document.querySelectorAll('#pinList button[data-unpin]').forEach(b=>b.onclick=()=>{PINS.splice(+b.dataset.unpin,1);savePins()});
 }
 function setMode(m){
   MODE=m;localStorage.setItem('latam_mode',m);
@@ -470,7 +488,9 @@ function setMode(m){
 document.getElementById('mMail').onclick=()=>setMode('mail');
 document.getElementById('mChat').onclick=()=>setMode('chat');
 document.getElementById('addMine').onclick=()=>{const t=document.getElementById('src').value.trim();if(!t){document.getElementById('src').focus();return}CHAT.push({who:'me',text:t,t:Date.now()});saveChat();document.getElementById('src').value=''};
-document.getElementById('endChat').onclick=()=>{if(CHAT.length&&!confirm('结束并清空这段对话？建议先复制共识摘要。'))return;CHAT=[];saveChat();note('')};
+document.getElementById('endChat').onclick=()=>{if(CHAT.length&&!confirm('结束并清空这段对话和重点记录？建议先复制共识摘要和重点。'))return;CHAT=[];PINS=[];localStorage.setItem('latam_pins','[]');saveChat();note('')};
+document.getElementById('clearPins').onclick=()=>{if(PINS.length&&!confirm('清空全部重点？'))return;PINS=[];savePins()};
+document.getElementById('copyPins').onclick=e=>copyText(PINS.map(p=>'【'+(p.who==='me'?'我方':'客户')+'】'+p.text+(p.zh?'（'+p.zh+'）':'')+(p.memo?' 备注：'+p.memo:'')).join('\n'),e.target);
 /* EVENTS */
 document.getElementById('sample').onclick=()=>{document.getElementById('src').value=SAMPLE};
 document.getElementById('go').onclick=async()=>{
