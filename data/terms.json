@@ -488,6 +488,60 @@
    "es": [],
    "pt": [],
    "note": "标准与认证名称必须原样保留。NOM 为墨西哥官方标准，INMETRO 和 ANATEL 为巴西认证。"
+  },
+  {
+   "zh": "折扣",
+   "cat": "交易环节",
+   "codes": [],
+   "es": [
+    "descuento"
+   ],
+   "pt": [
+    "desconto"
+   ],
+   "note": "拉美买家常把折扣当作成交前提。回复时写明折扣针对单价还是总价，以及对应的数量或付款条件。"
+  },
+  {
+   "zh": "货到付款",
+   "cat": "付款方式",
+   "codes": [],
+   "es": [
+    "pago contra entrega",
+    "contra entrega"
+   ],
+   "pt": [
+    "pagamento na entrega",
+    "contra entrega"
+   ],
+   "note": "跨境贸易中风险由卖方承担（拒收、清关、退运），首次合作应谨慎。需书面确认是否接受及替代方案。"
+  },
+  {
+   "zh": "凭单付款 / 见单付款",
+   "cat": "付款方式",
+   "codes": [],
+   "es": [
+    "contra documentos",
+    "pago contra documentos"
+   ],
+   "pt": [
+    "contra documentos",
+    "pagamento contra documentos"
+   ],
+   "note": "指见提单等单据付款。必须确认是哪些单据、见单多少天内付款，以及比例，例如 30% 预付加 70% 见提单副本。"
+  },
+  {
+   "zh": "技术参数 / 规格书",
+   "cat": "产品资料",
+   "codes": [],
+   "es": [
+    "ficha tecnica",
+    "especificaciones"
+   ],
+   "pt": [
+    "ficha tecnica",
+    "especificacoes"
+   ],
+   "note": "对方索要技术参数，通常是比价或选型阶段的信号。回复前确认型号、尺寸、材质、认证等是否齐全。"
   }
  ]
 }

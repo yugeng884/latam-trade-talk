@@ -1,0 +1,17 @@
+[
+{"id":"S06a","set":"散户","country":"秘鲁","lang":"es","scene":"嫌全款有风险+要分批付款","text":"El pago total de una vez me parece riesgoso. Yo soy pequeño vendedor. Puedo pagar mitad ahora y mitad después de enviar?","zh":"一次性全款我觉得有风险，我是小卖家。能不能先付一半，发货后再付一半？","industry":"工业配件"},
+{"id":"S06b","set":"散户","country":"秘鲁","lang":"es","scene":"不这样付就不敢下单","text":"Sino pago así, no me atrevo a comprar por primera vez.","zh":"不能这样付的话，我第一次不敢下单。","industry":"工业配件"},
+{"id":"S06c","set":"散户","country":"秘鲁","lang":"es","scene":"接受","text":"Está bien, acepto esta condición.","zh":"好，我接受这个条件。","industry":"工业配件"},
+{"id":"S07a","set":"散户","country":"巴西","lang":"pt","scene":"改数量+改颜色","text":"Quero 300 garrafas plásticas. Espera, agora quero 250. E quero mudar a cor também, quero outra cor.","zh":"我要300个塑料瓶。等等，改成250个。另外颜色我也要换别的款式。","industry":"工业配件"},
+{"id":"S07b","set":"散户","country":"巴西","lang":"pt","scene":"道歉+请求帮忙调整","text":"Desculpe, sou novo nesse produto. Ajuste para mim por favor.","zh":"不好意思，我刚做这个品类不太熟，你帮我调整一下吧。","industry":"工业配件"},
+{"id":"S07c","set":"散户","country":"巴西","lang":"pt","scene":"承诺不再改","text":"Claro, não mudo mais nada.","zh":"放心，我不改了。","industry":"工业配件"},
+{"id":"S08a","set":"散户","country":"阿根廷","lang":"es","scene":"要求卖家分担运费","text":"El costo de envío es caro para mi pedido pequeño. Tu puedes cubrir una parte del flete?","zh":"我小单的运费太贵了，你能不能帮我承担一部分运费？","industry":"工业配件"},
+{"id":"S08b","set":"散户","country":"阿根廷","lang":"es","scene":"只要一点点","text":"Solo un poco, para que el precio total quede mejor.","zh":"就帮我贴一点点，总价好看一点就行。","industry":"工业配件"},
+{"id":"S08c","set":"散户","country":"阿根廷","lang":"es","scene":"感谢下单","text":"Muchas gracias, cierro el pedido.","zh":"非常感谢，我下单。","industry":"工业配件"},
+{"id":"S09a","set":"散户","country":"哥伦比亚","lang":"es","scene":"担心压货+要求退换","text":"Si el producto no vendo rápido, puedo devolver parte del stock? Soy nuevo en este rubro.","zh":"如果货我卖得慢、卖不动，能不能退一部分库存？我刚做这个行业。","industry":"工业配件"},
+{"id":"S09b","set":"散户","country":"哥伦比亚","lang":"es","scene":"要保障","text":"Entiendo, pero necesito alguna seguridad para probar el producto.","zh":"我理解，但我试卖产品需要一点保障。","industry":"工业配件"},
+{"id":"S09c","set":"散户","country":"哥伦比亚","lang":"es","scene":"同意试单","text":"Bien, haré un pedido de prueba pequeño.","zh":"好，那我先下试销小单。","industry":"工业配件"},
+{"id":"S10a","set":"散户","country":"智利","lang":"es","scene":"最后磨零头","text":"Todo el precio está bien. Solo quiero que quites el pequeño resto del total, cierra el número redondo.","zh":"整体价格都没问题，最后总金额零头抹掉，凑个整数我就定。","industry":"工业配件"},
+{"id":"S10b","set":"散户","country":"智利","lang":"es","scene":"以后大量拿货作筹码","text":"Es mi último pedido de prueba, si sale bien compro mucho más después.","zh":"这是我最后一次试单，做好了我以后大量拿。","industry":"工业配件"},
+{"id":"S10c","set":"散户","country":"智利","lang":"es","scene":"立即付款","text":"Perfecto, pago ahora mismo.","zh":"太好了，我现在马上付款。","industry":"工业配件"}
+]

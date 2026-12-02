@@ -5,3 +5,5 @@ node_modules
 .vercel
 .npm-cache
 desktop.ini
+docs/评测集/run.log
+docs/评测集/results-round1.json

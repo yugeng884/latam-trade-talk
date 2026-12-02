@@ -1,0 +1,17 @@
+[
+{"id":"S01a","set":"散户","country":"巴西","lang":"pt","scene":"砍价+改数量+要便宜运费","text":"Olá vi seu preço de brinquedos. Está caro. Baixa bem o preço, senão não compro. Quero 200 peças. Ah espera, agora quero só 120. E quero frete barato pra mim.","zh":"你好，看了你玩具的价格，太贵了。便宜点，不然我不买。我原本要200个，等等，我现在只要120个。另外运费给我算便宜点。","industry":"玩具与礼品"},
+{"id":"S01b","set":"散户","country":"巴西","lang":"pt","scene":"以别家做对比施压","text":"Não importa. Se não baixar um pouco o preço e ajudar no frete, eu compro na outra loja china. Eu só compro pequena quantidade mesmo.","zh":"不管。价格不便宜、运费不让点，我就换别家中国店买。我本来就是小批量拿货。","industry":"玩具与礼品"},
+{"id":"S01c","set":"散户","country":"巴西","lang":"pt","scene":"成交","text":"Ok fechado, vou pagar amanhã.","zh":"可以，成交，我明天付款。","industry":"玩具与礼品"},
+{"id":"S02a","set":"散户","country":"阿根廷","lang":"es","scene":"要求MOQ破例","text":"Hola quiero comprar vasos de vidrio. Su mínimo es muy alto. Yo soy tienda pequeña, no vendo mucho. Puedes hacer excepción para mí? Solo quiero 30 unidades.","zh":"你好我想买玻璃杯。你们起订量太高了，我是小店，销量不大，能不能给我破例？我只要30个。","industry":"家居与家具"},
+{"id":"S02b","set":"散户","country":"阿根廷","lang":"es","scene":"说别人都能接小单+施压","text":"Pero muchos chinos aceptan cantidades pequeñas. Tu eres muy duro. Baja el mínimo o dame descuento aunque sea poco.","zh":"很多中国人都能接小单，你这边太死板了。要么降低起订量，要么给我一点折扣。","industry":"家居与家具"},
+{"id":"S02c","set":"散户","country":"阿根廷","lang":"es","scene":"接受折中","text":"Bien, tomo 100 unidades con ese precio.","zh":"行，那我按这个价格拿100个。","industry":"家居与家具"},
+{"id":"S03a","set":"散户","country":"哥伦比亚","lang":"es","scene":"下单前临时要免费赠品","text":"Buenas, precio de audífonos ok para mí. Ya quiero hacer el pedido. Pero necesito algunos accesorios de regalo, sin costo.","zh":"你好，耳机价格我可以接受，准备下单了。但我需要你送我一点配件赠品，免费的。","industry":"消费电子"},
+{"id":"S03b","set":"散户","country":"哥伦比亚","lang":"es","scene":"没有赠品就不下单","text":"Solo unos pocos, no pido mucho. Si no hay regalo, mejor no compro ahora.","zh":"只要一点点，不多要。不给赠品的话，我就先不下单了。","industry":"消费电子"},
+{"id":"S03c","set":"散户","country":"哥伦比亚","lang":"es","scene":"接受","text":"Perfecto, acepto.","zh":"可以，没问题。","industry":"消费电子"},
+{"id":"S04a","set":"散户","country":"巴西","lang":"pt","scene":"嫌慢+要降价补偿","text":"Seu prazo de 12 dias é muito demorado. Preciso rápido. Se não entregar mais rápido, me dá desconto para compensar.","zh":"你们12天交货太慢了，我要快一点。不能提速的话，就给我降价补偿。","industry":"工业配件"},
+{"id":"S04b","set":"散户","country":"巴西","lang":"pt","scene":"诉苦+再次压价","text":"Eu vendo no mercado aberto, se demorar perco cliente. Baixa o preço um pouco por favor.","zh":"我是摆摊卖货的，货慢了我会丢客户，你便宜一点吧。","industry":"工业配件"},
+{"id":"S04c","set":"散户","country":"巴西","lang":"pt","scene":"接受","text":"Tudo bem, aceito dessa forma.","zh":"行，这样我接受。","industry":"工业配件"},
+{"id":"S05a","set":"散户","country":"智利","lang":"es","scene":"对比别家要求降价","text":"Hola vi el mismo producto más barato en otra empresa china. Tu precio es un poco alto. Debes bajar para competir.","zh":"你好，我在别的中国商家看到同款更便宜，你家价格偏高，你得降价才有竞争力。","industry":"工业配件"},
+{"id":"S05b","set":"散户","country":"智利","lang":"es","scene":"看不出区别+稍降就定","text":"No veo diferencia visible. Solo baja un poquito y cierro el trato contigo.","zh":"我看不出明显区别，你稍微便宜一点，我就跟你定。","industry":"工业配件"},
+{"id":"S05c","set":"散户","country":"智利","lang":"es","scene":"接受","text":"De acuerdo, gracias.","zh":"可以，谢谢。","industry":"工业配件"}
+]
