@@ -36,3 +36,4 @@
 ## 参考资料
 
 - [pysentimiento 说明](参考资料/pysentimiento/说明.md)：西语 / 葡语情感情绪工具，借鉴了它的聊天文本清洗思路（lib/normalize.js）
+- [论文笔记：Spanish Dialect Corpus 2026](参考资料/论文笔记-Spanish-Dialect-Corpus-2026.md)：五大方言区、语用标签、巴拉圭瓜拉尼语陷阱；论文语料未公开

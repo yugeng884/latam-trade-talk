@@ -1,80 +1,456 @@
 {
- "source": "团队整理的地区口语线索（部分来自《南美贸易沟通用语与语气识别》），待母语者复核。地区判断只是概率线索。",
- "regions": [
-  {"id": "mx", "name": "墨西哥", "markers": [
-   {"w": "ahorita", "weight": 2, "note": "时间弹性很大，可指马上、待会儿或过阵子"},
-   {"w": "orale", "weight": 3, "note": "好的、来吧，口语"},
-   {"w": "chido", "weight": 3, "note": "很棒，非正式"},
-   {"w": "guey", "weight": 3, "note": "哥们，熟人间用语，对陌生人可能冒犯"},
-   {"w": "wey", "weight": 3, "note": "同 güey"},
-   {"w": "mande", "weight": 2, "note": "“您说什么？”，礼貌回应"},
-   {"w": "hijole", "weight": 3, "note": "哎呀，表示意外或为难"},
-   {"w": "platicar", "weight": 1, "note": "聊一聊，墨西哥和中美洲常用"},
-   {"w": "a sus ordenes", "weight": 1, "note": "乐意为您效劳，服务性客套"}
-  ]},
-  {"id": "ar", "name": "阿根廷 / 乌拉圭", "markers": [
-   {"w": "che", "weight": 3, "note": "欸、朋友，亲切随意"},
-   {"w": "dale", "weight": 2, "note": "好、行，也可能是催促"},
-   {"w": "tenes", "weight": 2, "note": "vos 的动词形式（voseo），地方用法，不代表不尊重"},
-   {"w": "queres", "weight": 2, "note": "voseo 动词形式"},
-   {"w": "podes", "weight": 2, "note": "voseo 动词形式"},
-   {"w": "sos", "weight": 2, "note": "vos 的“是”"},
-   {"w": "viste", "weight": 1, "note": "“你知道吧”，常是口头习惯"},
-   {"w": "barbaro", "weight": 2, "note": "很棒，口语"},
-   {"w": "buenisimo", "weight": 1, "note": "太好了，不等于订单确认"},
-   {"w": "laburo", "weight": 3, "note": "工作，口语"},
-   {"w": "boludo", "weight": 3, "note": "熟人间打趣，对陌生人可能冒犯，高风险"},
-   {"w": "boluda", "weight": 3, "note": "同 boludo"}
-  ]},
-  {"id": "cl", "name": "智利", "markers": [
-   {"w": "si po", "weight": 3, "note": "句尾语气词 po，如 sí, po（对啊）"},
-   {"w": "ya po", "weight": 3, "note": "句尾语气词 po"},
-   {"w": "no po", "weight": 3, "note": "句尾语气词 po"},
-   {"w": "cachai", "weight": 3, "note": "懂吧？很口语"},
-   {"w": "al tiro", "weight": 3, "note": "马上，应确认具体时间"},
-   {"w": "altiro", "weight": 3, "note": "同 al tiro"},
-   {"w": "bacan", "weight": 2, "note": "很棒，非正式"},
-   {"w": "fome", "weight": 3, "note": "无聊、没意思"},
-   {"w": "weon", "weight": 3, "note": "语气跨度很大，高风险粗俗口语"},
-   {"w": "huevon", "weight": 2, "note": "同 weón"}
-  ]},
-  {"id": "co", "name": "哥伦比亚", "markers": [
-   {"w": "parce", "weight": 3, "note": "哥们，不适合首次称呼"},
-   {"w": "parcero", "weight": 3, "note": "同 parce"},
-   {"w": "de una", "weight": 2, "note": "马上、当然，确认时限"},
-   {"w": "que pena", "weight": 2, "note": "不好意思或真遗憾，依上下文而变"},
-   {"w": "bacano", "weight": 2, "note": "很棒，非正式"},
-   {"w": "listo", "weight": 1, "note": "好、准备好了，确认具体动作"}
-  ]},
-  {"id": "pe", "name": "秘鲁", "markers": [
-   {"w": "causa", "weight": 3, "note": "朋友，亲切熟络"},
-   {"w": "ya pe", "weight": 2, "note": "句尾语气词 pe"},
-   {"w": "si pe", "weight": 2, "note": "句尾语气词 pe"},
-   {"w": "chamba", "weight": 1, "note": "工作，秘鲁和墨西哥都常用"}
-  ]},
-  {"id": "ve", "name": "委内瑞拉", "markers": [
-   {"w": "chamo", "weight": 3, "note": "朋友、年轻人，正式场合慎用"},
-   {"w": "chama", "weight": 3, "note": "同 chamo"},
-   {"w": "fino", "weight": 1, "note": "很好"}
-  ]},
-  {"id": "ec", "name": "厄瓜多尔 / 玻利维亚", "markers": [
-   {"w": "nano", "weight": 2, "note": "兄弟，亲近称呼"},
-   {"w": "nana", "weight": 1, "note": "姐妹，亲近称呼"}
-  ]},
-  {"id": "es", "name": "西班牙（非拉美）", "markers": [
-   {"w": "vosotros", "weight": 3, "note": "西班牙用法，拉美一般用 ustedes"},
-   {"w": "vale", "weight": 2, "note": "好的，西班牙常用"},
-   {"w": "ordenador", "weight": 3, "note": "电脑，拉美多用 computadora"},
-   {"w": "movil", "weight": 2, "note": "手机，拉美多用 celular"},
-   {"w": "tio", "weight": 1, "note": "伙计，西班牙口语"}
-  ]},
-  {"id": "multi", "name": "多国通用口语", "markers": [
-   {"w": "chevere", "weight": 1, "note": "很好，哥伦比亚、委内瑞拉、秘鲁等常用"}
-  ]}
- ],
- "places": {"mx": ["ciudad de mexico", "guadalajara", "monterrey", "manzanillo", "veracruz", "lazaro cardenas", "tijuana"], "ar": ["buenos aires", "rosario", "mendoza", "montevideo", "mar del plata"], "cl": ["santiago", "valparaiso", "san antonio", "antofagasta", "iquique", "concepcion"], "co": ["bogota", "medellin", "cali", "barranquilla", "cartagena", "buenaventura"], "pe": ["callao", "lima", "arequipa", "trujillo", "paita"], "ve": ["caracas", "maracaibo", "puerto cabello", "la guaira"], "ec": ["guayaquil", "quito", "la paz", "cochabamba"], "es": ["madrid", "barcelona", "valencia", "sevilla"]},
- "lang": {
-  "pt": ["nao", "voce", "voces", "obrigado", "obrigada", "tambem", "muito", "estou", "entao", "pelo", "pela", "uma", "um", "isso", "sao", "fazer", "vamos ver", "tudo bem", "beleza", "a gente", "orcamento", "cotacao"],
-  "es": ["usted", "ustedes", "gracias", "muy", "estoy", "pero", "los", "las", "una", "por favor", "entonces", "nosotros", "ahora", "hola", "tambien", "pedido", "cotizacion", "saludos"]
- }
+  "source": "团队整理的地区口语线索（部分来自《南美贸易沟通用语与语气识别》），待母语者复核。地区判断只是概率线索。",
+  "regions": [
+    {
+      "id": "mx",
+      "name": "墨西哥",
+      "markers": [
+        {
+          "w": "ahorita",
+          "weight": 2,
+          "note": "时间弹性很大，可指马上、待会儿或过阵子"
+        },
+        {
+          "w": "orale",
+          "weight": 3,
+          "note": "好的、来吧，口语"
+        },
+        {
+          "w": "chido",
+          "weight": 3,
+          "note": "很棒，非正式"
+        },
+        {
+          "w": "guey",
+          "weight": 3,
+          "note": "哥们，熟人间用语，对陌生人可能冒犯"
+        },
+        {
+          "w": "wey",
+          "weight": 3,
+          "note": "同 güey"
+        },
+        {
+          "w": "mande",
+          "weight": 2,
+          "note": "“您说什么？”，礼貌回应"
+        },
+        {
+          "w": "hijole",
+          "weight": 3,
+          "note": "哎呀，表示意外或为难"
+        },
+        {
+          "w": "platicar",
+          "weight": 1,
+          "note": "聊一聊，墨西哥和中美洲常用"
+        },
+        {
+          "w": "a sus ordenes",
+          "weight": 1,
+          "note": "乐意为您效劳，服务性客套"
+        }
+      ]
+    },
+    {
+      "id": "ar",
+      "name": "阿根廷 / 乌拉圭",
+      "markers": [
+        {
+          "w": "che",
+          "weight": 3,
+          "note": "欸、朋友，亲切随意"
+        },
+        {
+          "w": "dale",
+          "weight": 2,
+          "note": "好、行，也可能是催促"
+        },
+        {
+          "w": "tenes",
+          "weight": 2,
+          "note": "vos 的动词形式（voseo），地方用法，不代表不尊重"
+        },
+        {
+          "w": "queres",
+          "weight": 2,
+          "note": "voseo 动词形式"
+        },
+        {
+          "w": "podes",
+          "weight": 2,
+          "note": "voseo 动词形式"
+        },
+        {
+          "w": "sos",
+          "weight": 2,
+          "note": "vos 的“是”"
+        },
+        {
+          "w": "viste",
+          "weight": 1,
+          "note": "“你知道吧”，常是口头习惯"
+        },
+        {
+          "w": "barbaro",
+          "weight": 2,
+          "note": "很棒，口语"
+        },
+        {
+          "w": "buenisimo",
+          "weight": 1,
+          "note": "太好了，不等于订单确认"
+        },
+        {
+          "w": "laburo",
+          "weight": 3,
+          "note": "工作，口语"
+        },
+        {
+          "w": "boludo",
+          "weight": 3,
+          "note": "熟人间打趣，对陌生人可能冒犯，高风险"
+        },
+        {
+          "w": "boluda",
+          "weight": 3,
+          "note": "同 boludo"
+        }
+      ]
+    },
+    {
+      "id": "cl",
+      "name": "智利",
+      "markers": [
+        {
+          "w": "si po",
+          "weight": 3,
+          "note": "句尾语气词 po，如 sí, po（对啊）"
+        },
+        {
+          "w": "ya po",
+          "weight": 3,
+          "note": "句尾语气词 po"
+        },
+        {
+          "w": "no po",
+          "weight": 3,
+          "note": "句尾语气词 po"
+        },
+        {
+          "w": "cachai",
+          "weight": 3,
+          "note": "懂吧？很口语"
+        },
+        {
+          "w": "al tiro",
+          "weight": 3,
+          "note": "马上，应确认具体时间"
+        },
+        {
+          "w": "altiro",
+          "weight": 3,
+          "note": "同 al tiro"
+        },
+        {
+          "w": "bacan",
+          "weight": 2,
+          "note": "很棒，非正式"
+        },
+        {
+          "w": "fome",
+          "weight": 3,
+          "note": "无聊、没意思"
+        },
+        {
+          "w": "weon",
+          "weight": 3,
+          "note": "语气跨度很大，高风险粗俗口语"
+        },
+        {
+          "w": "huevon",
+          "weight": 2,
+          "note": "同 weón"
+        }
+      ]
+    },
+    {
+      "id": "co",
+      "name": "哥伦比亚",
+      "markers": [
+        {
+          "w": "parce",
+          "weight": 3,
+          "note": "哥们，不适合首次称呼"
+        },
+        {
+          "w": "parcero",
+          "weight": 3,
+          "note": "同 parce"
+        },
+        {
+          "w": "de una",
+          "weight": 2,
+          "note": "马上、当然，确认时限"
+        },
+        {
+          "w": "que pena",
+          "weight": 2,
+          "note": "不好意思或真遗憾，依上下文而变"
+        },
+        {
+          "w": "bacano",
+          "weight": 2,
+          "note": "很棒，非正式"
+        },
+        {
+          "w": "listo",
+          "weight": 1,
+          "note": "好、准备好了，确认具体动作"
+        }
+      ]
+    },
+    {
+      "id": "pe",
+      "name": "秘鲁",
+      "markers": [
+        {
+          "w": "causa",
+          "weight": 3,
+          "note": "朋友，亲切熟络"
+        },
+        {
+          "w": "ya pe",
+          "weight": 2,
+          "note": "句尾语气词 pe"
+        },
+        {
+          "w": "si pe",
+          "weight": 2,
+          "note": "句尾语气词 pe"
+        },
+        {
+          "w": "chamba",
+          "weight": 1,
+          "note": "工作，秘鲁和墨西哥都常用"
+        }
+      ]
+    },
+    {
+      "id": "ve",
+      "name": "委内瑞拉",
+      "markers": [
+        {
+          "w": "chamo",
+          "weight": 3,
+          "note": "朋友、年轻人，正式场合慎用"
+        },
+        {
+          "w": "chama",
+          "weight": 3,
+          "note": "同 chamo"
+        },
+        {
+          "w": "fino",
+          "weight": 1,
+          "note": "很好"
+        }
+      ]
+    },
+    {
+      "id": "ec",
+      "name": "厄瓜多尔 / 玻利维亚",
+      "markers": [
+        {
+          "w": "nano",
+          "weight": 2,
+          "note": "兄弟，亲近称呼"
+        },
+        {
+          "w": "nana",
+          "weight": 1,
+          "note": "姐妹，亲近称呼"
+        }
+      ]
+    },
+    {
+      "id": "es",
+      "name": "西班牙（非拉美）",
+      "markers": [
+        {
+          "w": "vosotros",
+          "weight": 3,
+          "note": "西班牙用法，拉美一般用 ustedes"
+        },
+        {
+          "w": "vale",
+          "weight": 2,
+          "note": "好的，西班牙常用"
+        },
+        {
+          "w": "ordenador",
+          "weight": 3,
+          "note": "电脑，拉美多用 computadora"
+        },
+        {
+          "w": "movil",
+          "weight": 2,
+          "note": "手机，拉美多用 celular"
+        },
+        {
+          "w": "tio",
+          "weight": 1,
+          "note": "伙计，西班牙口语"
+        }
+      ]
+    },
+    {
+      "id": "multi",
+      "name": "多国通用口语",
+      "markers": [
+        {
+          "w": "chevere",
+          "weight": 1,
+          "note": "很好，哥伦比亚、委内瑞拉、秘鲁等常用"
+        }
+      ]
+    }
+  ],
+  "places": {
+    "mx": [
+      "ciudad de mexico",
+      "guadalajara",
+      "monterrey",
+      "manzanillo",
+      "veracruz",
+      "lazaro cardenas",
+      "tijuana"
+    ],
+    "ar": [
+      "buenos aires",
+      "rosario",
+      "mendoza",
+      "montevideo",
+      "mar del plata"
+    ],
+    "cl": [
+      "santiago",
+      "valparaiso",
+      "san antonio",
+      "antofagasta",
+      "iquique",
+      "concepcion"
+    ],
+    "co": [
+      "bogota",
+      "medellin",
+      "cali",
+      "barranquilla",
+      "cartagena",
+      "buenaventura"
+    ],
+    "pe": [
+      "callao",
+      "lima",
+      "arequipa",
+      "trujillo",
+      "paita"
+    ],
+    "ve": [
+      "caracas",
+      "maracaibo",
+      "puerto cabello",
+      "la guaira"
+    ],
+    "ec": [
+      "guayaquil",
+      "quito",
+      "la paz",
+      "cochabamba"
+    ],
+    "es": [
+      "madrid",
+      "barcelona",
+      "valencia",
+      "sevilla"
+    ]
+  },
+  "lang": {
+    "pt": [
+      "nao",
+      "voce",
+      "voces",
+      "obrigado",
+      "obrigada",
+      "tambem",
+      "muito",
+      "estou",
+      "entao",
+      "pelo",
+      "pela",
+      "uma",
+      "um",
+      "isso",
+      "sao",
+      "fazer",
+      "vamos ver",
+      "tudo bem",
+      "beleza",
+      "a gente",
+      "orcamento",
+      "cotacao"
+    ],
+    "es": [
+      "usted",
+      "ustedes",
+      "gracias",
+      "muy",
+      "estoy",
+      "pero",
+      "los",
+      "las",
+      "una",
+      "por favor",
+      "entonces",
+      "nosotros",
+      "ahora",
+      "hola",
+      "tambien",
+      "pedido",
+      "cotizacion",
+      "saludos"
+    ]
+  },
+  "groups": {
+    "_source": "Ramirez Vidal, Ouchi & Sakti (2026) LLM-Assisted Spanish Dialect Corpus Construction, SIGUL@LREC 2026, 表1；秘鲁在原表缺失、见于提示词，按地理归入南美",
+    "墨西哥": [
+      "墨西哥"
+    ],
+    "加勒比": [
+      "多米尼加",
+      "古巴",
+      "波多黎各"
+    ],
+    "中美洲": [
+      "危地马拉",
+      "洪都拉斯",
+      "萨尔瓦多",
+      "尼加拉瓜",
+      "哥斯达黎加",
+      "巴拿马"
+    ],
+    "南美": [
+      "厄瓜多尔",
+      "委内瑞拉",
+      "智利",
+      "哥伦比亚",
+      "玻利维亚",
+      "巴拉圭",
+      "秘鲁"
+    ],
+    "拉普拉塔": [
+      "阿根廷",
+      "乌拉圭"
+    ]
+  }
 }
