@@ -353,7 +353,7 @@ async function genFromIntent(text){
   const btn=document.getElementById('genIntent');
   btn.disabled=true;btn.textContent='生成中…';
   try{
-    const j=await API('/api/reply',{intent:text,lang:LANG,context:SRC,industry:document.getElementById('ind').value,history:MODE==='chat'?CHAT.slice(0,-1):undefined,pins:MODE==='chat'?PINS:undefined});
+    const j=await API('/api/reply',{intent:text,lang:LANG,context:SRC,industry:document.getElementById('ind').value,history:MODE==='chat'?CHAT.slice(0,-1):undefined,pins:MODE==='chat'?PINS:undefined,mode:MODE});
     if(!j.replies||!j.replies.length)throw new Error('模型没有返回回复');
     CUR=j.replies.map(r=>Object.assign(r,{bk:'回译中…'}));
     FROM_INTENT=true;picked=0;
@@ -368,6 +368,7 @@ async function genFromIntent(text){
     }catch(e){CUR.forEach(r=>r.bk='（回译失败：'+e.message+'）')}
     renderReplies();
   }catch(e){
+    if(MODE==='chat'){note('模型生成失败：'+e.message+'。对话模式没有本地模板（模板是邮件格式，不适合聊天），请排除问题后重试。',true);CUR=[];renderReplies();return}
     note('模型生成失败：'+e.message+'。下面是本地模板拼出的回复，不是模型按你的想法写的。',true);
     genLocal(text);
   }finally{btn.disabled=false;btn.textContent='按我的想法生成 →'}
@@ -427,7 +428,7 @@ function renderReplies(){
       document.getElementById('src').value='';document.getElementById('intent').value='';FROM_INTENT=false;
       note('已复制并记入对话。等客户回复后，把他的新消息贴进来继续分析。');show(1)};
   });
-  const r=CUR[picked],el=document.getElementById('check');
+  const r=CUR[picked],el=document.getElementById('check');if(!r){el.className='check';el.textContent='';return}
   el.className='check '+(r.ok?'ok':'bad');
   el.innerHTML=(r.ok?'✅ 决策推进检查：通过。':'⚠️ 决策推进检查：未通过。')+esc(r.what);
   const c=DATA.cons;
