@@ -5,10 +5,10 @@ const { REPLY_SYSTEM, replyUser } = require('../lib/prompts');
 const { shapeReplies } = require('../lib/shape');
 const mock = require('../lib/mock');
 
-module.exports = handler(async ({ intent, lang, context, industry }) => {
+module.exports = handler(async ({ intent, lang, context, industry, history }) => {
   if (!intent || !String(intent).trim()) throw bad('intent 不能为空');
   const l = lang === 'pt' ? 'pt' : 'es';
   if (!hasKey()) return { mock: true, ...shapeReplies(mock.replies(l)) };
-  const m = await chatJSON(REPLY_SYSTEM, replyUser(intent, l, context, industry), { temperature: 0.5 });
+  const m = await chatJSON(REPLY_SYSTEM, replyUser(intent, l, context, industry, history), { temperature: 0.5 });
   return { mock: false, ...shapeReplies(m) };
 });

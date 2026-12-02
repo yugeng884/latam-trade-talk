@@ -14,7 +14,7 @@ header{padding:14px 24px;border-bottom:1px solid var(--line);display:flex;justif
 .steps span{padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
 .steps span.on{color:var(--tx);border-color:var(--cn)}
 main{max-width:1200px;margin:0 auto;padding:28px 24px}
-.screen{display:none}.screen.active{display:block}
+.chatlog{max-height:340px;overflow:auto;display:flex;flex-direction:column;gap:10px;margin:10px 0}.bub{max-width:80%;padding:10px 12px;border-radius:10px;font-size:14px;line-height:1.5;white-space:pre-line}.bub.c{align-self:flex-start;background:#2a2112;border:1px solid #F5A623}.bub.m{align-self:flex-end;background:#12233a;border:1px solid #4A9EFF}.bub small{display:block;opacity:.7;margin-top:4px}.bub b{font-size:12px;opacity:.8}.screen{display:none}.screen.active{display:block}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
 h1{font-size:28px;margin:8px 0}h2{font-size:16px;margin:0 0 12px;color:var(--tx2);font-weight:600}
 .sub{color:var(--tx2);margin:0 0 20px}
@@ -82,6 +82,12 @@ mark{background:#F5A62333;color:var(--la);border-radius:4px;padding:0 3px;cursor
 <section id='screen-input' class='screen active'>
 <h1>读懂拉美客户的真实意思</h1>
 <p class='sub'>把客户邮件贴进来，30 秒告诉你他真正在说什么，并给出三套可直接发送的回复。</p>
+<div class='row' style='margin-bottom:12px'><div>模式：<span class='seg-ctl'><button id='mMail' class='on' type='button'>翻译邮件</button><button id='mChat' type='button'>翻译对话</button></span></div><span class='sub' id='modeTip' style='margin:0'>单封邮件，分析完即结束</span></div>
+<div class='panel' id='chatBox' style='display:none;margin-bottom:16px'>
+<div class='row'><h2 style='margin:0'>对话记录 <span class='sub' id='chatCount' style='margin:0'></span></h2><div><button class='ghost' id='addMine' type='button'>把输入框内容记为我方已发</button> <button class='ghost' id='endChat' type='button'>结束对话</button></div></div>
+<div class='chatlog' id='chatLog'></div>
+<p class='sub' style='margin:0;font-size:13px'>对话会保存在本浏览器里，刷新也不会丢；分析和生成回复时会带上最近的记录。点“结束对话”后清空。</p>
+</div>
 <div class='panel'>
 <textarea id='src' placeholder='在此粘贴西语邮件或 WhatsApp 消息…'></textarea>
 <div class='row'>
@@ -197,6 +203,7 @@ const DATA={
 };
 const SAMPLE='Hola, gracias por su cotización. Muy caro, tenemos otras opciones. Nuestro objetivo es 10 USD por pieza. Ahorita lo vemos con el jefe y le avisamos. Necesitamos la mercancía antes de fin de mes.';
 const CHIPS=['最低12美元，不能再降，但量到1000件可以再谈','可以降到11美元，但要T/T全款，月底前交货','先寄样品给他确认质量，价格之后再谈','12美元是底价，必须这周内确认，否则不保留产能'];
+let MODE=localStorage.getItem('latam_mode')||'mail',CHAT=JSON.parse(localStorage.getItem('latam_chat')||'[]');
 let LANG='es',CUR=DATA.replies,picked=1,FROM_INTENT=false,SRC='';
 const DEMO=JSON.parse(JSON.stringify(DATA));
 async function API(p,b){
@@ -217,9 +224,10 @@ async function runAnalyze(){
   const btn=document.getElementById('go');
   btn.disabled=true;btn.textContent='分析中…';
   try{
-    const j=await API('/api/analyze',{text:SRC,industry:document.getElementById('ind').value});
+    const j=await API('/api/analyze',{text:SRC,industry:document.getElementById('ind').value,history:MODE==='chat'?CHAT:undefined});
     if(!j.segs||!j.segs.length)throw new Error('模型没有返回逐句结果');
     Object.assign(DATA,{segs:j.segs,summary:j.summary,risks:j.risks,kv:j.kv,lights:j.lights,cons:j.cons});
+    if(MODE==='chat'){CHAT.push({who:'client',text:SRC,zh:j.segs.map(s=>s.zh).join(' '),t:Date.now()});saveChat()}
     note(j.mock?'演示模式：服务器没有配置 LLM_API_KEY，下面是示例分析，不是针对你输入内容的结果。':'');
     return true;
   }catch(e){
@@ -338,7 +346,7 @@ async function genFromIntent(text){
   const btn=document.getElementById('genIntent');
   btn.disabled=true;btn.textContent='生成中…';
   try{
-    const j=await API('/api/reply',{intent:text,lang:LANG,context:SRC,industry:document.getElementById('ind').value});
+    const j=await API('/api/reply',{intent:text,lang:LANG,context:SRC,industry:document.getElementById('ind').value,history:MODE==='chat'?CHAT.slice(0,-1):undefined});
     if(!j.replies||!j.replies.length)throw new Error('模型没有返回回复');
     CUR=j.replies.map(r=>Object.assign(r,{bk:'回译中…'}));
     FROM_INTENT=true;picked=0;
@@ -398,13 +406,19 @@ function renderReplies(){
     '<div><div class="lbl">'+langName+'原文</div><div class="es" style="white-space:pre-line">'+esc(pick(r))+'</div></div>'+
     '<div><div class="lbl">中文回译（对方读到的意思）</div><div class="bk" style="white-space:pre-line">'+esc(r.bk)+'</div></div>'+
     '<div class="react">预期反应：'+esc(r.react)+'</div>'+
-    '<button class="ghost" data-copy="'+i+'" type="button">复制'+langName+'</button></div>'
+    '<button class="ghost" data-copy="'+i+'" type="button">复制'+langName+'</button>'+(MODE==='chat'?' <button data-send="'+i+'" type="button">用这条，记入对话 →</button>':'')+'</div>'
   ).join('');
   document.querySelectorAll('#cards .card').forEach(c=>{
     c.onclick=()=>{picked=+c.dataset.i;renderReplies()};
   });
   document.querySelectorAll('#cards button[data-copy]').forEach(b=>{
     b.onclick=e=>{e.stopPropagation();copyText(pick(CUR[+b.dataset.copy]),b)};
+  });
+  document.querySelectorAll('#cards button[data-send]').forEach(b=>{
+    b.onclick=e=>{e.stopPropagation();const r=CUR[+b.dataset.send];const t=pick(r);copyText(t);
+      CHAT.push({who:'me',text:t,zh:FROM_INTENT?String(r.bk||'').replace('回译中…',''):(r.zh||''),t:Date.now()});saveChat();
+      document.getElementById('src').value='';document.getElementById('intent').value='';FROM_INTENT=false;
+      note('已复制并记入对话。等客户回复后，把他的新消息贴进来继续分析。');show(1)};
   });
   const r=CUR[picked],el=document.getElementById('check');
   el.className='check '+(r.ok?'ok':'bad');
@@ -437,6 +451,26 @@ function show(n){
   });
   window.scrollTo(0,0);
 }
+function saveChat(){localStorage.setItem('latam_chat',JSON.stringify(CHAT));renderChat()}
+function renderChat(){
+  document.getElementById('chatCount').textContent=CHAT.length?'（'+CHAT.length+' 条）':'（还没有消息）';
+  document.getElementById('chatLog').innerHTML=CHAT.length?CHAT.map(m=>'<div class="bub '+(m.who==='me'?'m':'c')+'"><b>'+(m.who==='me'?'我方':'客户')+'</b>\n'+esc(m.text)+(m.zh?'<small>'+esc(m.zh)+'</small>':'')+'</div>').join(''):'<p class="sub" style="margin:0">把客户发来的第一条消息贴到下面，点“分析”开始。</p>';
+  const l=document.getElementById('chatLog');l.scrollTop=l.scrollHeight;
+}
+function setMode(m){
+  MODE=m;localStorage.setItem('latam_mode',m);
+  document.getElementById('mMail').classList.toggle('on',m==='mail');
+  document.getElementById('mChat').classList.toggle('on',m==='chat');
+  document.getElementById('chatBox').style.display=m==='chat'?'block':'none';
+  document.getElementById('modeTip').textContent=m==='chat'?'多轮对话：每条消息都会结合之前的记录来解读和回复':'单封邮件，分析完即结束';
+  document.getElementById('src').placeholder=m==='chat'?'粘贴客户发来的最新一条消息…':'在此粘贴西语邮件或 WhatsApp 消息…';
+  document.getElementById('again').textContent=m==='chat'?'客户又回复了 →':'分析新邮件';
+  renderChat();
+}
+document.getElementById('mMail').onclick=()=>setMode('mail');
+document.getElementById('mChat').onclick=()=>setMode('chat');
+document.getElementById('addMine').onclick=()=>{const t=document.getElementById('src').value.trim();if(!t){document.getElementById('src').focus();return}CHAT.push({who:'me',text:t,t:Date.now()});saveChat();document.getElementById('src').value=''};
+document.getElementById('endChat').onclick=()=>{if(CHAT.length&&!confirm('结束并清空这段对话？建议先复制共识摘要。'))return;CHAT=[];saveChat();note('')};
 /* EVENTS */
 document.getElementById('sample').onclick=()=>{document.getElementById('src').value=SAMPLE};
 document.getElementById('go').onclick=async()=>{
@@ -469,6 +503,7 @@ document.getElementById('to3').onclick=()=>{renderReplies();show(3)};
 document.getElementById('back2').onclick=()=>show(2);
 document.getElementById('again').onclick=()=>{document.getElementById('src').value='';show(1)};
 document.getElementById('copyCons').onclick=e=>copyText(consText(),e.target);
+setMode(MODE);
 
 // 行业下拉框：HTML 里已写死一份，这里再从 industries.json 补上缺的（两边都改最稳）
 (async function loadIndustries(){
