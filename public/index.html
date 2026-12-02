@@ -200,15 +200,17 @@ const CHIPS=['最低12美元，不能再降，但量到1000件可以再谈','可
 let LANG='es',CUR=DATA.replies,picked=1,FROM_INTENT=false,SRC='';
 const DEMO=JSON.parse(JSON.stringify(DATA));
 async function API(p,b){
-  const r=await fetch(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+  if(location.protocol==='file:')throw new Error('请用 http://localhost:3000 打开本页（先运行 node server.js）。双击打开的页面连不上后端。');
+  let r;try{r=await fetch(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)})}catch(_){throw new Error('连不上服务器，请确认 node server.js 仍在运行')}
   const j=await r.json().catch(()=>({}));
-  if(!r.ok)throw new Error(j.error||('HTTP '+r.status));
+  if(!r.ok)throw new Error(explainErr(r.status,j));
   return j;
 }
-function note(t){
+function explainErr(s,j){const d=(j&&j.detail)||'';if(/402|Insufficient Balance/i.test(d))return '模型账户余额不足，请到 DeepSeek 平台充值后重试';if(/401|Authentication|invalid.*key/i.test(d))return 'API Key 无效或已过期，请检查 .env 里的 LLM_API_KEY';if(s===429)return (j&&j.error)||'请求太频繁，请一分钟后再试';return ((j&&j.error)||('HTTP '+s))+(d?'（'+d+'）':'');}
+function note(t,err){
   let n=document.getElementById('apiNote');
   if(!n){n=document.createElement('div');n.id='apiNote';n.className='alert';n.style.cssText='max-width:1200px;margin:12px auto 0';document.querySelector('header').after(n)}
-  n.style.display=t?'block':'none';n.textContent=t||'';
+  n.style.cssText='max-width:1200px;margin:12px auto 0'+(err?';background:#3a1418;border:1px solid #FF5A5A;border-left:4px solid #FF5A5A;color:#FF5A5A;font-weight:600':'');n.style.display=t?'block':'none';n.textContent=t||'';
 }
 async function runAnalyze(){
   SRC=document.getElementById('src').value;
@@ -219,9 +221,10 @@ async function runAnalyze(){
     if(!j.segs||!j.segs.length)throw new Error('模型没有返回逐句结果');
     Object.assign(DATA,{segs:j.segs,summary:j.summary,risks:j.risks,kv:j.kv,lights:j.lights,cons:j.cons});
     note(j.mock?'演示模式：服务器没有配置 LLM_API_KEY，下面是示例分析，不是针对你输入内容的结果。':'');
+    return true;
   }catch(e){
-    Object.assign(DATA,JSON.parse(JSON.stringify(DEMO)));
-    note('分析服务暂时不可用，已显示示例数据（'+e.message+'）。');
+    note('分析失败：'+e.message+'。下面不会再显示示例内容，以免误认为是你这封邮件的结果。',true);
+    return false;
   }finally{btn.disabled=false;btn.textContent='分析 →'}
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -350,7 +353,7 @@ async function genFromIntent(text){
     }catch(e){CUR.forEach(r=>r.bk='（回译失败：'+e.message+'）')}
     renderReplies();
   }catch(e){
-    note('回复接口暂时不可用，已改用本地模板生成（'+e.message+'）。');
+    note('模型生成失败：'+e.message+'。下面是本地模板拼出的回复，不是模型按你的想法写的。',true);
     genLocal(text);
   }finally{btn.disabled=false;btn.textContent='按我的想法生成 →'}
 }
@@ -438,7 +441,8 @@ function show(n){
 document.getElementById('sample').onclick=()=>{document.getElementById('src').value=SAMPLE};
 document.getElementById('go').onclick=async()=>{
   if(!document.getElementById('src').value.trim()){document.getElementById('src').value=SAMPLE}
-  await runAnalyze();
+  const ok=await runAnalyze();
+  if(!ok)return;
   if(!document.getElementById('src').value.trim()){document.getElementById('src').value=SAMPLE}
   renderAnalysis();
   show(2);
