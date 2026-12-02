@@ -72,6 +72,7 @@
    {"w": "chevere", "weight": 1, "note": "很好，哥伦比亚、委内瑞拉、秘鲁等常用"}
   ]}
  ],
+ "places": {"mx": ["ciudad de mexico", "guadalajara", "monterrey", "manzanillo", "veracruz", "lazaro cardenas", "tijuana"], "ar": ["buenos aires", "rosario", "mendoza", "montevideo", "mar del plata"], "cl": ["santiago", "valparaiso", "san antonio", "antofagasta", "iquique", "concepcion"], "co": ["bogota", "medellin", "cali", "barranquilla", "cartagena", "buenaventura"], "pe": ["callao", "lima", "arequipa", "trujillo", "paita"], "ve": ["caracas", "maracaibo", "puerto cabello", "la guaira"], "ec": ["guayaquil", "quito", "la paz", "cochabamba"], "es": ["madrid", "barcelona", "valencia", "sevilla"]},
  "lang": {
   "pt": ["nao", "voce", "voces", "obrigado", "obrigada", "tambem", "muito", "estou", "entao", "pelo", "pela", "uma", "um", "isso", "sao", "fazer", "vamos ver", "tudo bem", "beleza", "a gente", "orcamento", "cotacao"],
   "es": ["usted", "ustedes", "gracias", "muy", "estoy", "pero", "los", "las", "una", "por favor", "entonces", "nosotros", "ahora", "hola", "tambien", "pedido", "cotizacion", "saludos"]
