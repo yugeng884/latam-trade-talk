@@ -731,8 +731,7 @@
     {
       "phrase": "Lo que pasa es que…",
       "variants": [
-        "lo que pasa es que",
-        "es que"
+        "lo que pasa es que"
       ],
       "region": "拉美通用",
       "zh": "是这样的……（引出理由）",
@@ -845,7 +844,6 @@
       "phrase": "Ta heavy / Po ta bien",
       "variants": [
         "ta heavy",
-        "ta bien",
         "po ta bien"
       ],
       "region": "多米尼加",
