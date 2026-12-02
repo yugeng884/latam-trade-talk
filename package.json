@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "test": "node tests/detect-cases.js && node tests/data-sync.js",
+    "test": "node tests/detect-cases.js && node tests/normalize-cases.js && node tests/data-sync.js",
     "sync": "cp data/industries.json public/industries.json",
     "sync:win": "copy /Y data\\industries.json public\\industries.json"
   }
