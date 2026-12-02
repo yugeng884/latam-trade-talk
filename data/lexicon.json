@@ -762,6 +762,33 @@
     "qué pena"
    ],
    "advice": "对方使用缓和或道歉表达；结合后续内容判断"
+  },
+  {
+   "label": "施压或最后通牒",
+   "clues": [
+    "si no ... no compro",
+    "sino no",
+    "caso contrário",
+    "senão",
+    "cancelo o pedido",
+    "renuncio",
+    "tenho muitos fornecedores",
+    "otros proveedores",
+    "compro na concorrência"
+   ],
+   "advice": "对方用取消订单、换供应商、不合作作筹码；多数是议价手段而非最终决定。不要口头让步，先确认真正的底线条件，再用书面方案回应"
+  },
+  {
+   "label": "有条件接受",
+   "clues": [
+    "si aceptan",
+    "se vocês",
+    "si ustedes",
+    "con la condición",
+    "aceito ... mas",
+    "pero peço"
+   ],
+   "advice": "对方愿意成交但附带条件；逐条列出条件并书面确认，条件不满足时不构成订单"
   }
  ]
 }
