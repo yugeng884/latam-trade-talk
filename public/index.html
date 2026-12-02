@@ -14,7 +14,7 @@ header{padding:14px 24px;border-bottom:1px solid var(--line);display:flex;justif
 .steps span{padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
 .steps span.on{color:var(--tx);border-color:var(--cn)}
 main{max-width:1200px;margin:0 auto;padding:28px 24px}
-.chatlog{max-height:340px;overflow:auto;display:flex;flex-direction:column;gap:10px;margin:10px 0}.bub{max-width:80%;padding:10px 12px;border-radius:10px;font-size:14px;line-height:1.5;white-space:pre-line}.bub.c{align-self:flex-start;background:#2a2112;border:1px solid #F5A623}.bub.m{align-self:flex-end;background:#12233a;border:1px solid #4A9EFF}.bub small{display:block;opacity:.7;margin-top:4px}.bub b{font-size:12px;opacity:.8}.pinbtn{float:right;background:none;border:none;cursor:pointer;font-size:15px;opacity:.45;padding:0 2px;color:inherit}.pinbtn.on{opacity:1;color:#FFD666}.pinitem{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #2a2f3a;font-size:14px}.pinitem .who{font-size:12px;opacity:.75;white-space:nowrap}.pinitem input{flex:1;background:transparent;border:1px solid #2a2f3a;color:inherit;border-radius:6px;padding:3px 6px;font-size:12px;margin-top:4px;width:100%}.screen{display:none}.screen.active{display:block}
+.chatlog{max-height:340px;overflow:auto;display:flex;flex-direction:column;gap:10px;margin:10px 0}.bub{max-width:80%;padding:10px 12px;border-radius:10px;font-size:14px;line-height:1.5;white-space:pre-line}.bub.c{align-self:flex-start;background:#2a2112;border:1px solid #F5A623}.bub.m{align-self:flex-end;background:#12233a;border:1px solid #4A9EFF}.bub small{display:block;opacity:.7;margin-top:4px}.bub b{font-size:12px;opacity:.8}.pinbtn{float:right;background:none;border:none;cursor:pointer;font-size:15px;opacity:.45;padding:0 2px;color:inherit}.pinbtn.on{opacity:1;color:#FFD666}.pinitem{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #2a2f3a;font-size:14px}.pinitem .who{font-size:12px;opacity:.75;white-space:nowrap}.pinitem input{flex:1;background:transparent;border:1px solid #2a2f3a;color:inherit;border-radius:6px;padding:3px 6px;font-size:12px;margin-top:4px;width:100%}.keyb{display:inline-block;margin:4px 0 0 6px;padding:1px 8px;border-radius:10px;font-size:12px;background:#3a3214;color:#FFD666;border:1px solid #FFD666}.seg.key{border-left:3px solid #FFD666;padding-left:8px}.pinitem .auto{font-size:11px;color:#FFD666;margin-left:4px}.screen{display:none}.screen.active{display:block}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
 h1{font-size:28px;margin:8px 0}h2{font-size:16px;margin:0 0 12px;color:var(--tx2);font-weight:600}
 .sub{color:var(--tx2);margin:0 0 20px}
@@ -232,6 +232,7 @@ async function runAnalyze(){
     const j=await API('/api/analyze',{text:SRC,industry:document.getElementById('ind').value,history:MODE==='chat'?CHAT:undefined,pins:MODE==='chat'?PINS:undefined});
     if(!j.segs||!j.segs.length)throw new Error('模型没有返回逐句结果');
     Object.assign(DATA,{segs:j.segs,summary:j.summary,risks:j.risks,kv:j.kv,lights:j.lights,cons:j.cons});
+    if(MODE==='chat'){let n=0;j.segs.forEach(s=>{if(s.key&&!isPinned(s.es)){PINS.push({who:'client',text:s.es,zh:s.zh,memo:s.key.type+(s.key.point?'：'+s.key.point:''),auto:true,t:Date.now()});n++}});localStorage.setItem('latam_pins',JSON.stringify(PINS));if(n)setTimeout(()=>note('已自动提取 '+n+' 条重点放进“重点记录”，不需要的可以点 ✕ 删掉。'),0)}
     if(MODE==='chat'){CHAT.push({who:'client',text:SRC,zh:j.segs.map(s=>s.zh).join(' '),t:Date.now()});saveChat()}
     note(j.mock?'演示模式：服务器没有配置 LLM_API_KEY，下面是示例分析，不是针对你输入内容的结果。':'');
     return true;
@@ -246,7 +247,7 @@ function renderAnalysis(){
   document.getElementById('segs').innerHTML=DATA.segs.map((s,i)=>{
     let es=esc(s.es);
     if(s.mark){es=es.replace(esc(s.mark),'<mark data-i="'+i+'">'+esc(s.mark)+'</mark>')}
-    return '<div class="seg">'+(MODE==='chat'?'<button class="pinbtn'+(isPinned(s.es)?' on':'')+'" data-pseg="'+i+'" title="标为重点" type="button">'+(isPinned(s.es)?'★':'☆')+'</button>':'')+'<div class="es">'+es+'</div><div class="zh">'+esc(s.zh)+'</div><span class="tag '+s.tag[0]+'">'+esc(s.tag[1])+'</span>'+(s.note?'<div class="note" id="note'+i+'">'+esc(s.note)+'</div>':'')+'</div>';
+    return '<div class="seg'+(s.key?' key':'')+'">'+(MODE==='chat'?'<button class="pinbtn'+(isPinned(s.es)?' on':'')+'" data-pseg="'+i+'" title="标为重点" type="button">'+(isPinned(s.es)?'★':'☆')+'</button>':'')+'<div class="es">'+es+'</div><div class="zh">'+esc(s.zh)+'</div><span class="tag '+s.tag[0]+'">'+esc(s.tag[1])+'</span>'+(s.key?'<span class="keyb">🔑 '+esc(s.key.type)+(s.key.point?'：'+esc(s.key.point):'')+'</span>':'')+(s.note?'<div class="note" id="note'+i+'">'+esc(s.note)+'</div>':'')+'</div>';
   }).join('');
   document.querySelectorAll('#segs button[data-pseg]').forEach(b=>b.onclick=()=>{const s=DATA.segs[+b.dataset.pseg];togglePin({who:'client',text:s.es,zh:s.zh});renderAnalysis()});
   document.querySelectorAll('#segs mark').forEach(m=>{
@@ -471,7 +472,7 @@ function savePins(){localStorage.setItem('latam_pins',JSON.stringify(PINS));rend
 function renderPins(){
   document.getElementById('pinBox').style.display=MODE==='chat'?'block':'none';
   document.getElementById('pinCount').textContent='（'+PINS.length+' 条）';
-  document.getElementById('pinList').innerHTML=PINS.length?PINS.map((p,i)=>'<div class="pinitem"><span class="who">'+(p.who==='me'?'我方':'客户')+'</span><div style="flex:1">'+esc(p.text)+(p.zh?'<div class="sub" style="margin:2px 0 0;font-size:12px">'+esc(p.zh)+'</div>':'')+'<input data-memo="'+i+'" placeholder="备注（可选）" value="'+esc(p.memo||'')+'"></div><button class="pinbtn on" data-unpin="'+i+'" title="移出重点" type="button">✕</button></div>').join(''):'<p class="sub" style="margin:6px 0">还没有重点。</p>';
+  document.getElementById('pinList').innerHTML=PINS.length?PINS.map((p,i)=>'<div class="pinitem"><span class="who">'+(p.who==='me'?'我方':'客户')+(p.auto?'<span class="auto">自动</span>':'')+'</span><div style="flex:1">'+esc(p.text)+(p.zh?'<div class="sub" style="margin:2px 0 0;font-size:12px">'+esc(p.zh)+'</div>':'')+'<input data-memo="'+i+'" placeholder="备注（可选）" value="'+esc(p.memo||'')+'"></div><button class="pinbtn on" data-unpin="'+i+'" title="移出重点" type="button">✕</button></div>').join(''):'<p class="sub" style="margin:6px 0">还没有重点。</p>';
   document.querySelectorAll('#pinList input[data-memo]').forEach(el=>el.onchange=()=>{PINS[+el.dataset.memo].memo=el.value;localStorage.setItem('latam_pins',JSON.stringify(PINS))});
   document.querySelectorAll('#pinList button[data-unpin]').forEach(b=>b.onclick=()=>{PINS.splice(+b.dataset.unpin,1);savePins()});
 }
