@@ -252,6 +252,15 @@ header.stuck{box-shadow:0 8px 24px #00000099;border-bottom-color:#3A4054}
 #chatLog .bub.hidezh small{display:none}
 #chatLog .bub:hover{outline:1px dashed #3A4054;outline-offset:2px}
 
+
+/* ===================== 磁力滑出（2026-12-05 追加） ===================== */
+[data-mag]{opacity:0;translate:0 46px;scale:.985;transform:translate3d(0,0,0);
+  transition:opacity .55s var(--ease-out),translate .85s cubic-bezier(.16,.84,.24,1.06),scale .85s cubic-bezier(.16,.84,.24,1.06)}
+[data-mag].in{opacity:1;translate:0 0;scale:1}
+[data-mag].mag-on{transition:opacity .55s var(--ease-out),translate .85s cubic-bezier(.16,.84,.24,1.06),scale .85s cubic-bezier(.16,.84,.24,1.06),transform .34s cubic-bezier(.33,1,.68,1)}
+[data-mag].in{will-change:auto}
+@media(prefers-reduced-motion:reduce){[data-mag]{opacity:1!important;translate:none!important;scale:none!important;transform:none!important}}
+
 </style>
 </head>
 <body>
@@ -1358,6 +1367,88 @@ if(!localStorage.getItem('latam_seen_tour')){
 /* --- 初始化 --- */
 if(!srcEl.value){const d=localStorage.getItem('latam_draft');if(d)srcEl.value=d}
 updateMeta();paintHint();
+})();
+
+
+/* ==================== 磁力滑出 ==================== */
+(function(){
+const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce||!('IntersectionObserver' in window))return;
+
+const AMP=18;            // 磁力位移幅度（px）
+const RISE=46;           // 初始上滑距离（与 CSS 里的 46px 对应）
+let obs=null,ticking=false;
+
+/* 只观察当前屏幕里的块；已滚过视口上方的直接显示，避免"跳一下" */
+function panels(){return Array.from(document.querySelectorAll('.screen.active .panel, .screen.active .cols > *'))}
+
+function revealNow(el){
+  el.style.transitionDelay='0ms';
+  el.classList.add('in','mag-on');
+}
+
+function refresh(){
+  if(!obs){
+    obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting)return;
+        e.target.classList.add('in','mag-on');
+        obs.unobserve(e.target);
+      });
+    },{threshold:0.01,rootMargin:'0px 0px -6% 0px'});
+  }
+  const list=panels();
+  /* 1) 同步打上起点（透明 + 下移），并强制一次回流，确保过渡有起点 */
+  list.forEach(function(el){
+    el.setAttribute('data-mag','');
+    el.classList.remove('in','mag-on');
+    el.style.transform='translate3d(0,0,0)';
+  });
+  void document.body.offsetHeight;
+
+  /* 2) 视口里的立刻播放（错峰交给 transitionDelay），视口上方的直接显示，
+        剩下的挂观察器——整段不依赖 requestAnimationFrame，避免节流时白屏 */
+  const vh=window.innerHeight;
+  list.forEach(function(el,i){
+    el.style.transitionDelay=(i%3)*70+'ms';
+    const r=el.getBoundingClientRect();
+    if(r.top<vh*0.94&&r.bottom>40){el.classList.add('in','mag-on')}
+    else if(r.bottom<=0){revealNow(el)}
+    else{obs.observe(el)}
+  });
+  onScroll();
+}
+
+/* 滚动时按「离屏幕中心多远」给一点点磁力位移，越靠近中心越被吸上来 */
+function onScroll(){
+  if(ticking)return;ticking=true;
+  requestAnimationFrame(function(){
+    ticking=false;
+    const vh=window.innerHeight,mid=vh/2;
+    /* 兜底：滚动过程中若有块因观察器未触发还藏着，进视口就放出来 */
+    document.querySelectorAll('.screen.active [data-mag]:not(.in)').forEach(function(el){
+      const b=el.getBoundingClientRect();
+      if(b.top<vh*0.94&&b.bottom>40)el.classList.add('in','mag-on');
+    });
+    document.querySelectorAll('.screen.active [data-mag].mag-on').forEach(function(el){
+      const r=el.getBoundingClientRect();
+      if(r.bottom<-80||r.top>vh+80)return;
+      let k=((r.top+r.height/2)-mid)/vh;
+      k=Math.max(-1,Math.min(1,k));
+      const y=(-k*AMP).toFixed(2);
+      el.style.transform='translate3d(0,'+y+'px,0)';
+    });
+  });
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',onScroll,{passive:true});
+
+/* 切换屏幕时重新播放一次（第二屏、第三屏各自滑出） */
+const _show=show;
+show=function(){_show.apply(this,arguments);refresh()};
+
+/* 首屏初始化 */
+refresh();
 })();
 
 </script>
