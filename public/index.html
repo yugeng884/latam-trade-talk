@@ -197,6 +197,61 @@ button.armed::after{content:"";position:absolute;left:0;bottom:0;height:2px;back
 .calc .out .n{font-variant-numeric:tabular-nums}
 /* 15. 无动画偏好兜底（必须放最后） */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ===================== 互动层 v2（2026-12-05 追加） ===================== */
+#srcMeta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:8px 0 0;font-size:12.5px;color:var(--tx2);min-height:18px}
+#srcMeta b{color:var(--tx);font-weight:600}
+#srcMeta .lg{color:var(--cn)}
+#srcMeta .rt{margin-left:auto}
+.panel.ready #go{box-shadow:0 0 0 1px #F5A62399,0 8px 22px -8px #F5A62366}
+.panel.ready #go:hover{box-shadow:0 0 0 1px #F5A623cc,0 10px 26px -8px #F5A62388}
+#segsHint{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--tx2);margin:0 0 10px}
+#segsHint .rt{margin-left:auto;color:var(--la)}
+.seg{transition:background var(--d1),box-shadow var(--d1)}
+.seg.cur{background:#4A9EFF0d;box-shadow:inset 3px 0 0 var(--cn);border-radius:8px;padding-left:10px}
+.steps span{user-select:none}
+#cards .card{position:relative;transition:transform var(--d2) var(--ease-out),opacity var(--d2),border-color var(--d2)}
+#cards .card:not(.sel){opacity:.82}
+#cards .card:not(.sel):hover{opacity:1;transform:translateY(-2px)}
+#cards .card.sel{transform:translateY(-1px)}
+#cards .card.sel::before{content:"✔ 已选";position:absolute;top:8px;right:10px;font-size:11px;color:var(--la);border:1px solid #F5A62355;border-radius:999px;padding:1px 7px;background:#F5A62314}
+.pbar{position:relative;height:18px;margin:14px 0 2px;border-radius:8px;background:#151821;border:1px solid var(--line);overflow:hidden}
+.pbar .band{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#F5A62333,#4A9EFF26)}
+.pbar .tick{position:absolute;top:0;bottom:0;width:2px;transform:translateX(-1px)}
+.pbar .tick.be{background:#8B92A5}
+.pbar .tick.our{background:var(--cn)}
+.pbar .tick.tgt{background:var(--la)}
+.pbar .lg{display:none}
+.pbar .lg.be{color:#9AA1B2}
+.pbar .lg.our{color:#7FB8FF}
+.pnum{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:var(--tx2);margin:7px 0 0}
+.pnum i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.pnum b{color:var(--tx);font-weight:600;font-variant-numeric:tabular-nums}
+.pnum .gap{color:var(--la)}
+.sld-h{font-size:11.5px;color:var(--tx2);margin:14px 0 2px}
+.plegend{font-size:11.5px;color:var(--tx2);margin:0 0 4px}
+.sld{display:grid;gap:4px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.sld label{font-size:12.5px;color:var(--tx2);display:flex;justify-content:space-between}
+.sld label b{color:var(--tx)}
+.sld input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:grab}
+.sld input[type=range]:active{cursor:grabbing}
+.sld input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:#2E3348}
+.sld input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:var(--la);border:2px solid #0F1117;box-shadow:0 0 0 1px #F5A62399;transition:transform var(--d1)}
+.sld input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.15)}
+.sld input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:#2E3348}
+.sld input[type=range]::-moz-range-thumb{width:14px;height:14px;border:2px solid #0F1117;border-radius:50%;background:var(--la)}
+#tour{position:fixed;right:20px;bottom:20px;width:320px;background:#1A1D27;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 18px 44px #000000cc;z-index:120;font-size:13px;line-height:1.65;color:var(--tx)}
+#tour h4{margin:0 0 8px;font-size:14px}
+#tour ol{margin:0;padding-left:18px}
+#tour li{margin:4px 0}
+#tour .k{margin-top:10px;font-size:12px;color:var(--tx2)}
+#tour button{margin-top:12px;width:100%}
+#tour.on{animation:screenIn .3s var(--ease-out) both}
+header.stuck{box-shadow:0 8px 24px #00000099;border-bottom-color:#3A4054}
+#chatLog .bub{cursor:pointer}
+#chatLog .bub.hidezh small{display:none}
+#chatLog .bub:hover{outline:1px dashed #3A4054;outline-offset:2px}
+
 </style>
 </head>
 <body>
@@ -1111,6 +1166,200 @@ if(ss){
 }
 renderGroups();renderBuyers();renderStrip();
 })();
+
+/* ==================== 互动层 v2 ==================== */
+(function(){
+const $=id=>document.getElementById(id);
+const on=(el,ev,fn)=>{if(el)el.addEventListener(ev,fn)};
+const isTyping=t=>/^(INPUT|TEXTAREA|SELECT|OPTION)$/.test((t&&t.tagName)||'');
+const srcEl=$('src'), srcPanel=srcEl.closest('.panel');
+
+/* --- 1. 输入区即时反馈：字数 / 句数 / 语种粗判 / 快捷键 --- */
+const meta=document.createElement('div');meta.id='srcMeta';srcEl.after(meta);
+const RE_PT=/[ãõ]|\b(voc[eê]|obrigad[oa]|pe[cç]a|frete|prazo|n[aã]o|desumidificador)\b/i;
+const RE_ES=/[ñ¿¡]|\b(usted|cotizaci[oó]n|precio|gracias|cliente|válvula|señor)\b/i;
+function updateMeta(){
+  const t=srcEl.value, chars=t.replace(/\s/g,'').length;
+  const sents=t.split(/[.!?。！？\n]+/).filter(s=>s.trim().length>1).length;
+  const lg=RE_PT.test(t)?'疑似葡语':RE_ES.test(t)?'疑似西语':'';
+  srcPanel.classList.toggle('ready',chars>0);
+  const tip=MODE==='chat'?'Enter 发送 · Shift+Enter 换行':'Ctrl+Enter 直接分析';
+  meta.innerHTML=chars
+    ? '<span><b>'+chars+'</b> 字</span><span><b>'+sents+'</b> 句</span>'+(lg?'<span class="lg">'+lg+'</span>':'')+'<span class="rt">'+tip+'</span>'
+    : '<span>粘贴客户的西语 / 葡语原文，或点右边「换一个示例」</span>';
+}
+let META_T=null;
+function saveDraft(){try{localStorage.setItem('latam_draft',srcEl.value)}catch(e){}}
+on(srcEl,'input',()=>{clearTimeout(META_T);META_T=setTimeout(updateMeta,120);saveDraft()});
+
+/* --- 2. 示例轮播（邮件 / 巴西 WhatsApp / 智利技术询盘） --- */
+const SAMPLES=[
+  SAMPLE,
+  'Bom dia! Recebemos a cotação do desumidificador com dois painéis. O preço ficou 18% acima do nosso concorrente atual. Conseguem revisar para 92 USD por unidade? Precisamos de 500 peças para o porto de Santos até o fim do mês.',
+  'Estimado señor, revisamos su cotización. El precio de la válvula de bola nos parece alto para un volumen de 2.000 unidades. Si mantienen el precio, necesitaríamos 60 días de crédito. ¿Qué opina?'
+];
+let sIdx=0;
+const sBtn=$('sample');
+function paintSample(){sBtn.textContent='换一个示例（'+(sIdx+1)+'/'+SAMPLES.length+'）'}
+if(sBtn){
+  sBtn.onclick=()=>{sIdx=(sIdx+1)%SAMPLES.length;srcEl.value=SAMPLES[sIdx];paintSample();updateMeta();srcEl.focus()};
+  paintSample();
+}
+
+/* --- 3. 逐句导航：↑↓ 移动、Enter 展开、已看进度 --- */
+const segsEl=$('segs');
+let SEG_CUR=-1, SEG_SEEN=new Set();
+const hint=document.createElement('div');hint.id='segsHint';
+segsEl.parentNode.insertBefore(hint,segsEl);
+function paintHint(){
+  const n=(DATA.segs||[]).length, seen=SEG_SEEN.size;
+  const right=n?(seen>=n?'全部 '+n+' 句已看过 ✓':'已看 '+seen+'/'+n+' 句'):'';
+  hint.innerHTML='<kbd>↑</kbd><kbd>↓</kbd> 逐句看 · <kbd>Enter</kbd> 展开解释 · 也可直接点橙色词'+(right?'<span class="rt">'+right+'</span>':'');
+}
+function focusSeg(i){
+  const list=segsEl.querySelectorAll('.seg');if(!list.length)return;
+  SEG_CUR=Math.max(0,Math.min(list.length-1,i));
+  list.forEach((s,k)=>s.classList.toggle('cur',k===SEG_CUR));
+  SEG_SEEN.add(SEG_CUR);paintHint();
+  list[SEG_CUR].scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function openNote(i){
+  const list=segsEl.querySelectorAll('.seg'), seg=list[i];if(!seg)return;
+  const n=seg.querySelector('.note');if(!n)return;
+  document.querySelectorAll('#segs .note.open').forEach(x=>x.classList.remove('open'));
+  document.querySelectorAll('#segs .seg.mark-on').forEach(x=>x.classList.remove('mark-on'));
+  n.classList.add('open');seg.classList.add('mark-on');
+}
+const _renderAnalysis=renderAnalysis;
+renderAnalysis=function(){
+  _renderAnalysis.apply(this,arguments);
+  SEG_CUR=-1;SEG_SEEN=new Set();paintHint();
+};
+
+/* --- 4. 利润可视化：价格轴 + 可拖动滑块 --- */
+const cOut=$('cOut');
+const pbar=document.createElement('div');
+const plegend=document.createElement('div');plegend.className='plegend';
+plegend.textContent='灰线=保本价 · 蓝线=我方报价 · 橙线=客户目标价 · 橙色带=可让价区间';
+const sld=document.createElement('div');sld.className='sld';
+const sldH=document.createElement('div');sldH.className='sld-h';
+sldH.textContent='↔ 拖动快速试算（结果会立刻跟着变）';
+sld.innerHTML='<label>我方报价 <b id="slOurV"></b></label><input type="range" id="slOur" step="0.1">'+
+              '<label>客户目标价 <b id="slTgtV"></b></label><input type="range" id="slTgt" step="0.1">';
+cOut.parentNode.insertBefore(sldH,cOut.nextSibling);
+sldH.after(sld);
+function syncSliders(){
+  [['slOur','cOur'],['slTgt','cTgt']].forEach(function(pair){
+    const r=$(pair[0]), v=num(pair[1]);if(!r)return;
+    r.max=Math.max(60,Math.ceil(v*2));r.value=v;
+    $(pair[0]+'V').textContent=v.toFixed(2)+' USD';
+  });
+}
+function drawPbar(){
+  const old=cOut.querySelector('.pbar');if(old)old.remove();
+  const oldL=cOut.parentNode.querySelector('.plegend');
+  const cost=num('cCost')+num('cShip'), our=num('cOur'), tgt=num('cTgt');
+  if(!(our>0||tgt>0))return;
+  const max=Math.max(our,tgt,cost,1)*1.12;
+  const p=v=>Math.max(0,Math.min(100,v/max*100));
+  const lo=p(Math.min(our,tgt)), hi=p(Math.max(our,tgt));
+  cOut.insertAdjacentHTML('beforeend',
+    '<div class="pbar" title="保本价 / 我方报价 / 客户目标价">'+
+      '<span class="band" style="left:'+lo+'%;width:'+(hi-lo)+'%"></span>'+
+      '<span class="tick be" style="left:'+p(cost)+'%"></span>'+
+      '<span class="tick our" style="left:'+p(our)+'%"></span>'+
+      '<span class="tick tgt" style="left:'+p(tgt)+'%"></span>'+
+    '</div>'+
+    '<div class="pnum">'+
+      '<span><i style="background:#8B92A5"></i>保本 <b>'+cost.toFixed(2)+'</b></span>'+
+      '<span><i style="background:#4A9EFF"></i>我方 <b>'+our.toFixed(2)+'</b></span>'+
+      '<span><i style="background:#F5A623"></i>目标 <b>'+tgt.toFixed(2)+'</b></span>'+
+      (our>0&&tgt>0?'<span class="gap"><i style="background:#F5A62344;border:1px solid #F5A62399"></i>可让价 <b>'+Math.abs(our-tgt).toFixed(2)+'</b></span>':'')+
+    '</div>'+
+    '<div class="plegend">橙色带=双方差距区间 · 竖线从左到右：保本价 / 客户目标价 / 我方报价</div>');
+}
+const _calc=calc;
+calc=function(){_calc.apply(this,arguments);drawPbar();syncSliders()};
+['cQty','cCost','cShip','cOur','cTgt'].forEach(id=>{const el=$(id);if(el)el.oninput=calc});
+on($('slOur'),'input',e=>{$('cOur').value=e.target.value;calc()});
+on($('slTgt'),'input',e=>{$('cTgt').value=e.target.value;calc()});
+
+/* --- 5. 步骤条可点击回退 --- */
+let MAXSTEP=1;
+const _show=show;
+show=function(n){
+  _show.apply(this,arguments);MAXSTEP=Math.max(MAXSTEP,n);paintSteps();
+  if(n>1){const t=$('tour');if(t){t.remove();try{localStorage.setItem('latam_seen_tour','1')}catch(e){}}}
+};
+function paintSteps(){
+  [1,2,3].forEach(i=>{
+    const el=$('st'+i);if(!el)return;
+    el.style.cursor=i<=MAXSTEP?'pointer':'default';
+    el.title=i<=MAXSTEP?'点击回到第 '+i+' 步':'';
+  });
+}
+[1,2,3].forEach(i=>{const el=$('st'+i);if(el)el.onclick=()=>{if(i<=MAXSTEP)show(i)}});
+paintSteps();
+
+/* --- 6. 键盘：Enter 发送 / 数字键选回复 / Esc 返回 --- */
+on(srcEl,'keydown',e=>{
+  if(e.key!=='Enter')return;
+  if(MODE==='chat'&&!e.shiftKey){e.preventDefault();$('go').click()}
+  else if(MODE==='mail'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('go').click()}
+});
+on(document,'keydown',e=>{
+  if(isTyping(e.target))return;
+  const n=['input','analysis','replies'].findIndex(k=>$('screen-'+k).classList.contains('active'))+1;
+  if(e.key==='Escape'){
+    if($('modal')&&$('modal').classList.contains('on'))return;
+    if(n===3){e.preventDefault();show(2)}
+    else if(n===2){e.preventDefault();show(1)}
+    return;
+  }
+  if(n===2&&(e.key==='ArrowDown'||e.key==='ArrowUp')){
+    e.preventDefault();focusSeg(e.key==='ArrowDown'?SEG_CUR+1:SEG_CUR-1);return;
+  }
+  if(n===2&&e.key==='Enter'&&SEG_CUR>=0){e.preventDefault();openNote(SEG_CUR);return}
+  if(n===3&&/^[1-9]$/.test(e.key)){
+    const i=+e.key-1;if(CUR[i]){picked=i;renderReplies();toast('已选第 '+(i+1)+' 套：「'+CUR[i].name+'」')}
+  }
+});
+
+/* --- 7. 点气泡切换中文译文 --- */
+on($('chatLog'),'click',e=>{
+  const b=e.target.closest('.bub');if(!b||e.target.closest('button'))return;
+  b.classList.toggle('hidezh');
+});
+
+/* --- 8. 分析中按钮文案轮播（让人知道在干什么） --- */
+const BTN_TXT=['分析中…','正在拆句…','正在判断语气…','正在评估风险…'];
+let bi=0;
+setInterval(()=>{
+  const b=$('go');if(!b||!b.disabled)return;
+  bi=(bi+1)%BTN_TXT.length;if(b.getAttribute('aria-busy')==='true')b.textContent=BTN_TXT[bi];
+},1600);
+
+/* --- 9. 顶栏吸顶阴影 --- */
+on(window,'scroll',()=>{const h=document.querySelector('header');if(h)h.classList.toggle('stuck',window.scrollY>4)});
+
+/* --- 10. 首次进入的三步引导 --- */
+if(!localStorage.getItem('latam_seen_tour')){
+  const t=document.createElement('div');t.id='tour';t.className='on';
+  t.innerHTML='<h4>30 秒上手</h4><ol>'+
+    '<li>贴一段客户原文，或点「换一个示例」</li>'+
+    '<li>点 <b>分析 →</b>，看逐句潜台词与风险</li>'+
+    '<li>第三屏写一句中文想法，生成三套西语回复</li></ol>'+
+    '<div class="k">键盘：<kbd>↑</kbd><kbd>↓</kbd> 逐句 · <kbd>Enter</kbd> 展开 · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 选回复 · <kbd>Esc</kbd> 返回</div>'+
+    '<button class="ghost" id="tourOK" type="button">知道了，开始</button>';
+  document.body.appendChild(t);
+  $('tourOK').onclick=()=>{t.remove();localStorage.setItem('latam_seen_tour','1')};
+}
+
+/* --- 初始化 --- */
+if(!srcEl.value){const d=localStorage.getItem('latam_draft');if(d)srcEl.value=d}
+updateMeta();paintHint();
+})();
+
 </script>
 </body>
 </html>
