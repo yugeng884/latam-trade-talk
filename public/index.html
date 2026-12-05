@@ -71,14 +71,86 @@ mark{background:#F5A62333;color:var(--la);border-radius:4px;padding:0 3px;cursor
 .calc{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px}
 .calc input{width:90px;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
 .calc .out{margin-top:10px;font-size:14px}
+/* STYLE:BUYERS-START */
+.mainnav{display:flex;gap:6px}
+.mainnav button{background:transparent;color:var(--tx2);border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:13px;font-weight:600}
+.mainnav button.on{background:var(--la);color:#1a1200;border-color:var(--la)}
+.view{display:none}.view.on{display:block}
+#buyerStrip{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--la);border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:14px}
+#buyerStrip .bs-name{font-weight:700}
+#buyerStrip .bs-group{background:transparent;color:var(--la);border:0;border-bottom:1px dashed var(--la);border-radius:0;padding:0 2px;font-size:14px;font-weight:700;cursor:pointer}
+#buyerStrip .bs-group:hover{background:#F5A62322}
+#buyerStrip .bs-spacer{flex:1}
+#buyerStrip .bs-hint{color:var(--tx2);font-size:12px}
+.buyers-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.buyers-head h1{margin:0}
+.buyers-layout{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:start}
+@media(max-width:900px){.buyers-layout{grid-template-columns:1fr}}
+.group-pane{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.group-pane h2{font-size:14px}
+.group-list{display:flex;flex-direction:column;gap:4px}
+.group-item{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:transparent;color:var(--tx2);border:1px solid transparent;border-radius:8px;padding:8px 10px;font-size:14px;font-weight:600;cursor:pointer}
+.group-item:hover{background:#ffffff08}
+.group-item.on{background:#F5A6231c;border-color:var(--la);color:var(--tx)}
+.group-item .gi-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.group-item .gi-n{font-size:12px;color:var(--tx2);background:#ffffff0f;border-radius:999px;padding:1px 8px}
+.group-item.on .gi-n{color:var(--la)}
+.group-item .gi-x{border:0;background:transparent;color:var(--tx2);font-size:13px;padding:0 2px;cursor:pointer}
+.group-item .gi-x:hover{color:var(--risk)}
+.group-new{margin-top:10px;width:100%;background:transparent;color:var(--la);border:1px dashed var(--la);font-weight:600;padding:8px}
+.buyers-main{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.buyers-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.buyers-toolbar h2{margin:0;font-size:17px;color:var(--tx)}
+.buyers-toolbar .bt-n{font-size:13px;color:var(--tx2)}
+.buyers-toolbar .bt-spacer{flex:1}
+.buyers-toolbar input[type=text],.buyers-toolbar select{background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px}
+.buyers-toolbar input[type=text]{min-width:180px}
+.bulk-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#F5A62312;border:1px solid var(--la);border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:13px}
+.bulk-bar select{background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font-size:13px}
+.bulk-bar button{padding:6px 12px;font-size:13px}
+.bulk-bar .ghost{background:transparent;color:var(--tx);border:1px solid var(--line)}
+.table-wrap{overflow-x:auto}
+table.buyers{width:100%;border-collapse:collapse;font-size:13px;min-width:820px}
+table.buyers th,table.buyers td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.buyers th{color:var(--tx2);font-weight:600;font-size:12px;white-space:nowrap}
+table.buyers tbody tr:hover{background:#ffffff06}
+table.buyers td.co{font-weight:600}
+table.buyers .tag{font-size:11px;padding:1px 7px;margin:1px 3px 1px 0}
+.buyers-empty{padding:48px 12px;text-align:center;color:var(--tx2);font-size:14px}
+.buyers-empty b{color:var(--tx)}
+.opbtn{background:transparent;color:var(--la);border:1px solid var(--line);border-radius:6px;padding:4px 9px;font-size:12px;font-weight:600;cursor:pointer;margin-right:5px;white-space:nowrap}
+.opbtn.ghost{color:var(--tx2)}
+.opbtn:hover{border-color:var(--la)}
+.undobar{display:flex;gap:10px;align-items:center;margin-top:12px;padding:8px 12px;background:#52C41A12;border:1px solid var(--ok);border-radius:8px;font-size:13px;color:var(--ok)}
+.undobar button{padding:5px 12px;font-size:12px;background:transparent;color:var(--ok);border:1px solid var(--ok)}
+.local-note{font-size:12px;color:var(--tx2);margin-top:14px}
+/* 模态 */
+#modal{display:none;position:fixed;inset:0;background:#000a;align-items:center;justify-content:center;z-index:50;padding:20px}
+#modal.on{display:flex}
+.modal-box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;width:100%;max-width:480px;max-height:86vh;overflow:auto}
+.modal-box h3{margin:0 0 6px;font-size:18px}
+.modal-box .m-sub{color:var(--tx2);font-size:13px;margin:0 0 16px}
+.modal-box label{display:block;font-size:13px;color:var(--tx2);margin:10px 0 4px}
+.modal-box input[type=text],.modal-box select{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:14px}
+.modal-box .m-row{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+.modal-box .m-row button{padding:9px 16px;font-size:14px}
+.modal-box .m-row .ghost{background:transparent;color:var(--tx);border:1px solid var(--line)}
+.modal-box .m-warn{background:#FFD66618;border:1px solid var(--warn);color:var(--warn);border-radius:8px;padding:10px 12px;font-size:13px;margin-bottom:14px}
+.link-choice{display:flex;gap:10px;margin-bottom:16px}
+.link-choice button{flex:1;background:var(--bg);color:var(--tx2);border:1px solid var(--line)}
+.link-choice button.on{background:var(--la);color:#1a1200;border-color:var(--la)}
+/* STYLE:BUYERS-END */
 </style>
 </head>
 <body>
 <header>
 <div class='brand'><span class='cn'>中</span> ⇄ <span class='la'>拉</span> 拉美议价沟通台</div>
+<nav class='mainnav'><button id='navChat' class='on' type='button'>沟通台</button><button id='navBuyers' type='button'>买家</button></nav>
 <div class='steps'><span id='st1' class='on'>1 输入</span><span id='st2'>2 解读</span><span id='st3'>3 回复</span></div>
 </header>
 <main>
+<div id='view-chat' class='view on'>
+<div id='buyerStrip'></div>
 <section id='screen-input' class='screen active'>
 <h1>读懂拉美客户的真实意思</h1>
 <p class='sub'>把客户邮件贴进来，30 秒告诉你他真正在说什么，并给出三套可直接发送的回复。</p>
@@ -173,7 +245,45 @@ mark{background:#F5A62333;color:var(--la);border-radius:4px;padding:0 3px;cursor
 <button class='ghost' id='again' type='button'>分析新邮件</button>
 </div>
 </section>
-</main>
+</div><!-- /view-chat -->
+
+<!-- ============ 买家分组视图 ============ -->
+<div id='view-buyers' class='view'>
+<div class='buyers-head'>
+<div><h1>买家分组</h1><p class='sub' style='margin:4px 0 0'>整理买家、快速找到需要跟进的人，从列表直接回到对应会话。</p></div>
+</div>
+<div class='buyers-layout'>
+<aside class='group-pane'>
+<h2>分组</h2>
+<div class='group-list' id='groupList'></div>
+<button class='group-new' id='groupNew' type='button'>＋ 新建分组</button>
+<p class='local-note'>每位买家只属一个分组，可有多个标签。分组与买家仅保存在当前设备。</p>
+</aside>
+<div class='buyers-main'>
+<div class='buyers-toolbar'>
+<h2 id='curGroupName'>全部买家</h2><span class='bt-n' id='curGroupCount'></span>
+<span class='bt-spacer'></span>
+<input type='text' id='buyerSearch' placeholder='搜索公司或联系人…'>
+<select id='fCountry' title='按国家或地区筛选'></select>
+<select id='fLang' title='按沟通语言筛选'></select>
+<select id='fTag' title='按标签筛选'></select>
+<button id='buyerAdd' type='button'>＋ 添加买家</button>
+</div>
+<div class='bulk-bar' id='bulkBar' style='display:none'>
+<span id='bulkInfo'></span><select id='bulkTarget'></select>
+<button id='bulkMove' type='button'>移动到分组</button>
+<button id='bulkCancel' class='ghost' type='button'>取消</button>
+</div>
+<div class='table-wrap'><table class='buyers'>
+<thead><tr><th style='width:34px'><input type='checkbox' id='chkAll' title='全选'></th><th>公司</th><th>联系人</th><th>国家或地区</th><th>沟通语言</th><th>标签</th><th>最近联系</th><th style='width:150px'>操作</th></tr></thead>
+<tbody id='buyerRows'></tbody>
+</table></div>
+<div id='buyerEmpty' class='buyers-empty' style='display:none'></div>
+<div class='undobar' id='undoBar' style='display:none'><span id='undoText'></span><button id='undoBtn' type='button'>撤销</button></div>
+</div>
+</div>
+</div>
+<div id='modal'><div class='modal-box' id='modalBox'></div></div>
 <script>
 const DATA={
  segs:[
@@ -459,7 +569,9 @@ function show(n){
   });
   window.scrollTo(0,0);
 }
-function saveChat(){localStorage.setItem('latam_chat',JSON.stringify(CHAT));renderChat()}
+function saveChat(){localStorage.setItem('latam_chat',JSON.stringify(CHAT));BUYERS_ARCHIVE();renderChat()}
+// 由买家模块注入：把当前会话状态归档到当前 buyerId（未关联时为空操作）
+let BUYERS_ARCHIVE=function(){};
 function renderChat(){
   document.getElementById('chatCount').textContent=CHAT.length?'（'+CHAT.length+' 条）':'（还没有消息）';
   document.getElementById('chatLog').innerHTML=CHAT.length?CHAT.map((m,i)=>'<div class="bub '+(m.who==='me'?'m':'c')+'"><button class="pinbtn'+(isPinned(m.text)?' on':'')+'" data-pchat="'+i+'" title="标为重点" type="button">'+(isPinned(m.text)?'★':'☆')+'</button><b>'+(m.who==='me'?'我方':'客户')+'</b>\n'+esc(m.text)+(m.zh?'<small>'+esc(m.zh)+'</small>':'')+'</div>').join(''):'<p class="sub" style="margin:0">把客户发来的第一条消息贴到下面，点“分析”开始。</p>';
@@ -469,12 +581,12 @@ function renderChat(){
 }
 function isPinned(t){return PINS.some(p=>p.text===t)}
 function togglePin(x){const i=PINS.findIndex(p=>p.text===x.text);if(i>=0)PINS.splice(i,1);else PINS.push(Object.assign({memo:'',t:Date.now()},x));savePins()}
-function savePins(){localStorage.setItem('latam_pins',JSON.stringify(PINS));renderChat()}
+function savePins(){localStorage.setItem('latam_pins',JSON.stringify(PINS));BUYERS_ARCHIVE();renderChat()}
 function renderPins(){
   document.getElementById('pinBox').style.display=MODE==='chat'?'block':'none';
   document.getElementById('pinCount').textContent='（'+PINS.length+' 条）';
   document.getElementById('pinList').innerHTML=PINS.length?PINS.map((p,i)=>'<div class="pinitem"><span class="who">'+(p.who==='me'?'我方':'客户')+(p.auto?'<span class="auto">自动</span>':'')+'</span><div style="flex:1">'+esc(p.text)+(p.zh?'<div class="sub" style="margin:2px 0 0;font-size:12px">'+esc(p.zh)+'</div>':'')+'<input data-memo="'+i+'" placeholder="备注（可选）" value="'+esc(p.memo||'')+'"></div><button class="pinbtn on" data-unpin="'+i+'" title="移出重点" type="button">✕</button></div>').join(''):'<p class="sub" style="margin:6px 0">还没有重点。</p>';
-  document.querySelectorAll('#pinList input[data-memo]').forEach(el=>el.onchange=()=>{PINS[+el.dataset.memo].memo=el.value;localStorage.setItem('latam_pins',JSON.stringify(PINS))});
+  document.querySelectorAll('#pinList input[data-memo]').forEach(el=>el.onchange=()=>{PINS[+el.dataset.memo].memo=el.value;savePins()});
   document.querySelectorAll('#pinList button[data-unpin]').forEach(b=>b.onclick=()=>{PINS.splice(+b.dataset.unpin,1);savePins()});
 }
 function setMode(m){
@@ -501,11 +613,13 @@ function armConfirm(btn,label,ask,action){
 armConfirm(document.getElementById('endChat'),'结束对话','再点一次确认清空',()=>{
   const n=CHAT.length,k=PINS.length;CHAT=[];PINS=[];
   localStorage.setItem('latam_chat','[]');localStorage.setItem('latam_pins','[]');
-  renderChat();document.getElementById('src').value='';show(1);
+  document.getElementById('src').value='';
+  BUYERS_ARCHIVE(); // 同步清空当前买家（或未关联会话）的归档，防止刷新后旧消息复活
+  renderChat();show(1);
   note(n||k?'对话已结束：清空了 '+n+' 条消息、'+k+' 条重点。':'对话本来就是空的，已重置。');
 });
 armConfirm(document.getElementById('clearPins'),'清空重点','再点一次确认清空',()=>{
-  const k=PINS.length;PINS=[];localStorage.setItem('latam_pins','[]');renderChat();
+  const k=PINS.length;PINS=[];localStorage.setItem('latam_pins','[]');BUYERS_ARCHIVE();renderChat();
   note(k?'已清空 '+k+' 条重点，对话记录保留。':'重点记录本来就是空的。');
 });
 document.getElementById('copyPins').onclick=e=>copyText(PINS.map(p=>'【'+(p.who==='me'?'我方':'客户')+'】'+p.text+(p.zh?'（'+p.zh+'）':'')+(p.memo?' 备注：'+p.memo:'')).join('\n'),e.target);
@@ -556,6 +670,349 @@ setMode(MODE);
     for(const x of list) if(!have.has(x.zh)) sel.appendChild(new Option(x.zh,x.zh));
     if(Array.from(sel.options).some(o=>o.value===keep))sel.value=keep;
   }catch(e){/* 本地双击打开时读不到 json，保留 HTML 里写死的选项 */}
+})();
+
+/* ==================== 买家分组（增量模块） ====================
+   存储：localStorage，仅保存在当前设备。
+   数据模型：
+     B_GROUPS : [{id,name}]                  自定义分组（不含虚拟的 ALL / NONE）
+     B_BUYERS : [{id,company,contact,country,lang,tags[],groupId,lastContact}]
+                groupId 为自定义组 id 或 NONE；每位买家只属一个组，可多标签
+     B_SESS   : { [buyerId]: {chat:[],pins:[],mode,src,fromIntent} }  独立会话
+   ALL 只是查看入口，不是分组；buyerId 独立生成，不按姓名合并。            */
+(function(){
+const K={g:'latam_buyers_groups',b:'latam_buyers',s:'latam_buyer_sessions',a:'latam_active_buyer'};
+const ALL='__all__', NONE='__none__';
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let G=load(K.g,[]), B=load(K.b,[]), S=load(K.s,{}), ACTIVE=localStorage.getItem(K.a)||null;
+let CURG=ALL, SELECTED=new Set(), UNDO=null, SEARCH='', FC={country:'',lang:'',tag:''};
+
+/* 会话变化自动归档：有 ACTIVE 归到该买家；未关联时归到 LOOSE 独立会话，避免丢失 */
+const LOOSE='__loose__';
+function snapshot(){return {chat:CHAT.slice(),pins:PINS.slice(),mode:MODE,src:$('src').value,fromIntent:FROM_INTENT}}
+BUYERS_ARCHIVE=function(){
+  S[ACTIVE&&buyer(ACTIVE)?ACTIVE:LOOSE]=snapshot();
+  save(K.s,S);
+};
+/* 首次使用：演示买家。用户原始指定的巴西除湿机询盘案例，含独立会话。
+   buyerId 独立生成，不按姓名合并；演示数据仅保存在当前设备。 */
+function seed(){
+  if(localStorage.getItem(K.b))return; // 已有数据（包括空数组）则不覆盖
+  const br={id:bid(),company:'Santos Comércio de Máquinas',contact:'Carlos Oliveira',country:'巴西',lang:'葡萄牙语（巴西）',tags:['除湿机','询盘'],groupId:NONE,lastContact:'2026-12-04'};
+  const mx={id:bid(),company:'Importadora del Norte SA',contact:'Ana Ruiz',country:'墨西哥',lang:'西班牙语（墨西哥）',tags:['老客户'],groupId:(G[0]&&G[0].id)||NONE,lastContact:'2026-11-28'};
+  B=[br,mx];
+  S[br.id]={chat:[{who:'client',text:'Temos interesse no desumidificador com dois painéis. Por favor, envie a ficha técnica, o preço, a garantia e o prazo de entrega no porto de Santos.',zh:'我们有兴趣采购双面板除湿机。请发技术资料、报价、质保以及到桑托斯港的交期。',t:Date.now()-86400000*2}],pins:[],mode:'chat',src:'Temos interesse no desumidificador com dois painéis. Por favor, envie a ficha técnica, o preço, a garantia e o prazo de entrega no porto de Santos.',fromIntent:false};
+  S[mx.id]={chat:[],pins:[],mode:'mail',src:'',fromIntent:false};
+  persist();
+}
+const gid=()=>'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const bid=()=>'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const gname=id=>id===ALL?'全部买家':id===NONE?'未分组':(G.find(g=>g.id===id)||{name:'（已删除分组）'}).name;
+const buyer=id=>B.find(b=>b.id===id);
+function persist(){save(K.g,G);save(K.b,B);save(K.s,S);if(ACTIVE)localStorage.setItem(K.a,ACTIVE);else localStorage.removeItem(K.a)}
+
+/* ---------- 顶部买家条：会话页显示「买家公司 · 当前分组」 ---------- */
+function renderStrip(){
+  const el=$('buyerStrip');
+  if(!ACTIVE||!buyer(ACTIVE)){
+    el.innerHTML="<span class='bs-hint'>当前会话未关联买家</span><span class='bs-spacer'></span>"+
+      "<button class='opbtn' id='linkExisting' type='button'>关联已有买家</button>"+
+      "<button class='opbtn' id='linkNew' type='button'>新建买家</button>"+
+      "<span class='bs-hint'>· 避免每封邮件都生成重复客户</span>";
+  }else{
+    const b=buyer(ACTIVE);
+    el.innerHTML="<span class='bs-name'>"+esc(b.company)+"</span><span>·</span>"+
+      "当前分组：<button class='bs-group' id='stripGroup' type='button' title='点击更改分组，无需退出聊天'>"+esc(gname(b.groupId))+" ▾</button>"+
+      "<span class='bs-spacer'></span><button class='opbtn' id='switchBuyer' type='button'>切换买家</button>"+
+      "<button class='opbtn ghost' id='unlinkBuyer' type='button'>取消关联</button>";
+  }
+  if($('linkExisting'))$('linkExisting').onclick=()=>openLinkModal('existing');
+  if($('linkNew'))$('linkNew').onclick=()=>openLinkModal('new');
+  if($('switchBuyer'))$('switchBuyer').onclick=()=>openLinkModal('switch');
+  if($('unlinkBuyer'))$('unlinkBuyer').onclick=()=>{
+    archiveCurrent(); // 先把当前消息归档回该买家，保证买家会话完整
+    S[LOOSE]=snapshot(); // 同一份内容另存为未关联会话，后续编辑不再覆盖别人
+    ACTIVE=null;localStorage.removeItem(K.a);save(K.s,S);renderStrip();
+    note('已取消关联。当前消息已作为未关联会话保留在本机，打开其他买家不会覆盖它。');
+  };
+  if($('stripGroup'))$('stripGroup').onclick=()=>openGroupPick(ACTIVE,[ACTIVE],false);
+}
+/* 把当前三步流程的工作状态归档到 active buyer（未关联则归到 LOOSE） */
+function archiveCurrent(){BUYERS_ARCHIVE()}
+/* 打开某买家会话：先归档当前，再载入目标会话，回到沟通台 */
+function openSession(id){
+  if(!buyer(id))return;
+  archiveCurrent();
+  ACTIVE=id;localStorage.setItem(K.a,id);
+  const s=S[id]||{chat:[],pins:[],mode:MODE,src:'',fromIntent:false};
+  S[id]=s; // 首次打开也落一条空会话，便于后续归档
+  CHAT=(s.chat||[]).slice();PINS=(s.pins||[]).slice();
+  FROM_INTENT=!!s.fromIntent;
+  if(s.src!==undefined)$('src').value=s.src;
+  setMode(s.mode||MODE);
+  save(K.s,S);
+  localStorage.setItem('latam_chat',JSON.stringify(CHAT)); // 同步全局镜像，避免两套状态打架
+  localStorage.setItem('latam_pins',JSON.stringify(PINS));
+  renderStrip();showView('chat');show(1);
+  note('已打开「'+buyer(id).company+'」的会话。移动分组不会改动原消息、报价与跟进记录。');
+}
+
+/* ---------- 视图切换 ---------- */
+function showView(v){
+  $('view-chat').classList.toggle('on',v==='chat');
+  $('view-buyers').classList.toggle('on',v==='buyers');
+  $('navChat').classList.toggle('on',v==='chat');
+  $('navBuyers').classList.toggle('on',v==='buyers');
+  document.querySelector('.steps').style.visibility=v==='chat'?'visible':'hidden';
+  if(v==='buyers')renderBuyers();
+  else renderStrip();
+  window.scrollTo(0,0);
+}
+$('navChat').onclick=()=>{archiveCurrent();showView('chat')};
+$('navBuyers').onclick=()=>{archiveCurrent();showView('buyers')};
+
+/* ---------- 模态框（不用 confirm/prompt，避免被屏蔽） ---------- */
+function modal(html){$('modalBox').innerHTML=html;$('modal').classList.add('on')}
+function closeModal(){$('modal').classList.remove('on');$('modalBox').innerHTML=''}
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()});
+
+/* ---------- 分组列表 ---------- */
+function renderGroups(){
+  const items=[{id:ALL,name:'全部买家'},{id:NONE,name:'未分组'}].concat(G);
+  const total=B.length;
+  $('groupList').innerHTML=items.map(g=>{
+    const n=g.id===ALL?total:B.filter(b=>b.groupId===g.id).length;
+    const del=(g.id===ALL||g.id===NONE)?'':'<button class="gi-x" data-gdel="'+g.id+'" title="重命名 / 删除" type="button">⋯</button>';
+    return '<button class="group-item'+(CURG===g.id?' on':'')+'" data-g="'+g.id+'" type="button">'+
+      '<span class="gi-name">'+esc(g.name)+'</span><span class="gi-n">'+n+'</span>'+del+'</button>';
+  }).join('');
+  $('groupList').querySelectorAll('[data-g]').forEach(el=>el.onclick=e=>{
+    if(e.target.dataset.gdel)return;
+    CURG=el.dataset.g;SELECTED.clear();renderGroups();renderBuyers();
+  });
+  $('groupList').querySelectorAll('[data-gdel]').forEach(el=>el.onclick=e=>{e.stopPropagation();openGroupEdit(el.dataset.gdel)});
+}
+$('groupNew').onclick=()=>{
+  modal("<h3>新建分组</h3><p class='m-sub'>分组仅保存在当前设备。系统不会按国籍、语言或询价自动判断买家价值并归类。</p>"+
+    "<label>分组名称</label><input type='text' id='mGName' placeholder='例如：重点跟进'>"+
+    "<div class='m-row'><button class='ghost' id='mCancel' type='button'>取消</button><button id='mOK' type='button'>创建</button></div>");
+  $('mCancel').onclick=closeModal;
+  $('mOK').onclick=()=>{
+    const n=$('mGName').value.trim();if(!n)return $('mGName').focus();
+    if(G.some(g=>g.name===n))return note('已有同名分组，请换一个名称。',true);
+    const g={id:gid(),name:n};G.push(g);CURG=g.id;persist();closeModal();renderGroups();renderBuyers();note('已新建分组「'+n+'」。');
+  };
+};
+function openGroupEdit(id){
+  const g=G.find(x=>x.id===id);if(!g)return;
+  const n=B.filter(b=>b.groupId===id).length;
+  modal("<h3>分组：「"+esc(g.name)+"」</h3><p class='m-sub'>组内 "+n+" 位买家。</p>"+
+    "<label>重命名</label><input type='text' id='mGName' value='"+esc(g.name)+"'>"+
+    "<div class='m-row'><button class='ghost' id='mCancel' type='button'>取消</button>"+
+    "<button class='ghost' id='mRename' type='button'>重命名</button>"+
+    "<button class='ghost' id='mDelete' type='button' style='color:var(--risk);border-color:var(--risk)'>删除分组</button></div>");
+  $('mCancel').onclick=closeModal;
+  $('mRename').onclick=()=>{
+    const v=$('mGName').value.trim();if(!v)return;
+    if(G.some(x=>x.name===v&&x.id!==id))return note('已有同名分组。',true);
+    g.name=v;persist();closeModal();renderGroups();renderBuyers();note('已重命名为「'+v+'」。');
+  };
+  $('mDelete').onclick=()=>{
+    modal("<h3>删除分组「"+esc(g.name)+"」？</h3>"+
+      "<div class='m-warn'>组内的 "+n+" 位买家将移至未分组，买家和聊天记录不会被删除。</div>"+
+      "<div class='m-row'><button class='ghost' id='mCancel2' type='button'>取消</button><button id='mOK2' type='button'>确认删除</button></div>");
+    $('mCancel2').onclick=closeModal;
+    $('mOK2').onclick=()=>{
+      const moved=B.filter(b=>b.groupId===id);
+      moved.forEach(b=>b.groupId=NONE);
+      G=G.filter(x=>x.id!==id);
+      if(CURG===id)CURG=NONE;
+      persist();closeModal();renderGroups();renderBuyers();renderStrip();
+      note('分组已删除，'+moved.length+' 位买家已移至未分组，聊天记录完整保留。');
+    };
+  };
+}
+/* 会话页顶部点分组名：就地改组，不退出聊天 */
+function openGroupPick(buyerId,ids,fromStrip){
+  modal("<h3>更改分组</h3><p class='m-sub'>"+(ids.length>1?'已选 '+ids.length+' 位买家':esc(buyer(ids[0]).company))+" · 只改归属，不改消息与记录。</p>"+
+    "<label>移动到</label><select id='mGroup'>"+
+    "<option value='"+NONE+"'>未分组</option>"+G.map(g=>"<option value='"+g.id+"'"+(buyer(ids[0]).groupId===g.id?' selected':'')+">"+esc(g.name)+"</option>").join('')+"</select>"+
+    "<div class='m-row'><button class='ghost' id='mCancel' type='button'>取消</button><button id='mOK' type='button'>移动</button></div>");
+  $('mCancel').onclick=closeModal;
+  $('mOK').onclick=()=>moveBuyers(ids,$('mGroup').value,closeModal);
+}
+
+/* ---------- 批量移动 + 撤销 ---------- */
+function moveBuyers(ids,target,done){
+  const changes=ids.map(id=>({id,from:buyer(id).groupId})).filter(c=>c.from!==target);
+  if(!changes.length){if(done)done();note('所选买家已在该分组。');return}
+  changes.forEach(c=>buyer(c.id).groupId=target);
+  UNDO=changes;persist();
+  if(done)done();
+  renderGroups();renderBuyers();renderStrip();
+  $('undoBar').style.display='flex';
+  $('undoText').textContent='已将 '+changes.length+' 位买家移至「'+gname(target)+'」。';
+  note('已移动 '+changes.length+' 位买家到「'+gname(target)+'」，两侧人数已同步。');
+}
+$('undoBtn').onclick=()=>{
+  if(!UNDO)return;
+  UNDO.forEach(c=>{if(buyer(c.id))buyer(c.id).groupId=c.from});
+  note('已撤销：'+UNDO.length+' 位买家恢复原分组。');
+  UNDO=null;$('undoBar').style.display='none';persist();renderGroups();renderBuyers();renderStrip();
+};
+
+/* ---------- 买家表格：搜索 / 筛选 / 勾选 ---------- */
+function fillFilters(){
+  const countries=[...new Set(B.map(b=>b.country))].filter(Boolean).sort();
+  const langs=[...new Set(B.map(b=>b.lang))].filter(Boolean).sort();
+  const tags=[...new Set(B.flatMap(b=>b.tags||[]))].filter(Boolean).sort();
+  const set=(id,arr,label,cur)=>{
+    const el=$(id);el.innerHTML='<option value="">'+label+'</option>'+arr.map(x=>'<option value="'+esc(x)+'"'+(cur===x?' selected':'')+'>'+esc(x)+'</option>').join('');
+  };
+  set('fCountry',countries,'全部国家',FC.country);
+  set('fLang',langs,'全部语言',FC.lang);
+  set('fTag',tags,'全部标签',FC.tag);
+}
+function filtered(){
+  const q=SEARCH.trim().toLowerCase();
+  return B.filter(b=>{
+    if(CURG===NONE?b.groupId!==NONE:CURG!==ALL?b.groupId!==CURG:false)return false;
+    if(q&&!(b.company.toLowerCase().includes(q)||b.contact.toLowerCase().includes(q)))return false;
+    if(FC.country&&b.country!==FC.country)return false;
+    if(FC.lang&&b.lang!==FC.lang)return false;
+    if(FC.tag&&!(b.tags||[]).includes(FC.tag))return false;
+    return true;
+  });
+}
+function renderBuyers(){
+  fillFilters();
+  const inGroup=CURG===ALL?B:B.filter(b=>b.groupId===CURG);
+  $('curGroupName').textContent=gname(CURG);
+  $('curGroupCount').textContent='（'+inGroup.length+' 位'+(CURG===ALL?'，'+G.length+' 个分组':'')+'）';
+  const rows=filtered();
+  const hasFilter=!!(SEARCH.trim()||FC.country||FC.lang||FC.tag);
+  $('buyerRows').innerHTML=rows.map(b=>
+    '<tr><td><input type="checkbox" data-sel="'+b.id+'"'+(SELECTED.has(b.id)?' checked':'')+'></td>'+
+    '<td class="co">'+esc(b.company)+(ACTIVE===b.id?' <span class="tag t-ok">当前会话</span>':'')+'</td>'+
+    '<td>'+esc(b.contact)+'</td><td>'+esc(b.country)+'</td><td>'+esc(b.lang)+'</td>'+
+    '<td>'+(b.tags||[]).map(t=>'<span class="tag t-cn">'+esc(t)+'</span>').join('')+'</td>'+
+    '<td>'+esc(b.lastContact)+'</td>'+
+    '<td><button class="opbtn" data-open="'+b.id+'" type="button">打开会话</button>'+
+    '<button class="opbtn ghost" data-move="'+b.id+'" type="button">移动分组</button></td></tr>'
+  ).join('');
+  const empty=$('buyerEmpty');
+  if(!rows.length){
+    empty.style.display='block';
+    empty.innerHTML=hasFilter?'<b>未找到匹配买家</b><br>试试调整搜索或筛选条件。':
+      (CURG===ALL||CURG===NONE?'<b>该分组暂无买家</b><br>点击右上「添加买家」录入。':'<b>该分组暂无买家</b><br>可从其他分组移动买家进来。');
+  }else empty.style.display='none';
+  $('buyerRows').querySelectorAll('[data-sel]').forEach(el=>el.onchange=()=>{
+    if(el.checked)SELECTED.add(el.dataset.sel);else SELECTED.delete(el.dataset.sel);renderBulk();
+    $('chkAll').checked=rows.length>0&&rows.every(b=>SELECTED.has(b.id));
+  });
+  $('buyerRows').querySelectorAll('[data-open]').forEach(el=>el.onclick=()=>openSession(el.dataset.open));
+  $('buyerRows').querySelectorAll('[data-move]').forEach(el=>el.onclick=()=>openGroupPick(el.dataset.move,[el.dataset.move],false));
+  $('chkAll').checked=rows.length>0&&rows.every(b=>SELECTED.has(b.id));
+  renderBulk();
+}
+function renderBulk(){
+  const bar=$('bulkBar');
+  if(!SELECTED.size){bar.style.display='none';return}
+  bar.style.display='flex';
+  $('bulkInfo').textContent='已选 '+SELECTED.size+' 位买家 →';
+  const cur=$('bulkTarget').value;
+  $('bulkTarget').innerHTML='<option value="'+NONE+'">未分组</option>'+G.map(g=>'<option value="'+g.id+'">'+esc(g.name)+'</option>').join('');
+  if([NONE].concat(G.map(g=>g.id)).includes(cur))$('bulkTarget').value=cur;
+}
+$('bulkCancel').onclick=()=>{SELECTED.clear();renderBuyers()};
+$('bulkMove').onclick=()=>moveBuyers([...SELECTED],$('bulkTarget').value,()=>{SELECTED.clear()});
+$('buyerSearch').oninput=e=>{SEARCH=e.target.value;renderBuyers()};
+['fCountry','fLang','fTag'].forEach(id=>$(id).onchange=e=>{FC[{fCountry:'country',fLang:'lang',fTag:'tag'}[id]]=e.target.value;renderBuyers()});
+
+/* ---------- 添加买家 / 关联会话（新建 or 已有） ---------- */
+function buyerForm(pre,okLabel){
+  return "<label>公司 *</label><input type='text' id='mCo' value='"+esc(pre.company||'')+"'>"+
+    "<label>联系人</label><input type='text' id='mCt' value='"+esc(pre.contact||'')+"'>"+
+    "<label>国家或地区</label><input type='text' id='mCountry' value='"+esc(pre.country||'')+"'>"+
+    "<label>沟通语言</label><input type='text' id='mLang' value='"+esc(pre.lang||'')+"'>"+
+    "<label>标签（用逗号分隔，可多个）</label><input type='text' id='mTags' value='"+esc((pre.tags||[]).join('，'))+"'>"+
+    "<label>分组</label><select id='mGroup'><option value='"+NONE+"'>未分组</option>"+G.map(g=>"<option value='"+g.id+"'"+(pre.groupId===g.id?' selected':'')+">"+esc(g.name)+"</option>").join('')+"</select>"+
+    "<div class='m-row'><button class='ghost' id='mCancel' type='button'>取消</button><button id='mOK' type='button'>"+okLabel+"</button></div>";
+}
+function readForm(){
+  return {company:$('mCo').value.trim(),contact:$('mCt').value.trim(),country:$('mCountry').value.trim(),
+    lang:$('mLang').value.trim(),tags:$('mTags').value.split(/[,，]/).map(s=>s.trim()).filter(Boolean),
+    groupId:$('mGroup').value};
+}
+function createBuyerFromForm(after){
+  const v=readForm();if(!v.company)return $('mCo').focus();
+  const dup=B.find(b=>b.company.toLowerCase()===v.company.toLowerCase());
+  if(dup){note('已存在公司「'+dup.company+'」，请改用「关联已有买家」避免重复客户。',true);return}
+  const b=Object.assign({id:bid(),lastContact:new Date().toISOString().slice(0,10)},v);
+  B.push(b);persist();closeModal();after(b);renderGroups();renderBuyers();renderStrip();
+  note('已新建买家「'+b.company+'」'+(ACTIVE===b.id?'并关联当前会话':'')+'。');
+}
+$('buyerAdd').onclick=()=>{
+  modal("<h3>添加买家</h3><p class='m-sub'>buyerId 独立生成，不按联系人姓名合并。</p>"+buyerForm({},'添加')+"<div style='font-size:12px;color:var(--tx2);margin-top:12px'>仅保存在当前设备。</div>");
+  $('mCancel').onclick=closeModal;
+  $('mOK').onclick=()=>createBuyerFromForm(()=>{});
+};
+function openLinkModal(mode){
+  if(mode==='new'){
+    modal("<h3>新建买家并关联会话</h3><p class='m-sub'>当前会话将归入新买家。buyerId 独立生成，不与已有客户合并。</p>"+buyerForm({},'新建并关联'));
+    $('mCancel').onclick=closeModal;
+    $('mOK').onclick=()=>createBuyerFromForm(b=>{
+      archiveCurrent(); // 先把当前会话存进 LOOSE
+      const loose=S[LOOSE]||{chat:[],pins:[]};
+      const s=S[b.id]||{chat:[],pins:[],mode:MODE,src:'',fromIntent:false};
+      s.chat=(loose.chat||[]).slice();s.pins=(loose.pins||[]).slice();
+      s.mode=s.mode||MODE;s.src=s.src!==undefined?s.src:$('src').value;s.fromIntent=!!s.fromIntent||FROM_INTENT;
+      S[b.id]=s;delete S[LOOSE]; // 转入新买家，清掉未关联副本
+      ACTIVE=b.id;localStorage.setItem(K.a,b.id);save(K.s,S);
+      localStorage.setItem('latam_chat',JSON.stringify(s.chat));localStorage.setItem('latam_pins',JSON.stringify(s.pins));
+    });
+    return;
+  }
+  const isSwitch=mode==='switch';
+  modal("<h3>"+(isSwitch?'切换买家会话':'关联已有买家')+"</h3><p class='m-sub'>"+
+    (isSwitch?'先归档当前会话，再打开所选买家的会话。消息不会复制给别的买家。':'把当前会话关联到已有客户，避免重复建档。不会新建买家，也不会复制消息。')+"</p>"+
+    (B.length?"<label>选择买家</label><select id='mPick'>"+B.map(b=>"<option value='"+b.id+"'>"+esc(b.company)+" · "+esc(b.contact)+(ACTIVE===b.id?'（当前）':'')+"</option>").join('')+"</select>"+
+      "<div class='m-row'><button class='ghost' id='mCancel' type='button'>取消</button><button id='mOK' type='button'>"+(isSwitch?'切换到该买家':'关联到该买家')+"</button></div>":
+      "<div class='m-warn'>还没有买家记录，请先新建买家。</div><div class='m-row'><button id='mCancel' type='button'>关闭</button></div>"));
+  $('mCancel').onclick=closeModal;
+  if($('mOK'))$('mOK').onclick=()=>{
+    const id=$('mPick').value;
+    if(isSwitch){closeModal();openSession(id);return} // 切换：走 openSession，原会话归档、不复制
+    // 关联：把当前未关联会话「转入」该买家，而不是复制过去
+    archiveCurrent(); // 当前状态先存进 LOOSE
+    const loose=S[LOOSE]||{chat:[],pins:[]};
+    const s=S[id]||{chat:[],pins:[],mode:MODE,src:'',fromIntent:false};
+    (loose.chat||[]).forEach(m=>{if(!(s.chat||[]).some(q=>q.text===m.text&&q.who===m.who&&q.t===m.t))s.chat.push(m)});
+    (loose.pins||[]).forEach(p=>{if(!(s.pins||[]).some(q=>q.text===p.text))s.pins.push(p)});
+    S[id]=s;delete S[LOOSE]; // 已转入，清掉未关联副本
+    ACTIVE=id;localStorage.setItem(K.a,id);save(K.s,S);
+    CHAT=(s.chat||[]).slice();PINS=(s.pins||[]).slice();
+    localStorage.setItem('latam_chat',JSON.stringify(CHAT));localStorage.setItem('latam_pins',JSON.stringify(PINS));
+    closeModal();renderStrip();renderChat();
+    note('当前会话已关联到「'+buyer(id).company+'」，未新建重复客户，消息已归入该买家。');
+  };
+}
+
+/* ---------- 初始化 ---------- */
+seed();
+// 页面刷新后：优先从活跃买家恢复；未关联时从 LOOSE 恢复，避免用全局空值覆盖真实消息
+var ss=ACTIVE&&buyer(ACTIVE)?S[ACTIVE]:S[LOOSE];
+if(ss){
+  CHAT=(ss.chat||[]).slice();PINS=(ss.pins||[]).slice();
+  FROM_INTENT=!!ss.fromIntent;
+  if(ss.src!==undefined)$('src').value=ss.src;
+  if(ss.mode){MODE=ss.mode;setMode(ss.mode)}
+  localStorage.setItem('latam_chat',JSON.stringify(CHAT));
+  localStorage.setItem('latam_pins',JSON.stringify(PINS));
+}
+renderGroups();renderBuyers();renderStrip();
 })();
 </script>
 </body>
