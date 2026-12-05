@@ -276,6 +276,25 @@ header{position:sticky;top:0;z-index:100;background:#0F1117ee;
   background:radial-gradient(720px 400px at 22% 34%,#4A9EFF16,transparent 62%),
              radial-gradient(640px 360px at 82% 66%,#F5A62314,transparent 62%)}
 @media(prefers-reduced-motion:reduce){#prog,#pxbg{display:none}}
+
+/* ===== 三栏回复：滚动滑出（扇形展开） ===== */
+#cards .card{transition:opacity .5s var(--ease-out),
+  translate .72s cubic-bezier(.16,.84,.24,1.06),
+  rotate .72s cubic-bezier(.16,.84,.24,1.06),
+  border-color var(--d2),box-shadow var(--d2)}
+#cards.reveal:not(.in) .card{opacity:0}
+#cards.reveal:not(.in) .card:nth-child(1){translate:-64px 0;rotate:-2.2deg}
+#cards.reveal:not(.in) .card:nth-child(2){translate:0 52px;rotate:0deg}
+#cards.reveal:not(.in) .card:nth-child(3){translate:64px 0;rotate:2.2deg}
+#cards.reveal.in .card,
+#cards.reveal.in .card:nth-child(1),
+#cards.reveal.in .card:nth-child(2),
+#cards.reveal.in .card:nth-child(3){translate:0 0;rotate:0deg}
+#cards.reveal.in .card:nth-child(2){transition-delay:.1s}
+#cards.reveal.in .card:nth-child(3){transition-delay:.2s}
+@media(prefers-reduced-motion:reduce){
+  #cards.reveal:not(.in) .card{opacity:1;translate:0 0;rotate:0deg}
+}
 </style>
 </head>
 <body>
@@ -1501,6 +1520,42 @@ refresh();
     addEventListener('load',function(){ paint(); setTimeout(paint,300); });
     var _show=show; show=function(){ _show.apply(this,arguments); paint(); };
     paint(); setTimeout(paint,120);
+  }catch(e){}
+})();
+
+/* ===== 三栏回复：滚动滑出 ===== */
+(function(){
+  try{
+    function inView(el){
+      var r=el.getBoundingClientRect();
+      return r.top < window.innerHeight*0.88 && r.bottom > 60;
+    }
+    function arm(){
+      var c=document.getElementById('cards');
+      if(!c) return;
+      c.classList.remove('in');
+      c.classList.add('reveal');
+      setTimeout(function(){
+        var el=document.getElementById('cards');
+        if(el && inView(el)) el.classList.add('in');
+      },60);
+    }
+    var _rr=renderReplies;
+    renderReplies=function(){ _rr.apply(this,arguments); arm(); };
+    var last=0;
+    addEventListener('scroll',function(){
+      var t=Date.now(); if(t-last<16) return; last=t;
+      var el=document.getElementById('cards');
+      if(el && el.classList.contains('reveal') && !el.classList.contains('in') && inView(el)) el.classList.add('in');
+    },{passive:true});
+    var _show=show;
+    show=function(n){
+      _show.apply(this,arguments);
+      if(n===3) setTimeout(function(){
+        var el=document.getElementById('cards');
+        if(el && inView(el)) el.classList.add('in');
+      },280);
+    };
   }catch(e){}
 })();
 </script>
