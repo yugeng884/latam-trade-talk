@@ -5,7 +5,7 @@
 <meta name='viewport' content='width=device-width,initial-scale=1'>
 <title>拉美议价沟通台 · Demo</title>
 <style>
-:root{--bg:#0F1117;--panel:#1A1D27;--line:#2E3348;--cn:#4A9EFF;--la:#F5A623;--risk:#FF5A5A;--ok:#52C41A;--warn:#FFD666;--tx:#E8EAF0;--tx2:#8B92A5}
+:root{--bg:#0F1117;--panel:#1A1D27;--line:#2E3348;--cn:#4A9EFF;--la:#F5A623;--risk:#FF5A5A;--ok:#52C41A;--warn:#FFD666;--tx:#E8EAF0;--tx2:#8B92A5;--ease:cubic-bezier(.4,0,.2,1);--ease-out:cubic-bezier(.16,1,.3,1);--d1:120ms;--d2:220ms;--d3:340ms}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 system-ui,'Microsoft YaHei',sans-serif}
 header{padding:14px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
@@ -24,7 +24,7 @@ select{background:var(--bg);color:var(--tx);border:1px solid var(--line);border-
 .row{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:14px;flex-wrap:wrap}
 button{background:var(--la);color:#1a1200;border:0;border-radius:10px;padding:11px 22px;font-weight:700;font-size:15px;cursor:pointer}
 button.ghost{background:transparent;color:var(--tx);border:1px solid var(--line)}
-button:hover{filter:brightness(1.1)}
+/* button:hover 已由文件末尾的动效层统一接管 */
 .tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;margin-right:6px}
 .t-warn{background:#FFD66622;color:var(--warn)}.t-risk{background:#FF5A5A22;color:var(--risk)}.t-ok{background:#52C41A22;color:var(--ok)}.t-cn{background:#4A9EFF22;color:var(--cn)}.t-la{background:#F5A62322;color:var(--la)}
 .grid{display:grid;grid-template-columns:3fr 2fr;gap:20px}
@@ -140,6 +140,63 @@ table.buyers .tag{font-size:11px;padding:1px 7px;margin:1px 3px 1px 0}
 .link-choice button{flex:1;background:var(--bg);color:var(--tx2);border:1px solid var(--line)}
 .link-choice button.on{background:var(--la);color:#1a1200;border-color:var(--la)}
 /* STYLE:BUYERS-END */
+
+/* ===================== 动效层（2026-12-05 追加，全部为层叠覆盖，不改结构） ===================== */
+/* 1. 按钮三态 */
+button{transition:transform var(--d1) var(--ease),filter var(--d1) var(--ease),box-shadow var(--d2) var(--ease)}
+button:hover{filter:brightness(1.06)}
+button:active{transform:scale(.97);transition-duration:60ms}
+button:disabled{cursor:not-allowed;opacity:.7;transform:none;box-shadow:none;filter:none;pointer-events:none}
+#go,#to3,#genIntent,#buyerAdd,#bulkMove,.modal-box .m-row button:not(.ghost){background:linear-gradient(180deg,#FFC04A,#F5A623);box-shadow:inset 0 1px 0 #ffffff55}
+#go:hover,#to3:hover,#genIntent:hover,#buyerAdd:hover,#bulkMove:hover,.modal-box .m-row button:not(.ghost):hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 #ffffff66,0 6px 18px -4px #F5A62366}
+#go:active,#to3:active,#genIntent:active,#buyerAdd:active,#bulkMove:active,.modal-box .m-row button:not(.ghost):active{transform:scale(.97)}
+/* 2. 键盘焦点环（只在键盘操作时出现） */
+:where(button,select,input,textarea,mark):focus-visible{outline:2px solid var(--cn);outline-offset:2px;border-radius:6px}
+/* 3. 步骤条：当前步蓝底、已走过绿勾 */
+.steps span{transition:color var(--d2),border-color var(--d2),background var(--d2)}
+.steps span.on{background:#4A9EFF1a}
+.steps span.done{border-color:#52C41A66;color:var(--ok)}
+.steps span.done::before{content:"\2713  ";font-size:11px}
+/* 4. 三屏入场 */
+@keyframes screenIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.screen.active{animation:screenIn var(--d3) var(--ease-out) both}
+/* 5. 解读结果逐条错峰（只在新结果到达时播放，翻重点不会重播） */
+.seg.anim{animation:screenIn var(--d2) var(--ease-out) both;animation-delay:calc(var(--i,0)*45ms)}
+/* 6. 高亮词与解释面板联动 */
+mark{transition:background var(--d1);border-radius:4px}
+mark:hover{background:#F5A62355}
+.seg.mark-on mark{background:#F5A62355;color:#FFD666}
+@keyframes noteIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.note.open{animation:noteIn .24s var(--ease-out) both}
+/* 7. 对话气泡入场（只给最新一条） */
+@keyframes bubIn{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+.bub.anim{animation:bubIn .22s var(--ease-out) both}
+/* 8. 风控最高档红点呼吸 */
+@keyframes pulse{50%{box-shadow:0 0 0 6px #FF5A5A22}}
+.dot.red{animation:pulse 2.2s ease-in-out infinite}
+/* 9. 买家表格行左侧高亮条 */
+table.buyers tbody tr{transition:background var(--d1)}
+table.buyers tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--la)}
+/* 10. 深底两团极淡光晕 + 卡片顶部受光边 */
+body{background:radial-gradient(900px 520px at 12% -8%,#4A9EFF12,transparent 62%),radial-gradient(760px 420px at 92% 0%,#F5A62310,transparent 62%),var(--bg)}
+.panel{box-shadow:inset 0 1px 0 #ffffff08,0 1px 3px #00000055}
+/* 11. 加载态：按钮旋转圆环 + 骨架条 */
+@keyframes spin{to{transform:rotate(360deg)}}
+button[aria-busy="true"]{pointer-events:none}
+button[aria-busy="true"]::after{content:"";display:inline-block;width:12px;height:12px;margin-left:9px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px}
+@keyframes shimmer{to{background-position:-200% 0}}
+.skeleton{height:14px;border-radius:7px;margin:10px 0;background:linear-gradient(90deg,#232734 25%,#2C3140 37%,#232734 63%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+/* 12. Toast：成功类提示从底部弹出 */
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:#232838;border:1px solid var(--line);border-radius:12px;padding:10px 18px;font-size:14px;color:var(--tx);box-shadow:0 12px 32px #000000aa;transition:opacity .22s,transform .22s var(--ease-out);z-index:99;max-width:min(560px,90vw)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+/* 13. 二次确认：按钮底部 4 秒倒计时红线 */
+button.armed{position:relative;border-color:var(--risk)!important;color:var(--risk)!important;overflow:hidden}
+button.armed::after{content:"";position:absolute;left:0;bottom:0;height:2px;background:var(--risk);animation:shrink 4s linear forwards}
+@keyframes shrink{from{width:100%}to{width:0}}
+/* 14. 利润数字滚动时等宽，避免抖动 */
+.calc .out .n{font-variant-numeric:tabular-nums}
+/* 15. 无动画偏好兜底（必须放最后） */
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -334,39 +391,74 @@ function note(t,err){
   if(!n){n=document.createElement('div');n.id='apiNote';n.className='alert';n.style.cssText='max-width:1200px;margin:12px auto 0';document.querySelector('header').after(n)}
   n.style.cssText='max-width:1200px;margin:12px auto 0'+(err?';background:#3a1418;border:1px solid #FF5A5A;border-left:4px solid #FF5A5A;color:#FF5A5A;font-weight:600':'');n.style.display=t?'block':'none';n.textContent=t||'';
 }
+let SEGS_ANIM=false,LAST_CHAT_N=0,TOAST_T;
+const SKELETON_HTML='<div class="skeleton" style="width:100%"></div><div class="skeleton" style="width:92%"></div><div class="skeleton" style="width:96%"></div><div class="skeleton" style="width:70%"></div>';
+function toast(msg){
+  let t=document.getElementById('toast');
+  if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t)}
+  t.textContent=msg;t.classList.add('on');
+  clearTimeout(TOAST_T);TOAST_T=setTimeout(()=>t.classList.remove('on'),2400);
+}
+const NUM_PREV={};
+function animateNums(root){
+  root.querySelectorAll('.n').forEach(el=>{
+    const key=el.dataset.k,vs=el.dataset.v,u=el.dataset.u||'',dec=(vs.split('.')[1]||'').length;
+    const to=parseFloat(vs)||0,from=(key in NUM_PREV)?NUM_PREV[key]:0;
+    NUM_PREV[key]=to;
+    if(from===to){el.textContent=to.toFixed(dec)+u;return}
+    const t0=performance.now(),D=220;
+    const step=t=>{
+      const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);
+      el.textContent=(from+(to-from)*e).toFixed(dec)+u;
+      if(k<1)requestAnimationFrame(step);else el.textContent=to.toFixed(dec)+u;
+    };
+    requestAnimationFrame(step);
+  });
+}
 async function runAnalyze(){
   SRC=document.getElementById('src').value;
   const btn=document.getElementById('go');
   btn.disabled=true;btn.textContent='分析中…';
+  btn.setAttribute('aria-busy','true');
+  const segsEl=document.getElementById('segs');
+  const skTimer=setTimeout(()=>{if(!segsEl.querySelector('.seg'))segsEl.innerHTML=SKELETON_HTML},1200);
   try{
     const j=await API('/api/analyze',{text:SRC,industry:document.getElementById('ind').value,history:MODE==='chat'?CHAT:undefined,pins:MODE==='chat'?PINS:undefined});
     if(!j.segs||!j.segs.length)throw new Error('模型没有返回逐句结果');
     Object.assign(DATA,{segs:j.segs,summary:j.summary,risks:j.risks,kv:j.kv,lights:j.lights,cons:j.cons});
-    if(MODE==='chat'){let n=0;j.segs.forEach(s=>{if(s.key&&!isPinned(s.es)){PINS.push({who:'client',text:s.es,zh:s.zh,memo:s.key.type+(s.key.point?'：'+s.key.point:''),auto:true,t:Date.now()});n++}});localStorage.setItem('latam_pins',JSON.stringify(PINS));if(n)setTimeout(()=>note('已自动提取 '+n+' 条重点放进“重点记录”，不需要的可以点 ✕ 删掉。'),0)}
+    if(MODE==='chat'){let n=0;j.segs.forEach(s=>{if(s.key&&!isPinned(s.es)){PINS.push({who:'client',text:s.es,zh:s.zh,memo:s.key.type+(s.key.point?'：'+s.key.point:''),auto:true,t:Date.now()});n++}});localStorage.setItem('latam_pins',JSON.stringify(PINS));if(n)setTimeout(()=>toast('已自动提取 '+n+' 条重点放进“重点记录”，不需要的可以点 ✕ 删掉。'),0)}
     if(MODE==='chat'){CHAT.push({who:'client',text:SRC,zh:j.segs.map(s=>s.zh).join(' '),t:Date.now()});saveChat()}
     note(j.mock?'演示模式：服务器没有配置 LLM_API_KEY，下面是示例分析，不是针对你输入内容的结果。':'');
     return true;
   }catch(e){
     note('分析失败：'+e.message+'。下面不会再显示示例内容，以免误认为是你这封邮件的结果。',true);
     return false;
-  }finally{btn.disabled=false;btn.textContent='分析 →'}
+  }finally{clearTimeout(skTimer);btn.removeAttribute('aria-busy');segsEl.querySelectorAll('.skeleton').forEach(x=>x.remove());btn.disabled=false;btn.textContent='分析 →'}
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
 function renderAnalysis(){
+  const ANIM=SEGS_ANIM;SEGS_ANIM=false;
   document.getElementById('segs').innerHTML=DATA.segs.map((s,i)=>{
     let es=esc(s.es);
     if(s.mark){es=es.replace(esc(s.mark),'<mark data-i="'+i+'">'+esc(s.mark)+'</mark>')}
-    return '<div class="seg'+(s.key?' key':'')+'">'+(MODE==='chat'?'<button class="pinbtn'+(isPinned(s.es)?' on':'')+'" data-pseg="'+i+'" title="标为重点" type="button">'+(isPinned(s.es)?'★':'☆')+'</button>':'')+'<div class="es">'+es+'</div><div class="zh">'+esc(s.zh)+'</div><span class="tag '+s.tag[0]+'">'+esc(s.tag[1])+'</span>'+(s.key?'<span class="keyb">🔑 '+esc(s.key.type)+(s.key.point?'：'+esc(s.key.point):'')+'</span>':'')+(s.note?'<div class="note" id="note'+i+'">'+esc(s.note)+'</div>':'')+'</div>';
+    return '<div class="seg'+(s.key?' key':'')+(ANIM?' anim':'')+'"'+(ANIM?' style="--i:'+Math.min(i,8)+'"':'')+'>'+(MODE==='chat'?'<button class="pinbtn'+(isPinned(s.es)?' on':'')+'" data-pseg="'+i+'" title="标为重点" type="button">'+(isPinned(s.es)?'★':'☆')+'</button>':'')+'<div class="es">'+es+'</div><div class="zh">'+esc(s.zh)+'</div><span class="tag '+s.tag[0]+'">'+esc(s.tag[1])+'</span>'+(s.key?'<span class="keyb">🔑 '+esc(s.key.type)+(s.key.point?'：'+esc(s.key.point):'')+'</span>':'')+(s.note?'<div class="note" id="note'+i+'">'+esc(s.note)+'</div>':'')+'</div>';
   }).join('');
   document.querySelectorAll('#segs button[data-pseg]').forEach(b=>b.onclick=()=>{const s=DATA.segs[+b.dataset.pseg];togglePin({who:'client',text:s.es,zh:s.zh});renderAnalysis()});
   document.querySelectorAll('#segs mark').forEach(m=>{
-    m.onclick=()=>document.getElementById('note'+m.dataset.i).classList.toggle('open');
+    m.onclick=()=>{
+      const nEl=document.getElementById('note'+m.dataset.i);
+      if(!nEl)return;
+      const wasOpen=nEl.classList.contains('open');
+      document.querySelectorAll('#segs .note.open').forEach(x=>x.classList.remove('open'));
+      document.querySelectorAll('#segs .seg.mark-on').forEach(x=>x.classList.remove('mark-on'));
+      if(!wasOpen){nEl.classList.add('open');const seg=m.closest('.seg');if(seg)seg.classList.add('mark-on')}
+    };
   });
   document.getElementById('summary').innerHTML=DATA.summary.map(r=>'<p><b>'+esc(r[0])+'：</b>'+esc(r[1])+'</p>').join('');
   document.getElementById('risks').innerHTML=DATA.risks.map(r=>'<li>'+esc(r)+'</li>').join('');
   document.getElementById('kv').innerHTML=DATA.kv.map(k=>'<div><small>'+esc(k[0])+'</small><span class="'+(k[2]?'miss':'')+'">'+(k[2]?'⚠ ':'')+esc(k[1])+'</span></div>').join('');
-  document.getElementById('lights').innerHTML=DATA.lights.map(l=>'<div class="light"><span class="dot" style="background:'+l[0]+'"></span><span>'+esc(l[1])+'</span></div>').join('');
+  document.getElementById('lights').innerHTML=DATA.lights.map(l=>'<div class="light"><span class="dot'+(/#FF5A5A/i.test(l[0])?' red':'')+'" style="background:'+l[0]+'"></span><span>'+esc(l[1])+'</span></div>').join('');
   calc();
 }
 function num(id){return parseFloat(document.getElementById(id).value)||0}
@@ -375,10 +467,11 @@ function calc(){
   const line=(label,p)=>{
     const profit=(p-cost)*q,rate=p>0?(p-cost)/p*100:0;
     const color=profit<0?'var(--risk)':rate<10?'var(--warn)':'var(--ok)';
-    return '<div>'+label+' '+p.toFixed(2)+' USD：利润 <b style="color:'+color+'">'+profit.toFixed(0)+' USD</b>，利润率 <b style="color:'+color+'">'+rate.toFixed(1)+'%</b></div>';
+    return '<div>'+label+' '+p.toFixed(2)+' USD：利润 <b class="n" style="color:'+color+'" data-k="p'+label+'" data-v="'+profit.toFixed(0)+'" data-u=" USD">'+profit.toFixed(0)+' USD</b>，利润率 <b class="n" style="color:'+color+'" data-k="r'+label+'" data-v="'+rate.toFixed(1)+'" data-u="%">'+rate.toFixed(1)+'%</b></div>';
   };
   document.getElementById('cOut').innerHTML=line('按我方报价',num('cOur'))+line('按客户目标价',num('cTgt'))+
-    '<div style="color:var(--tx2);margin-top:6px">保本价约 '+cost.toFixed(2)+' USD / 件</div>';
+    '<div style="color:var(--tx2);margin-top:6px">保本价约 <b class="n" style="color:inherit" data-k="be" data-v="'+cost.toFixed(2)+'" data-u=" USD">'+cost.toFixed(2)+' USD</b> / 件</div>';
+  animateNums(document.getElementById('cOut'));
 }
 
 /* ---- 按想法生成 ---- */
@@ -565,7 +658,8 @@ function consText(){
 function show(n){
   ['input','analysis','replies'].forEach((k,i)=>{
     document.getElementById('screen-'+k).classList.toggle('active',i+1===n);
-    document.getElementById('st'+(i+1)).classList.toggle('on',i+1<=n);
+    const st=document.getElementById('st'+(i+1));
+    st.classList.toggle('on',i+1<=n);st.classList.toggle('done',i+1<n);
   });
   window.scrollTo(0,0);
 }
@@ -575,6 +669,9 @@ let BUYERS_ARCHIVE=function(){};
 function renderChat(){
   document.getElementById('chatCount').textContent=CHAT.length?'（'+CHAT.length+' 条）':'（还没有消息）';
   document.getElementById('chatLog').innerHTML=CHAT.length?CHAT.map((m,i)=>'<div class="bub '+(m.who==='me'?'m':'c')+'"><button class="pinbtn'+(isPinned(m.text)?' on':'')+'" data-pchat="'+i+'" title="标为重点" type="button">'+(isPinned(m.text)?'★':'☆')+'</button><b>'+(m.who==='me'?'我方':'客户')+'</b>\n'+esc(m.text)+(m.zh?'<small>'+esc(m.zh)+'</small>':'')+'</div>').join(''):'<p class="sub" style="margin:0">把客户发来的第一条消息贴到下面，点“分析”开始。</p>';
+  const _bs=document.querySelectorAll('#chatLog .bub');
+  if(_bs.length>LAST_CHAT_N){_bs[_bs.length-1].classList.add('anim')}
+  LAST_CHAT_N=_bs.length;
   document.querySelectorAll('#chatLog button[data-pchat]').forEach(b=>b.onclick=()=>{const m=CHAT[+b.dataset.pchat];togglePin({who:m.who,text:m.text,zh:m.zh})});
   const l=document.getElementById('chatLog');l.scrollTop=l.scrollHeight;
   renderPins();
@@ -605,9 +702,9 @@ document.getElementById('addMine').onclick=()=>{const t=document.getElementById(
 // 二次点击确认：不用 confirm()，部分浏览器/内嵌页面会屏蔽弹窗导致按钮“点了没反应”
 function armConfirm(btn,label,ask,action){
   btn.onclick=()=>{
-    if(btn.dataset.armed){clearTimeout(+btn.dataset.armed);delete btn.dataset.armed;btn.textContent=label;btn.style.cssText='';action();return}
-    btn.textContent=ask;btn.style.cssText='border-color:#FF5A5A;color:#FF5A5A';
-    btn.dataset.armed=setTimeout(()=>{delete btn.dataset.armed;btn.textContent=label;btn.style.cssText=''},4000);
+    if(btn.dataset.armed){clearTimeout(+btn.dataset.armed);delete btn.dataset.armed;btn.textContent=label;btn.classList.remove('armed');action();return}
+    btn.textContent=ask;btn.classList.add('armed');
+    btn.dataset.armed=setTimeout(()=>{delete btn.dataset.armed;btn.textContent=label;btn.classList.remove('armed')},4000);
   };
 }
 armConfirm(document.getElementById('endChat'),'结束对话','再点一次确认清空',()=>{
@@ -616,7 +713,7 @@ armConfirm(document.getElementById('endChat'),'结束对话','再点一次确认
   document.getElementById('src').value='';
   BUYERS_ARCHIVE(); // 同步清空当前买家（或未关联会话）的归档，防止刷新后旧消息复活
   renderChat();show(1);
-  note(n||k?'对话已结束：清空了 '+n+' 条消息、'+k+' 条重点。':'对话本来就是空的，已重置。');
+  toast(n||k?'对话已结束：清空了 '+n+' 条消息、'+k+' 条重点。':'对话本来就是空的，已重置。');
 });
 armConfirm(document.getElementById('clearPins'),'清空重点','再点一次确认清空',()=>{
   const k=PINS.length;PINS=[];localStorage.setItem('latam_pins','[]');BUYERS_ARCHIVE();renderChat();
@@ -630,7 +727,7 @@ document.getElementById('go').onclick=async()=>{
   const ok=await runAnalyze();
   if(!ok)return;
   if(!document.getElementById('src').value.trim()){document.getElementById('src').value=SAMPLE}
-  renderAnalysis();
+  SEGS_ANIM=true;renderAnalysis();
   show(2);
 };
 ['cQty','cCost','cShip','cOur','cTgt'].forEach(id=>document.getElementById(id).oninput=calc);
