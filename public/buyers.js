@@ -72,17 +72,20 @@ function seed(){
 /* ---------- 顶部买家条：会话页显示「买家公司 · 当前分组」 ---------- */
 function renderStrip(){
   const el=$('buyerStrip');
+  const userIcon='<svg class="wb-icon" aria-hidden="true"><use href="#wb-user"></use></svg>';
+  const chevron='<svg class="wb-icon" aria-hidden="true"><use href="#wb-down"></use></svg>';
+  const avatar='<span class="wb-avatar">'+userIcon+'</span>';
   if(!ACTIVE||!buyer(ACTIVE)){
-    el.innerHTML="<span class='bs-hint'>当前会话未关联买家</span><span class='bs-spacer'></span>"+
-      "<button class='opbtn' id='linkExisting' type='button'>关联已有买家</button>"+
-      "<button class='opbtn' id='linkNew' type='button'>新建买家</button>"+
-      "<span class='bs-hint'>· 避免每封邮件都生成重复客户</span>";
+    el.innerHTML='<div class="wb-buyer-identity">'+avatar+'<div><span class="bs-name">未关联买家</span><span class="bs-hint">可将当前会话归到买家名下</span></div></div>'+
+      '<div class="wb-tools"><button class="wb-secondary" id="linkExisting" type="button">关联已有买家</button>'+
+      '<button class="wb-secondary" id="linkNew" type="button">新建买家</button></div>';
   }else{
-    const b=buyer(ACTIVE);
-    el.innerHTML="<span class='bs-name'>"+esc(b.company)+"</span><span>·</span>"+
-      "当前分组：<button class='bs-group' id='stripGroup' type='button' title='点击更改分组，无需退出聊天'>"+esc(gname(b.groupId))+" ▾</button>"+
-      "<span class='bs-spacer'></span><button class='opbtn' id='switchBuyer' type='button'>切换买家</button>"+
-      "<button class='opbtn ghost' id='unlinkBuyer' type='button'>取消关联</button>";
+    const b=buyer(ACTIVE), locale=[b.country,b.lang].filter(Boolean).map(esc).join(' · ');
+    el.innerHTML='<div class="wb-buyer-identity">'+avatar+'<div><div class="wb-buyer-name"><span class="bs-name">'+esc(b.company)+'</span>'+
+      '<button class="bs-group" id="stripGroup" type="button" title="点击更改分组，无需退出聊天">'+esc(gname(b.groupId))+chevron+'</button></div>'+
+      (locale?'<span class="bs-hint">'+locale+'</span>':'')+'</div></div>'+
+      '<div class="wb-tools"><button class="wb-secondary" id="switchBuyer" type="button">切换买家</button>'+
+      '<button class="wb-secondary" id="unlinkBuyer" type="button">取消关联</button></div>';
   }
   if($('linkExisting'))$('linkExisting').onclick=()=>openLinkModal('existing');
   if($('linkNew'))$('linkNew').onclick=()=>openLinkModal('new');
@@ -142,6 +145,7 @@ function showView(v,updateUrl=true){
   root.classList.toggle('on',isBuyers);
   $('navChat').classList.toggle('on',!isBuyers);
   $('navBuyers').classList.toggle('on',isBuyers);
+  for(const id of ['navChat','navBuyers']){const el=$(id);if(el.classList.contains('on'))el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')}
   document.title=(isBuyers?'买家分组':'会话')+' · 南美贸易沟通台';
   if(updateUrl){
     const url=location.href.split('#')[0]+(isBuyers?'':'#chat');
