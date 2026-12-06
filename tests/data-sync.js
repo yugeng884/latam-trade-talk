@@ -17,7 +17,7 @@ if (JSON.stringify(a) !== JSON.stringify(b)) {
 }
 
 // HTML 下拉框也应对得上
-const html = fs.readFileSync(path.join(root, 'public', 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'public', 'app.html'), 'utf8');
 const m = html.match(/<select id='ind'>([\s\S]*?)<\/select>/);
 const opts = m ? [...m[1].matchAll(/value="([^"]+)"/g)].map(x => x[1]) : [];
 const names = a.industries.map(x => x.zh);
@@ -25,10 +25,10 @@ const missInHtml = names.filter(x => !opts.includes(x));
 const extraInHtml = opts.filter(x => !names.includes(x));
 
 if (missInHtml.length || extraInHtml.length) {
-  console.error('✗ public/index.html 的下拉框与语料库不一致');
+  console.error('✗ public/app.html 的下拉框与语料库不一致');
   if (missInHtml.length) console.error('  HTML 缺少：', missInHtml.join('、'));
   if (extraInHtml.length) console.error('  HTML 多出：', extraInHtml.join('、'));
   process.exit(1);
 }
 
-console.log('✓ 行业数据一致：data / public / index.html 三处对齐，共 ' + names.length + ' 个行业');
+console.log('✓ 行业数据一致：data / public / app.html 三处对齐，共 ' + names.length + ' 个行业');
