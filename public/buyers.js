@@ -121,7 +121,7 @@ function openSession(id){
 }
 
 /* ------------ 导航、展开和对话框 ------------ */
-const identity='<span class="bw-brand"><span class="bw-brand-blue">南美</span><span class="bw-brand-gold">贸易</span>沟通台</span><span class="bw-divider" aria-hidden="true"></span><span class="bw-page">买家分组</span>';
+const identity='<span class="bw-brand"><span class="bw-brand-blue">言外之意</span><span class="bw-brand-gold">Entrelíneas</span></span><span class="bw-divider" aria-hidden="true"></span><span class="bw-page">买家分组</span>';
 const nav=`<button class="bw-nav-item" data-chat type="button">${icon('chat')}会话</button><button class="bw-nav-item is-active" data-overview type="button" aria-current="page">${icon('users')}买家分组</button><button class="bw-nav-item" data-settings type="button">${icon('settings')}设置</button>`;
 root.querySelectorAll('.bw-identity').forEach(el=>el.innerHTML=identity);
 root.querySelectorAll('.bw-nav').forEach(el=>el.innerHTML=nav);
@@ -147,7 +147,7 @@ function showView(v,updateUrl=true){
   $('navChat').classList.toggle('on',!isBuyers);
   $('navBuyers').classList.toggle('on',isBuyers);
   for(const id of ['navChat','navBuyers']){const el=$(id);if(el.classList.contains('on'))el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')}
-  document.title=(isBuyers?'买家分组':'会话')+' · 南美贸易沟通台';
+  document.title=(isBuyers?'买家分组':'会话')+' · 言外之意 Entrelíneas';
   if(updateUrl){
     const url=location.href.split('#')[0]+(isBuyers?'':'#chat');
     if(location.href!==url)history.replaceState(null,'',url);
