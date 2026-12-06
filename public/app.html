@@ -267,12 +267,15 @@ header{position:sticky;top:0;z-index:100;background:#0F1117ee;
   backdrop-filter:blur(12px) saturate(1.25);-webkit-backdrop-filter:blur(12px) saturate(1.25)}
 #modal{z-index:300}
 #tour{z-index:150}
-
+#prog{position:fixed;left:0;right:0;top:0;height:3px;z-index:400;pointer-events:none}
+#prog i{display:block;height:100%;width:0;border-radius:0 3px 3px 0;
+  background:linear-gradient(90deg,var(--la),var(--cn));
+  box-shadow:0 0 10px #4A9EFF99;transition:width .12s linear}
 #pxbg{position:fixed;left:-10vw;right:-10vw;top:-30vh;height:160vh;z-index:-1;
   pointer-events:none;will-change:transform;
   background:radial-gradient(720px 400px at 22% 34%,#4A9EFF16,transparent 62%),
              radial-gradient(640px 360px at 82% 66%,#F5A62314,transparent 62%)}
-@media(prefers-reduced-motion:reduce){#pxbg{display:none}}
+@media(prefers-reduced-motion:reduce){#prog,#pxbg{display:none}}
 
 /* ===== 三栏回复：滚动滑出（扇形展开） ===== */
 #cards .card{transition:opacity .5s var(--ease-out),
@@ -1488,13 +1491,16 @@ refresh();
 (function(){
   try{
     if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var vh=window.innerHeight, bg, last=0;
+    var vh=window.innerHeight, prog=document.createElement('div'), bar, bg, last=0;
+    prog.id='prog'; bar=document.createElement('i'); prog.appendChild(bar);
+    document.body.appendChild(prog);
     bg=document.createElement('div'); bg.id='pxbg'; document.body.appendChild(bg);
     function clamp(v,a,b){return v<a?a:(v>b?b:v)}
     function paint(){
       var sy=window.scrollY||document.documentElement.scrollTop||0;
       var max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
-            bg.style.transform='translate3d(0,'+(-Math.min(sy,3600)*0.16).toFixed(1)+'px,0)';
+      bar.style.width = max<60 ? '0%' : (clamp(sy/max,0,1)*100).toFixed(2)+'%';
+      bg.style.transform='translate3d(0,'+(-Math.min(sy,3600)*0.16).toFixed(1)+'px,0)';
       vh=window.innerHeight;
       var hs=document.querySelectorAll('.screen.active h1, .screen.active > .wrap > p.sub');
       for(var i=0;i<hs.length;i++){
