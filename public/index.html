@@ -1,235 +1,61 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang='zh-CN'>
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
 <title>言外之意 Entrelíneas · 中拉商务沟通</title>
-<meta name="description" content="读懂拉美客户的言外之意，回得有分寸。逐句拆解议价、拖延与委婉拒绝，给出三套可直接发送的西班牙语 / 葡萄牙语回复。">
-<style>
-:root{
-  --bg:#0F1117;--panel:#14171F;--line:#252A38;--line2:#2E3348;
-  --tx:#E9EDF5;--tx2:#98A0B4;--tx3:#6C7489;
-  --la:#F5A623;--cn:#4A9EFF;--ok:#52C41A;
-  --ease:cubic-bezier(.16,.84,.24,1.06);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--tx);
-  font:16px/1.75 system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif;
-  -webkit-font-smoothing:antialiased}
-a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
-
-/* 顶部 */
-header{position:sticky;top:0;z-index:50;
-  backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);
-  background:#0F1117d9;border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:14px;height:62px}
-.logo{display:flex;align-items:baseline;gap:9px;text-decoration:none;font-weight:700;font-size:17px;letter-spacing:.01em}
-.logo b{color:var(--tx)}
-.logo i{font-style:normal;font-size:12.5px;letter-spacing:.14em;color:var(--la);font-weight:600}
-.nav .sp{margin-left:auto}
-.nav a.lk{color:var(--tx2);text-decoration:none;font-size:14px}
-.nav a.lk:hover{color:var(--tx)}
-.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;
-  font-size:14.5px;font-weight:600;padding:11px 20px;border-radius:10px;
-  background:linear-gradient(135deg,var(--la),#E08A00);color:#1a1206;
-  transition:transform .2s var(--ease),box-shadow .2s,filter .2s}
-.btn:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 8px 22px #F5A6232e}
-.btn.sm{padding:8px 15px;font-size:13.5px;border-radius:9px}
-.btn.ghost{background:none;border:1px solid var(--line2);color:var(--tx);font-weight:500}
-.btn.ghost:hover{background:#1A1E29;box-shadow:none}
-
-/* 通用段落动画 */
-[data-mag]{opacity:0;translate:0 34px;transition:opacity .7s var(--ease),translate .7s var(--ease)}
-[data-mag].in{opacity:1;translate:0 0}
-
-/* Hero */
-.hero{padding:96px 0 84px;position:relative}
-.hero::before{content:"";position:absolute;inset:-40px 0 auto 0;height:520px;pointer-events:none;
-  background:radial-gradient(620px 300px at 18% 6%,#4A9EFF14,transparent 66%),
-             radial-gradient(560px 280px at 82% 0%,#F5A62312,transparent 66%)}
-.eyebrow{font-size:12.5px;letter-spacing:.22em;color:var(--la);font-weight:600;
-  display:flex;align-items:center;gap:10px;margin-bottom:26px}
-.eyebrow s{display:inline-block;width:26px;height:1px;background:var(--la);text-decoration:none;opacity:.7}
-h1{margin:0 0 26px;font-size:clamp(38px,5.4vw,62px);line-height:1.16;letter-spacing:-.02em;font-weight:800}
-h1 em{font-style:normal;color:var(--la)}
-.lede{margin:0 0 34px;max-width:56ch;font-size:17.5px;color:#C3CAD9;line-height:1.85}
-.lede b{color:var(--tx);font-weight:600}
-.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.tiny{margin-top:18px;font-size:12.5px;color:var(--tx3);letter-spacing:.02em}
-
-/* 样例 */
-.sample{margin:52px 0 0;background:linear-gradient(180deg,#161A23,#12151C);
-  border:1px solid var(--line2);border-radius:16px;padding:26px 28px;max-width:820px}
-.sample .from{font-size:12px;color:var(--tx3);letter-spacing:.12em;margin-bottom:16px}
-.sample .es{font-size:17px;line-height:1.7;color:#DDE3EF;margin:0 0 18px}
-.sample .es mark{background:#F5A6231f;color:var(--la);border-bottom:1px solid #F5A62377;padding:0 2px}
-.sample .row{display:grid;grid-template-columns:74px 1fr;gap:14px;padding:11px 0;border-top:1px solid #1F2431}
-.sample .row:first-of-type{border-top:0}
-.sample .k{font-size:12.5px;color:var(--tx3);padding-top:2px}
-.sample .v{font-size:15px;color:#C3CAD9}
-.sample .v b{color:var(--tx);font-weight:600}
-.sample .v .good{color:var(--ok)}
-
-/* 区块 */
-section.blk{padding:78px 0;border-top:1px solid var(--line)}
-.h2{margin:0 0 10px;font-size:clamp(24px,3vw,32px);letter-spacing:-.01em;font-weight:700}
-.sub2{margin:0 0 46px;color:var(--tx2);font-size:15px;max-width:60ch}
-
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px 22px;
-  transition:border-color .25s,transform .25s var(--ease)}
-.card:hover{border-color:#3A4155;transform:translateY(-3px)}
-.card .no{font-size:12px;letter-spacing:.16em;color:var(--la);font-weight:600;margin-bottom:14px}
-.card h3{margin:0 0 10px;font-size:17px;font-weight:700}
-.card p{margin:0;color:var(--tx2);font-size:14.5px;line-height:1.8}
-.card p code{color:#DDE3EF;background:#1E2330;border-radius:5px;padding:1px 6px;font-size:13px}
-
-.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.num{padding:22px 0 0;border-top:2px solid var(--line2)}
-.num .n{font-size:40px;font-weight:800;letter-spacing:-.02em;color:var(--tx);
-  font-variant-numeric:tabular-nums;line-height:1.1}
-.num .n i{font-style:normal;font-size:15px;color:var(--tx3);font-weight:500;margin-left:6px}
-.num .d{margin-top:10px;color:var(--tx2);font-size:14px;line-height:1.75}
-.num .d b{color:#DDE3EF;font-weight:600}
-.num .d code{color:#DDE3EF;background:#1E2330;border-radius:5px;padding:1px 6px;font-size:13px}
-
-/* 收尾 */
-.end{padding:96px 0 84px;border-top:1px solid var(--line);text-align:center}
-.end .line{margin:0 0 14px;font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.01em}
-.end .line em{font-style:normal;color:var(--la)}
-.end p{margin:0 auto 34px;color:var(--tx2);max-width:44ch;font-size:15px}
-
-footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--tx3);font-size:13px}
-footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
-footer .sp{margin-left:auto}
-footer a{color:var(--tx2);text-decoration:none}
-footer a:hover{color:var(--tx)}
-
-@media(max-width:880px){
-  .cards,.nums{grid-template-columns:1fr}
-  .hero{padding:64px 0 56px}
-  section.blk{padding:56px 0}
-  .sample{padding:20px}
-  .sample .row{grid-template-columns:1fr;gap:4px}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  [data-mag]{opacity:1;translate:0 0;transition:none}
-}
-</style>
+<meta name='description' content='读懂拉美客户邮件与 WhatsApp 的真实意图，生成三套可直接发送的西班牙语 / 葡萄牙语回复。'>
+<link rel='stylesheet' href='site.css'>
 </head>
 <body>
 
-<header>
-  <div class="wrap nav">
-    <a class="logo" href="/"><b>言外之意</b><i>ENTRELÍNEAS</i></a>
-    <span class="sp"></span>
-    <a class="lk" href="#how">怎么用</a>
-    <a class="lk" href="#why">依据</a>
-    <a class="btn sm" href="/app.html">进入工作台</a>
+<header class='nav' id='nav'>
+  <div class='wrap nav-in'>
+    <a class='logo' href='./'><b>言外之意</b><span>ENTRELÍNEAS</span><i></i></a>
+    <nav class='menu'>
+      <a href='intro.html#sample'>读一封</a>
+      <a href='intro.html#how'>做什么</a>
+      <a href='intro.html#basis'>为什么</a>
+    </nav>
+    <a class='btn solid' href='app.html'>进入工作台 <span class='ar'>→</span></a>
   </div>
 </header>
 
-<div class="wrap hero">
-  <div class="eyebrow" data-mag><s></s>中拉商务沟通 · ZH ⇄ ES / PT</div>
-  <h1 data-mag>读懂<em>言外之意</em>，<br>回得有分寸。</h1>
-  <p class="lede" data-mag>把拉美客户发来的邮件、WhatsApp 消息贴进来。30 秒拆出他<b>真正在说什么</b>——哪句是嫌贵，哪句是拖延，哪句其实已经是拒绝——再给你三套可以直接发出去的回复。</p>
-  <div class="cta" data-mag>
-    <a class="btn" href="/app.html">进入工作台 →</a>
-    <a class="btn ghost" href="#how">先看它怎么读一封还价邮件</a>
-  </div>
-  <div class="tiny" data-mag>免注册 · 记录只留在你自己的浏览器里 · 西班牙语完整支持，葡萄牙语（巴西）可用</div>
-
-  <div class="sample" data-mag>
-    <div class="from">客户来信 · 墨西哥 · 还价</div>
-    <p class="es">El precio nos parece <mark>muy caro</mark> para el volumen de 2.000 unidades. Nuestro objetivo es 10 USD por pieza. <mark>Ahorita</mark> lo vemos con el jefe y le avisamos antes de fin de mes.</p>
-    <div class="row"><div class="k">字面</div><div class="v">这个价格对 2000 件的量来说太贵了。我们的目标是每件 10 美元。现在先跟老板看一下，月底前通知您。</div></div>
-    <div class="row"><div class="k">读到</div><div class="v"><b>嫌贵，但不是拒绝。</b>他在报量、探你的让价空间，还没到底线；<span class="good">Ahorita 不是「马上」，是「不急」</span>，月底只是口头预期。</div></div>
-    <div class="row"><div class="k">动作</div><div class="v">别先动价格。先锁量，再给梯队价；把「月底」换成书面日期。</div></div>
-  </div>
-</div>
-
-<section class="blk" id="how">
-  <div class="wrap">
-    <h2 class="h2" data-mag>它做的三件事</h2>
-    <p class="sub2" data-mag>不是把中文翻成西语，是先弄明白对面那个人在干什么，再决定怎么回。</p>
-    <div class="cards">
-      <div class="card" data-mag>
-        <div class="no">01</div>
-        <h3>拆到句子上</h3>
-        <p>议价、拖延、上报请示、委婉拒绝——逐句标出来，点开看它为什么这么说，和中文回译对照着读。</p>
-      </div>
-      <div class="card" data-mag>
-        <div class="no">02</div>
-        <h3>先算账，再回话</h3>
-        <p>目标价、我方报价、保本价摆在一起，海运费和出厂成本都算进去。这一单还能让多少、让到哪一步不亏，页面直接告诉你。</p>
-      </div>
-      <div class="card" data-mag>
-        <div class="no">03</div>
-        <h3>三套回复，各带预判</h3>
-        <p>守价、置换、让步，每套都是能直接发出去的西语，附中文回译，还有一句「他大概率会怎么回」。</p>
+<main>
+<section class='hero'>
+    <div class='wrap'>
+      <div class='hero-card'>
+        <div class='mesh'></div>
+        <div class='grain'></div>
+        <div class='hero-inner'>
+          <p class='eyebrow'>中拉商务沟通 · ZH ⇄ ES / PT</p>
+          <h1><span class='l2'>读懂<em>言外之意</em>，</span><span class='l2'>回得有分寸。</span></h1>
+          <p class='lede'>拉美客户的邮件和 WhatsApp 消息贴进来，30 秒拆出他<b>真正在说什么</b>——哪句是嫌贵，哪句是拖延，哪句其实已经是拒绝——再给三套能直接发出去的回复。</p>
+          <div class='cta'>
+            <a class='btn or' href='app.html'>进入工作台 <span class='ar'>→</span></a>
+            <a class='btn line' href='intro.html#sample'>先看一封还价邮件</a>
+          </div>
+          <p class='micro'>免注册 · 记录只留在你自己的浏览器里 · 西班牙语完整支持，葡萄牙语（巴西）可用</p>
+        </div>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="blk" id="why">
-  <div class="wrap">
-    <h2 class="h2" data-mag>为什么它读得比机翻准</h2>
-    <p class="sub2" data-mag>拉美不是一个「西班牙语市场」。同一个东西，墨西哥、阿根廷、智利叫法不一样；同一句话，客气和敷衍只差一个词。</p>
-    <div class="nums">
-      <div class="num" data-mag>
-        <div class="n">11<i>个行业</i></div>
-        <div class="d">术语库按行业分：<b>轮胎</b>在墨西哥叫 <code>llanta</code>、智利叫 <code>neumático</code>、阿根廷叫 <code>cubierta</code>；<b>牛油果</b>在墨西哥是 <code>aguacate</code>、在智利秘鲁是 <code>palta</code>。</div>
-      </div>
-      <div class="num" data-mag>
-        <div class="n">8<i>个国家与地区</i></div>
-        <div class="d">墨西哥、阿根廷、乌拉圭、智利、哥伦比亚、秘鲁、委内瑞拉、厄瓜多尔与玻利维亚——按各家的口语和语气标记词判断，不靠猜。</div>
-      </div>
-      <div class="num" data-mag>
-        <div class="n">70<i>组用例</i></div>
-        <div class="d">每改一版都跑一遍，记录语种、国别、术语命中和语气标签的变化，改动前后对着数字看，不凭感觉。</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="end">
-  <div class="wrap">
-    <p class="line" data-mag>生意是<em>先听懂</em>，再谈成。</p>
-    <p data-mag>把下一封让你拿不准的邮件，交给它读一遍。</p>
-    <div class="cta" style="justify-content:center" data-mag>
-      <a class="btn" href="/app.html">进入工作台 →</a>
-    </div>
-  </div>
-</section>
+  </section>
+</main>
 
 <footer>
-  <div class="wrap">
+  <div class='wrap' style='display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between'>
     <span>言外之意 Entrelíneas · 中拉商务沟通</span>
-    <span class="sp">2026 知乎黑客松 S3 · 出海赛道</span>
+    <span>2026 知乎黑客松 S3 · 出海赛道</span>
   </div>
 </footer>
 
 <script>
 (function(){
-  var els=document.querySelectorAll('[data-mag]');
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce){ for(var i=0;i<els.length;i++) els[i].classList.add('in'); return; }
-  function refresh(){
-    var vh=window.innerHeight;
-    for(var i=0;i<els.length;i++){
-      var el=els[i];
-      if(el.classList.contains('in')) continue;
-      if(el.getBoundingClientRect().top < vh*0.9) el.classList.add('in');
-    }
-  }
-  refresh();
-  addEventListener('scroll',refresh,{passive:true});
-  addEventListener('resize',refresh,{passive:true});
-  setTimeout(refresh,300);
+  var nav=document.getElementById('nav');
+  function sync(){ nav.classList.toggle('stuck', window.pageYOffset > 8); }
+  window.addEventListener('scroll',sync,{passive:true});
+  window.addEventListener('load',function(){ setTimeout(sync,80); });
+  sync();
 })();
 </script>
 </body>
