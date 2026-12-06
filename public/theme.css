@@ -131,7 +131,6 @@ main::before {
    ========================================================= */
 #view-chat {
   border: 1px solid #e6d9a8 !important;
-  border-top: 4px solid var(--cn) !important;
   background: linear-gradient(160deg, #fdf9ec 0%, #faf3dd 100%) !important;
   box-shadow: 0 10px 34px -18px #8a7a3c33 !important;
 }
@@ -238,7 +237,7 @@ main::before {
 #view-buyers .bw-letter { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
 #view-buyers .bw-workspace {
   background: linear-gradient(160deg, #fdf9ec 0%, #faf3dd 100%);
-  border: 1px solid #e6d9a8; border-top: 4px solid var(--cn);
+  border: 1px solid #e6d9a8;
   box-shadow: 0 8px 26px -18px #8a7a3c33;
 }
 #view-buyers .bw-topbar {

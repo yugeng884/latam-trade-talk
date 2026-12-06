@@ -99,7 +99,6 @@ main::before {
   border: 1px solid #e6d9a8 !important;
   box-shadow: 0 6px 20px -14px #8a7a3c44;
 }
-.panel { border-top: 4px solid var(--cn) !important; }
 h1, h2, .buyers-toolbar h2 { color: var(--tx) !important; }
 .sub, h2, .seg .zh, .card .lbl, .card .react, .parsed, .kv small,
 .buyers-toolbar .bt-n, table.buyers th, .buyers-empty, #buyerStrip .bs-hint {
