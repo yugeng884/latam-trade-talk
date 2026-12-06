@@ -42,7 +42,7 @@ const buyer=id=>B.find(b=>b.id===id);
 const countIn=id=>id===ALL?B.length:B.filter(b=>groupOf(b)===id).length;
 function persist(){save(K.g,G);save(K.b,B);save(K.s,S);if(ACTIVE)localStorage.setItem(K.a,ACTIVE);else localStorage.removeItem(K.a)}
 
-function snapshot(){return {chat:CHAT.slice(),pins:PINS.slice(),mode:MODE,src:$('src').value,fromIntent:FROM_INTENT}}
+function snapshot(){return {chat:CHAT.slice(),pins:PINS.slice(),mode:sampleActive?beforeSampleMode:MODE,src:sourceForArchive(),fromIntent:false}}
 BUYERS_ARCHIVE=function(){
   S[ACTIVE&&buyer(ACTIVE)?ACTIVE:LOOSE]=snapshot();
   save(K.s,S);
@@ -75,6 +75,7 @@ function renderStrip(){
   const userIcon='<svg class="wb-icon" aria-hidden="true"><use href="#wb-user"></use></svg>';
   const chevron='<svg class="wb-icon" aria-hidden="true"><use href="#wb-down"></use></svg>';
   const avatar='<span class="wb-avatar">'+userIcon+'</span>';
+  el.classList.toggle('is-loose',!ACTIVE||!buyer(ACTIVE));
   if(!ACTIVE||!buyer(ACTIVE)){
     el.innerHTML='<div class="wb-buyer-identity">'+avatar+'<div><span class="bs-name">未关联买家</span><span class="bs-hint">可将当前会话归到买家名下</span></div></div>'+
       '<div class="wb-tools"><button class="wb-secondary" id="linkExisting" type="button">关联已有买家</button>'+
@@ -93,7 +94,8 @@ function renderStrip(){
   if($('unlinkBuyer'))$('unlinkBuyer').onclick=()=>{
     archiveCurrent(); // 先把当前消息归档回该买家，保证买家会话完整
     S[LOOSE]=snapshot(); // 同一份内容另存为未关联会话，后续编辑不再覆盖别人
-    ACTIVE=null;localStorage.removeItem(K.a);save(K.s,S);renderStrip();
+    ACTIVE=null;localStorage.removeItem(K.a);save(K.s,S);
+    resetBuyerFlow();renderStrip();syncSourceMeta();show(1);
     note('已取消关联。当前消息已作为未关联会话保留在本机，打开其他买家不会覆盖它。');
   };
   if($('stripGroup'))$('stripGroup').onclick=()=>openGroupPick([ACTIVE]);
@@ -103,14 +105,13 @@ function archiveCurrent(){BUYERS_ARCHIVE()}
 /* 打开某买家会话：先归档当前，再载入目标会话，回到沟通台 */
 function openSession(id){
   if(!buyer(id))return;
-  archiveCurrent();
+  archiveCurrent();resetBuyerFlow();
   DETAIL=id;
   ACTIVE=id;localStorage.setItem(K.a,id);
   const s=S[id]||{chat:[],pins:[],mode:MODE,src:'',fromIntent:false};
   S[id]=s; // 首次打开也落一条空会话，便于后续归档
   CHAT=(s.chat||[]).slice();PINS=(s.pins||[]).slice();
-  FROM_INTENT=!!s.fromIntent;
-  if(s.src!==undefined)$('src').value=s.src;
+  $('src').value=s.src||'';
   setMode(s.mode||MODE);
   save(K.s,S);
   localStorage.setItem('latam_chat',JSON.stringify(CHAT)); // 同步全局镜像，避免两套状态打架
@@ -486,9 +487,10 @@ function openLinkModal(mode){
       const loose=S[LOOSE]||{chat:[],pins:[]};
       const s=S[b.id]||{chat:[],pins:[],mode:MODE,src:'',fromIntent:false};
       s.chat=(loose.chat||[]).slice();s.pins=(loose.pins||[]).slice();
-      s.mode=s.mode||MODE;s.src=s.src!==undefined?s.src:$('src').value;s.fromIntent=!!s.fromIntent||FROM_INTENT;
+      s.mode=loose.mode||MODE;s.src=loose.src||'';s.fromIntent=false;
       S[b.id]=s;delete S[LOOSE]; // 转入新买家，清掉未关联副本
       ACTIVE=b.id;localStorage.setItem(K.a,b.id);save(K.s,S);
+      resetBuyerFlow();$('src').value=s.src;setMode(s.mode);show(1);
       localStorage.setItem('latam_chat',JSON.stringify(s.chat));localStorage.setItem('latam_pins',JSON.stringify(s.pins));
     });
     return;
@@ -509,27 +511,29 @@ function openLinkModal(mode){
     const s=S[id]||{chat:[],pins:[],mode:MODE,src:'',fromIntent:false};
     (loose.chat||[]).forEach(m=>{if(!(s.chat||[]).some(q=>q.text===m.text&&q.who===m.who&&q.t===m.t))s.chat.push(m)});
     (loose.pins||[]).forEach(p=>{if(!(s.pins||[]).some(q=>q.text===p.text))s.pins.push(p)});
+    s.src=loose.src||s.src||'';s.mode=loose.mode||s.mode||MODE;s.fromIntent=false;
     S[id]=s;delete S[LOOSE]; // 已转入，清掉未关联副本
     ACTIVE=id;localStorage.setItem(K.a,id);save(K.s,S);
     CHAT=(s.chat||[]).slice();PINS=(s.pins||[]).slice();
     localStorage.setItem('latam_chat',JSON.stringify(CHAT));localStorage.setItem('latam_pins',JSON.stringify(PINS));
-    closeModal();renderStrip();renderChat();
+    resetBuyerFlow();$('src').value=s.src;setMode(s.mode);
+    closeModal();renderStrip();show(1);
     note('当前会话已关联到「'+buyer(id).company+'」，未新建重复客户，消息已归入该买家。');
   };
 }
 
 /* ---------- 初始化 ---------- */
+const legacyDraft=!ACTIVE&&!localStorage.getItem(K.s)?localStorage.getItem('latam_draft'):'';
 seed();
 // 页面刷新后：优先从活跃买家恢复；未关联时从 LOOSE 恢复，避免用全局空值覆盖真实消息
 var ss=ACTIVE&&buyer(ACTIVE)?S[ACTIVE]:S[LOOSE];
 if(ss){
   CHAT=(ss.chat||[]).slice();PINS=(ss.pins||[]).slice();
-  FROM_INTENT=!!ss.fromIntent;
-  if(ss.src!==undefined)$('src').value=ss.src;
+  $('src').value=ss.src||'';
   if(ss.mode){MODE=ss.mode;setMode(ss.mode)}
   localStorage.setItem('latam_chat',JSON.stringify(CHAT));
   localStorage.setItem('latam_pins',JSON.stringify(PINS));
-}
+}else if(legacyDraft){$('src').value=legacyDraft;archiveCurrent()}
 setLayout('');
 showView(location.hash==='#chat'?'chat':'buyers',false);
 })();
