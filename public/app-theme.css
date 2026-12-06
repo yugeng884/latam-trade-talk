@@ -1,0 +1,159 @@
+/* =========================================================
+   言外之意 · Entrelíneas — 工作台蓝黄浅色主题（覆盖层）
+   加载顺序：app.html 内联 <style> → 本文件
+   只覆盖视觉，不改 DOM / JS / 业务流程。
+   ========================================================= */
+
+:root {
+  color-scheme: light;
+  --bg: #f6eed6;          /* 页面底：淡黄 */
+  --panel: #fffdf4;       /* 卡片：奶白 */
+  --line: #e6d9a8;        /* 边线：暖黄灰 */
+  --cn: #1d4ed8;          /* 主蓝 */
+  --la: #f5a623;          /* 主黄 */
+  --risk: #dc2626;
+  --ok: #047857;
+  --warn: #92580a;
+  --tx: #1f2b3e;
+  --tx2: #56503c;         /* 次级文字加深，淡黄底上清晰 */
+  --sb-w: 196px;
+}
+
+html, body {
+  background: linear-gradient(160deg, #f6eed6 0%, #f3e8c9 100%) fixed !important;
+  color: var(--tx);
+}
+body { padding-left: var(--sb-w); }
+
+/* ---------- 左侧固定侧边栏：由原 header 用 CSS 改造 ---------- */
+body > header {
+  position: fixed !important;
+  inset: 0 auto 0 0 !important;
+  width: var(--sb-w) !important;
+  height: 100vh !important;
+  margin: 0 !important;
+  padding: 20px 12px 16px !important;
+  border: 0 !important;
+  border-right: 3px solid var(--la) !important;
+  border-radius: 0 !important;
+  box-shadow: 2px 0 14px -6px #93a7c4 !important;
+  background: linear-gradient(160deg, #cad6e7 0%, #d6e0ed 100%) fixed !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: 5px !important;
+  z-index: 200 !important;
+}
+/* Logo */
+body > header .brand {
+  font-size: 16px; font-weight: 750;
+  padding: 2px 8px 18px; color: #fff;
+  white-space: nowrap;
+}
+body > header .brand .cn { color: var(--tx); }
+body > header .brand .la { color: #1d4ed8; font-size: 11px; letter-spacing: .06em; }
+/* 导航项 */
+body > header .mainnav {
+  display: flex !important; flex-direction: column !important;
+  gap: 5px !important;
+}
+body > header .mainnav button {
+  width: 100%; min-height: 42px; padding: 8px 12px;
+  border: 1px solid transparent !important; border-radius: 9px !important;
+  background: transparent !important; color: #334155 !important;
+  font-size: 14px !important; font-weight: 640; text-align: left;
+}
+body > header .mainnav button:hover { background: #ffffff9e !important; color: var(--tx) !important; }
+body > header .mainnav button.on {
+  background: var(--la) !important; color: #1a1205 !important;
+  border-color: var(--la) !important;
+  box-shadow: 0 4px 12px -4px #f5a62388;
+}
+/* 三步流程：移到侧栏导航项下方 */
+body > header .steps {
+  display: flex !important; flex-direction: column !important;
+  gap: 5px !important; margin-top: 10px !important;
+  padding-top: 12px !important; border-top: 1px solid #b7c8de !important;
+  font-size: 14px !important;
+}
+body > header .steps span {
+  padding: 8px 12px !important; border-radius: 9px !important;
+  border: 1px solid transparent !important; color: #334155 !important;
+  font-weight: 640;
+}
+body > header .steps span.on {
+  color: #1a1205 !important; border-color: var(--la) !important;
+  background: #f5a62355 !important;
+}
+
+/* ---------- 主区 ---------- */
+main { max-width: 1180px !important; margin: 0 auto !important; padding: 26px 28px 48px !important; }
+main::before {
+  content: ""; display: block; height: 4px; width: 100%; border-radius: 4px;
+  background: linear-gradient(90deg, var(--cn), #60a5fa);
+  margin-bottom: 18px;
+}
+.panel, .card, .buyers-main, .group-pane {
+  background: #fffef9 !important;
+  border: 1px solid #e6d9a8 !important;
+  box-shadow: 0 6px 20px -14px #8a7a3c44;
+}
+.panel { border-top: 4px solid var(--cn) !important; }
+h1, h2, .buyers-toolbar h2 { color: var(--tx) !important; }
+.sub, h2, .seg .zh, .card .lbl, .card .react, .parsed, .kv small,
+.buyers-toolbar .bt-n, table.buyers th, .buyers-empty, #buyerStrip .bs-hint {
+  color: var(--tx2) !important;
+}
+textarea, select, .calc input,
+.buyers-toolbar input[type=text], .buyers-toolbar select, .bulk-bar select {
+  background: #fffefa !important; color: var(--tx) !important;
+  border-color: #e0d3a2 !important;
+}
+textarea::placeholder { color: #6f684e !important; opacity: 1; }
+button.ghost, .seg-ctl button, .group-item, .group-new,
+.bulk-bar .ghost {
+  background: #fffef9 !important; color: var(--tx) !important;
+  border-color: #e0d3a2 !important;
+}
+.seg-ctl button.on, .mainnav button.on { background: var(--la) !important; color: #1a1205 !important; }
+.chips button { background: #fffefa !important; border-color: #e0d3a2 !important; color: var(--tx2) !important; }
+.cons div, .kv div { background: #fffefa !important; border-color: #e3d7a8 !important; }
+table.buyers th { background: #faf4e0 !important; }
+table.buyers td { background: #fffefa !important; border-color: #e8ddb4 !important; }
+table.buyers tbody tr:hover td { background: #fbf6e6 !important; }
+.bub.c { background: #fff7e8 !important; border-color: #e8c98a !important; color: var(--tx) !important; }
+.bub.m { background: #eaf2ff !important; border-color: #b9d2fb !important; color: var(--tx) !important; }
+.bub small { color: var(--tx2) !important; opacity: 1 !important; }
+.pinitem input { border-color: #e0d3a2 !important; color: var(--tx) !important; }
+#buyerStrip { background: #fffef9 !important; border-color: #e6d9a8 !important; }
+#buyerStrip .bs-group { color: var(--cn) !important; border-bottom-color: var(--cn) !important; }
+.group-item.on { background: #fdf0cf !important; border-color: var(--la) !important; color: var(--tx) !important; }
+.group-item .gi-n { background: #f4ecd2 !important; color: var(--tx2) !important; }
+.bulk-bar { background: #ecfdf5 !important; border-color: #a7d8c6 !important; }
+.alert, .note { background: #fff8ea !important; border-color: #e8c98a !important; color: #8a5a08 !important; }
+mark { background: #fde9c8 !important; color: #8a5a08 !important; }
+.check.ok { background: #ecfdf5 !important; border-color: #a7f3d0 !important; color: var(--ok) !important; }
+.check.bad { background: #fef2f2 !important; border-color: #fecaca !important; color: var(--risk) !important; }
+#modal, #toast { color: var(--tx) !important; }
+.modal-box { background: #fffefa !important; border-color: #e6d9a8 !important; color: var(--tx) !important; }
+#tour {
+  background: #fffefa !important; border-color: #e6d9a8 !important;
+  color: var(--tx) !important; box-shadow: 0 18px 44px -18px #8a7a3c88 !important;
+}
+#tour .k { color: var(--tx2) !important; }
+#tour button { background: var(--la) !important; color: #1a1205 !important; }
+
+/* ---------- 窄屏：侧栏收窄 ---------- */
+@media (max-width: 900px) {
+  :root { --sb-w: 64px; }
+  body > header { padding: 16px 8px !important; }
+  body > header .brand { padding: 2px 0 14px; justify-content: center; font-size: 0; }
+  body > header .brand .cn { font-size: 15px; }
+  body > header .brand .la { display: none; }
+  body > header .mainnav button,
+  body > header .steps span { justify-content: center; padding: 9px 0 !important; font-size: 0 !important; }
+  body > header .mainnav button::before,
+  body > header .steps span::before { font-size: 13px; }
+  main { padding: 18px 14px 32px !important; }
+}
