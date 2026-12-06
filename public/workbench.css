@@ -104,7 +104,7 @@ body { background: radial-gradient(850px 480px at 16% -18%, #243044, transparent
 #view-chat .wb-field-title { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; color: var(--wb-muted); font-size: 14px; font-weight: 650; }
 #view-chat .wb-source { border-color: var(--wb-edge); background: var(--wb-field); padding-block: 15px 13px; }
 #view-chat .wb-source:focus-within { border-color: #6484ac; }
-#view-chat .wb-source .wb-field-title { margin-bottom: 0; padding-bottom: 10px; border-bottom: 1px solid var(--wb-line); }
+#view-chat .wb-source .wb-field-title { margin: 0; }
 #view-chat textarea { display: block; min-width: 0; width: 100%; padding: 12px; border: 1px solid var(--wb-edge); border-radius: 8px; background: var(--wb-field); color: var(--wb-text); font-family: inherit; font-size: 16px; line-height: 1.6; resize: vertical; }
 #view-chat textarea::placeholder { color: var(--wb-soft); opacity: 1; }
 #view-chat #src { min-height: 167px; padding: 12px 2px 4px; border: 0; border-radius: 0; background: transparent; font-size: 17px; }
@@ -234,4 +234,35 @@ body { background: radial-gradient(850px 480px at 16% -18%, #243044, transparent
   #appHeader .brand { font-size: 14px; }
   .wb-logo { display: none; }
   #view-chat .wb-action-hint { font-size: 12px; }
+}
+
+/* Clear sample boundaries, compact source controls, and context-aware feedback. */
+.wb-source-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 5px; border-bottom: 1px solid var(--wb-line); }
+#view-chat .wb-source-heading #sample { flex: none; min-height: 34px; padding-inline: 7px; }
+#view-chat .wb-source .wb-source-error { margin-top: 8px; color: #ffb5bc; font-size: 14px; }
+#view-chat .wb-source:has(#src[aria-invalid='true']) { border-color: #a9636b; }
+.wb-sample-notice { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; padding: 5px 9px; border: 1px solid var(--wb-gold-line); border-radius: 7px; background: var(--wb-gold-bg); color: var(--wb-gold-text); font-size: 13px; }
+#view-chat .wb-sample-notice .wb-link { min-height: 28px; color: var(--wb-gold-text); }
+.wb-pending { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 9px; margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--wb-line); }
+.wb-pending > b { font-size: 13px; color: var(--wb-gold-text); }
+.wb-pending ul { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.wb-pending li { padding: 2px 7px; border: 1px solid var(--wb-gold-line); border-radius: 6px; background: var(--wb-gold-bg); color: var(--wb-gold-text); font-size: 13px; }
+.wb-reply-origin { padding: 8px 12px; border: 1px solid var(--wb-gold-line); border-radius: 8px; background: var(--wb-gold-bg); color: var(--wb-gold-text); font-size: 14px; }
+.wb-copy-status { flex: 1 0 100%; font-size: 14px; color: var(--wb-muted); }
+.wb-copy-status:empty { display: none; }
+.wb-copy-status[data-state='success'] { color: var(--wb-green); }
+.wb-copy-status[data-state='error'] { color: #ffb5bc; }
+@media (max-width: 560px) {
+  #view-chat #screen-input .wb-kicker { display: none; }
+  #view-chat #screen-input .wb-heading { margin-block: 0; }
+  #view-chat #screen-input .wb-body { gap: 11px; }
+  #view-chat #buyerStrip { margin-bottom: 13px; }
+  #view-chat #buyerStrip.is-loose { min-height: 0; gap: 5px 8px; padding: 8px; }
+  #view-chat #buyerStrip.is-loose .wb-avatar, #view-chat #buyerStrip.is-loose .bs-hint { display: none; }
+  #view-chat #buyerStrip.is-loose .bs-name { font-size: 14px; }
+  #view-chat #buyerStrip.is-loose .wb-tools { gap: 3px; }
+  #view-chat #buyerStrip.is-loose .wb-secondary { min-height: 32px; padding: 3px 6px; font-size: 12px; }
+  #view-chat #src { min-height: 115px; }
+  #view-chat .wb-source { padding: 9px 12px; }
+  #view-chat .wb-source-options .wb-tools { gap: 6px; }
 }
