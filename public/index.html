@@ -3,7 +3,7 @@
 <head>
 <meta charset='utf-8'>
 <meta name='viewport' content='width=device-width,initial-scale=1'>
-<title>南美贸易沟通台</title>
+<title>买家分组 · 南美贸易沟通台</title>
 <style>
 :root{--bg:#0F1117;--panel:#1A1D27;--line:#2E3348;--cn:#4A9EFF;--la:#F5A623;--risk:#FF5A5A;--ok:#52C41A;--warn:#FFD666;--tx:#E8EAF0;--tx2:#8B92A5;--ease:cubic-bezier(.4,0,.2,1);--ease-out:cubic-bezier(.16,1,.3,1);--d1:120ms;--d2:220ms;--d3:340ms}
 *{box-sizing:border-box}
@@ -71,48 +71,9 @@ mark{background:#F5A62333;color:var(--la);border-radius:4px;padding:0 3px;cursor
 #buyerStrip .bs-group:hover{background:#F5A62322}
 #buyerStrip .bs-spacer{flex:1}
 #buyerStrip .bs-hint{color:var(--tx2);font-size:12px}
-.buyers-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
-.buyers-head h1{margin:0}
-.buyers-layout{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:start}
-@media(max-width:900px){.buyers-layout{grid-template-columns:1fr}}
-.group-pane{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
-.group-pane h2{font-size:14px}
-.group-list{display:flex;flex-direction:column;gap:4px}
-.group-item{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:transparent;color:var(--tx2);border:1px solid transparent;border-radius:8px;padding:8px 10px;font-size:14px;font-weight:600;cursor:pointer}
-.group-item:hover{background:#ffffff08}
-.group-item.on{background:#F5A6231c;border-color:var(--la);color:var(--tx)}
-.group-item .gi-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.group-item .gi-n{font-size:12px;color:var(--tx2);background:#ffffff0f;border-radius:999px;padding:1px 8px}
-.group-item.on .gi-n{color:var(--la)}
-.group-item .gi-x{border:0;background:transparent;color:var(--tx2);font-size:13px;padding:0 2px;cursor:pointer}
-.group-item .gi-x:hover{color:var(--risk)}
-.group-new{margin-top:10px;width:100%;background:transparent;color:var(--la);border:1px dashed var(--la);font-weight:600;padding:8px}
-.buyers-main{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
-.buyers-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
-.buyers-toolbar h2{margin:0;font-size:17px;color:var(--tx)}
-.buyers-toolbar .bt-n{font-size:13px;color:var(--tx2)}
-.buyers-toolbar .bt-spacer{flex:1}
-.buyers-toolbar input[type=text],.buyers-toolbar select{background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px}
-.buyers-toolbar input[type=text]{min-width:180px}
-.bulk-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#F5A62312;border:1px solid var(--la);border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:13px}
-.bulk-bar select{background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font-size:13px}
-.bulk-bar button{padding:6px 12px;font-size:13px}
-.bulk-bar .ghost{background:transparent;color:var(--tx);border:1px solid var(--line)}
-.table-wrap{overflow-x:auto}
-table.buyers{width:100%;border-collapse:collapse;font-size:13px;min-width:820px}
-table.buyers th,table.buyers td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
-table.buyers th{color:var(--tx2);font-weight:600;font-size:12px;white-space:nowrap}
-table.buyers tbody tr:hover{background:#ffffff06}
-table.buyers td.co{font-weight:600}
-table.buyers .tag{font-size:11px;padding:1px 7px;margin:1px 3px 1px 0}
-.buyers-empty{padding:48px 12px;text-align:center;color:var(--tx2);font-size:14px}
-.buyers-empty b{color:var(--tx)}
 .opbtn{background:transparent;color:var(--la);border:1px solid var(--line);border-radius:6px;padding:4px 9px;font-size:12px;font-weight:600;cursor:pointer;margin-right:5px;white-space:nowrap}
 .opbtn.ghost{color:var(--tx2)}
 .opbtn:hover{border-color:var(--la)}
-.undobar{display:flex;gap:10px;align-items:center;margin-top:12px;padding:8px 12px;background:#52C41A12;border:1px solid var(--ok);border-radius:8px;font-size:13px;color:var(--ok)}
-.undobar button{padding:5px 12px;font-size:12px;background:transparent;color:var(--ok);border:1px solid var(--ok)}
-.local-note{font-size:12px;color:var(--tx2);margin-top:14px}
 /* 模态 */
 #modal{display:none;position:fixed;inset:0;background:#000a;align-items:center;justify-content:center;z-index:50;padding:20px}
 #modal.on{display:flex}
@@ -229,8 +190,9 @@ header{position:sticky;top:0;z-index:100}
 #prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--la),var(--cn))}
 </style>
 <link rel='stylesheet' href='workbench.css'>
+<link rel='stylesheet' href='buyers.css'>
 </head>
-<body>
+<body class='buyer-view'>
 <svg class='wb-symbols' xmlns='http://www.w3.org/2000/svg' aria-hidden='true' width='0' height='0'>
   <symbol id='wb-chat' viewBox='0 0 24 24'><path d='M20 11.5a8 8 0 0 1-11.6 7.2L4 20l1.2-4.2a8 8 0 1 1 14.8-4.3Z'/></symbol>
   <symbol id='wb-folder' viewBox='0 0 24 24'><path d='M4 5h6l2 2h7a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z'/></symbol>
@@ -240,17 +202,17 @@ header{position:sticky;top:0;z-index:100}
   <symbol id='wb-file' viewBox='0 0 24 24'><path d='M6 3h8l4 4v14H6Z M14 3v5h4 M9 12h6 M9 16h6'/></symbol>
   <symbol id='wb-warning' viewBox='0 0 24 24'><path d='M12 3 2.8 20h18.4Z M12 9v4m0 3h.01'/></symbol>
 </svg>
-<header id='siteHeader'>
+<header id='appHeader'>
   <div class='wb-site-inner'>
     <div class='brand'><span class='wb-logo'><svg class='wb-icon' aria-hidden='true'><use href='#wb-chat'></use></svg></span><span><span class='cn'>南美</span><span class='la'>贸易</span>沟通台</span></div>
     <nav class='mainnav' aria-label='主导航'>
-      <button id='navChat' class='on' type='button' aria-current='page'><svg class='wb-icon' aria-hidden='true'><use href='#wb-chat'></use></svg>沟通台</button>
-      <button id='navBuyers' type='button'><svg class='wb-icon' aria-hidden='true'><use href='#wb-folder'></use></svg>买家分组</button>
+      <button id='navChat' type='button'><svg class='wb-icon' aria-hidden='true'><use href='#wb-chat'></use></svg>沟通台</button>
+      <button id='navBuyers' class='on' type='button' aria-current='page'><svg class='wb-icon' aria-hidden='true'><use href='#wb-folder'></use></svg>买家分组</button>
     </nav>
   </div>
 </header>
 <main>
-<div id='view-chat' class='view on'>
+<div id='view-chat' class='view'>
   <nav class='steps' aria-label='沟通台流程'>
     <button id='st1' class='on' type='button' aria-current='step'><span class='wb-step-num' aria-hidden='true'>1</span>输入</button>
     <button id='st2' type='button' disabled><span class='wb-step-num' aria-hidden='true'>2</span>解读</button>
@@ -408,42 +370,101 @@ header{position:sticky;top:0;z-index:100}
 </div><!-- /view-chat -->
 
 <!-- ============ 买家分组视图 ============ -->
-<div id='view-buyers' class='view'>
-<div class='buyers-head'>
-<div><h1>买家分组</h1><p class='sub' style='margin:4px 0 0'>整理买家、快速找到需要跟进的人，从列表直接回到对应会话。</p></div>
+<div id='view-buyers' class='view' aria-labelledby='buyersTitle'>
+  <div class='bw-hero'>
+    <h1 id='buyersTitle' tabindex='-1'>买家分组</h1>
+    <p>南美贸易沟通台 · 三种工作区布局</p>
+  </div>
+  <div class='bw-grid' id='buyerLayouts'>
+    <article class='bw-layout' id='layout-a' aria-labelledby='layoutATitle'>
+      <div class='bw-caption'>
+        <h2 id='layoutATitle'><span class='bw-letter' aria-hidden='true'>A</span>名单视图</h2>
+        <button type='button' class='bw-icon-btn' data-focus-layout='a' aria-label='展开名单视图' title='展开名单视图'><span data-bw-icon='expand'></span></button>
+      </div>
+      <div class='bw-workspace'>
+        <div class='bw-topbar'><div class='bw-identity'></div><nav class='bw-nav' aria-label='名单视图导航'></nav></div>
+        <div class='bw-list-layout'>
+          <aside class='bw-groups' aria-label='买家分组'>
+            <div id='groupList'></div>
+            <button class='bw-button' id='groupNew' type='button' data-new-group><span data-bw-icon='circlePlus'></span>新建分组</button>
+          </aside>
+          <div class='bw-list-main'>
+            <div class='bw-list-toolbar'>
+              <h3 id='curGroupName'>全部买家</h3>
+              <div class='bw-tools'>
+                <label class='bw-search'><span data-bw-icon='search'></span><input type='search' id='buyerSearch' aria-label='在名单中搜索公司或联系人' placeholder='搜索公司或联系人'></label>
+                <div class='bw-filter'>
+                  <button type='button' class='bw-icon-btn' id='filterToggle' aria-expanded='false' aria-controls='buyerFilters' aria-label='筛选买家' title='筛选买家'><span data-bw-icon='filter'></span></button>
+                  <div class='bw-filter-pop' id='buyerFilters' hidden>
+                    <select class='bw-select' id='fCountry' aria-label='按国家或地区筛选'></select>
+                    <select class='bw-select' id='fLang' aria-label='按沟通语言筛选'></select>
+                    <select class='bw-select' id='fTag' aria-label='按产品标签筛选'></select>
+                    <button type='button' class='bw-button' id='resetFilters'>清除筛选</button>
+                  </div>
+                </div>
+                <button class='bw-primary' id='buyerAdd' data-add-buyer='a' type='button'>添加买家</button>
+              </div>
+            </div>
+            <div class='bw-bulk' id='bulkBar' hidden>
+              <span class='bw-bulk-badge'><span data-bw-icon='selected'></span><span id='bulkInfo' aria-live='polite'></span></span>
+              <select class='bw-select' id='bulkTarget' aria-label='移动到分组'></select>
+              <button class='bw-icon-btn' id='bulkCancel' type='button' title='取消选择' aria-label='取消选择'><span data-bw-icon='close'></span></button>
+            </div>
+            <div class='bw-table-shell'>
+              <div class='bw-table-scroll' tabindex='0' role='region' aria-label='买家名单表格'>
+                <table class='bw-table buyers' aria-labelledby='curGroupName'>
+                  <colgroup><col class='bw-check-col'><col class='bw-company-col'><col class='bw-market-col'><col class='bw-product-col'><col></colgroup>
+                  <thead><tr><th scope='col'><input type='checkbox' id='chkAll' title='选择当前名单' aria-label='选择当前名单'></th><th scope='col'>买家公司</th><th scope='col'>国家 / 语言</th><th scope='col'>产品标签</th><th scope='col'>操作</th></tr></thead>
+                  <tbody id='buyerRows'></tbody>
+                </table>
+              </div>
+              <div id='buyerEmpty' class='bw-empty' role='status' hidden></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class='bw-layout' id='layout-b' aria-labelledby='layoutBTitle'>
+      <div class='bw-caption'>
+        <h2 id='layoutBTitle'><span class='bw-letter' aria-hidden='true'>B</span>分组看板</h2>
+        <button type='button' class='bw-icon-btn' data-focus-layout='b' aria-label='展开分组看板' title='展开分组看板'><span data-bw-icon='expand'></span></button>
+      </div>
+      <div class='bw-workspace'>
+        <div class='bw-topbar'>
+          <div class='bw-identity'></div>
+          <div class='bw-tools bw-compact'>
+            <label class='bw-search'><span data-bw-icon='search'></span><input type='search' id='boardSearch' aria-label='在看板中搜索公司或联系人' placeholder='搜索公司或联系人'></label>
+            <button type='button' class='bw-icon-btn' data-new-group aria-label='新建分组' title='新建分组'><span data-bw-icon='folderPlus'></span></button>
+            <button class='bw-primary' data-add-buyer='b' type='button'>添加买家</button>
+          </div>
+        </div>
+        <div class='bw-board' id='buyerBoard' tabindex='0' role='region' aria-label='可横向滚动的买家分组看板'></div>
+      </div>
+    </article>
+    <article class='bw-layout' id='layout-c' aria-labelledby='layoutCTitle'>
+      <div class='bw-caption'>
+        <h2 id='layoutCTitle'><span class='bw-letter' aria-hidden='true'>C</span>会话侧栏</h2>
+        <button type='button' class='bw-icon-btn' data-focus-layout='c' aria-label='展开会话侧栏' title='展开会话侧栏'><span data-bw-icon='expand'></span></button>
+      </div>
+      <div class='bw-workspace'>
+        <div class='bw-topbar'><div class='bw-identity'></div><nav class='bw-nav' aria-label='会话侧栏导航'></nav></div>
+        <div class='bw-split'>
+          <aside class='bw-directory' aria-label='买家名单'>
+            <div class='bw-tools'>
+              <label class='bw-search'><span data-bw-icon='search'></span><input type='search' id='detailSearch' aria-label='在会话侧栏中搜索公司或联系人' placeholder='搜索公司或联系人'></label>
+              <button type='button' class='bw-icon-btn' data-add-buyer='c' aria-label='添加买家' title='添加买家'><span data-bw-icon='userPlus'></span></button>
+            </div>
+            <div class='bw-directory-list' id='buyerDirectory'></div>
+          </aside>
+          <section class='bw-detail' id='buyerDetail' aria-label='买家详情'></section>
+        </div>
+      </div>
+    </article>
+  </div>
+  <div class='bw-undo' id='undoBar' hidden><span id='undoText' role='status'></span><button class='bw-button' id='undoBtn' type='button'>撤销</button></div>
 </div>
-<div class='buyers-layout'>
-<aside class='group-pane'>
-<h2>分组</h2>
-<div class='group-list' id='groupList'></div>
-<button class='group-new' id='groupNew' type='button'>＋ 新建分组</button>
-<p class='local-note'>每位买家只属一个分组，可有多个标签。分组与买家仅保存在当前设备。</p>
-</aside>
-<div class='buyers-main'>
-<div class='buyers-toolbar'>
-<h2 id='curGroupName'>全部买家</h2><span class='bt-n' id='curGroupCount'></span>
-<span class='bt-spacer'></span>
-<input type='text' id='buyerSearch' placeholder='搜索公司或联系人…'>
-<select id='fCountry' title='按国家或地区筛选'></select>
-<select id='fLang' title='按沟通语言筛选'></select>
-<select id='fTag' title='按标签筛选'></select>
-<button id='buyerAdd' type='button'>＋ 添加买家</button>
-</div>
-<div class='bulk-bar' id='bulkBar' style='display:none'>
-<span id='bulkInfo'></span><select id='bulkTarget'></select>
-<button id='bulkMove' type='button'>移动到分组</button>
-<button id='bulkCancel' class='ghost' type='button'>取消</button>
-</div>
-<div class='table-wrap'><table class='buyers'>
-<thead><tr><th style='width:34px'><input type='checkbox' id='chkAll' title='全选'></th><th>公司</th><th>联系人</th><th>国家或地区</th><th>沟通语言</th><th>标签</th><th>最近联系</th><th style='width:150px'>操作</th></tr></thead>
-<tbody id='buyerRows'></tbody>
-</table></div>
-<div id='buyerEmpty' class='buyers-empty' style='display:none'></div>
-<div class='undobar' id='undoBar' style='display:none'><span id='undoText'></span><button id='undoBtn' type='button'>撤销</button></div>
-</div>
-</div>
-</div>
-<div id='modal'><div class='modal-box' id='modalBox'></div></div>
+</main>
+<div id='modal'><div class='modal-box' id='modalBox' role='dialog' aria-modal='true' aria-labelledby='modalTitle' tabindex='-1'></div></div>
 <script>
 const DATA={
  segs:[
@@ -897,352 +918,9 @@ setMode(MODE);
   }catch(e){/* 本地双击打开时读不到 json，保留 HTML 里写死的选项 */}
 })();
 
-/* ==================== 买家分组（增量模块） ====================
-   存储：localStorage，仅保存在当前设备。
-   数据模型：
-     B_GROUPS : [{id,name}]                  自定义分组（不含虚拟的 ALL / NONE）
-     B_BUYERS : [{id,company,contact,country,lang,tags[],groupId,lastContact}]
-                groupId 为自定义组 id 或 NONE；每位买家只属一个组，可多标签
-     B_SESS   : { [buyerId]: {chat:[],pins:[],mode,src,fromIntent} }  独立会话
-   ALL 只是查看入口，不是分组；buyerId 独立生成，不按姓名合并。            */
-(function(){
-const K={g:'latam_buyers_groups',b:'latam_buyers',s:'latam_buyer_sessions',a:'latam_active_buyer'};
-const ALL='__all__', NONE='__none__';
-const $=id=>document.getElementById(id);
-const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
-const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-let G=load(K.g,[]), B=load(K.b,[]), S=load(K.s,{}), ACTIVE=localStorage.getItem(K.a)||null;
-let CURG=ALL, SELECTED=new Set(), UNDO=null, SEARCH='', FC={country:'',lang:'',tag:''};
-
-/* 会话变化自动归档：有 ACTIVE 归到该买家；未关联时归到 LOOSE 独立会话，避免丢失 */
-const LOOSE='__loose__';
-function snapshot(){return {chat:CHAT.slice(),pins:PINS.slice(),mode:MODE,src:$('src').value,fromIntent:FROM_INTENT}}
-BUYERS_ARCHIVE=function(){
-  S[ACTIVE&&buyer(ACTIVE)?ACTIVE:LOOSE]=snapshot();
-  save(K.s,S);
-};
-/* 首次使用：演示买家。用户原始指定的巴西除湿机询盘案例，含独立会话。
-   buyerId 独立生成，不按姓名合并；演示数据仅保存在当前设备。 */
-function seed(){
-  if(localStorage.getItem(K.b))return; // 已有数据（包括空数组）则不覆盖
-  const br={id:bid(),company:'Santos Comércio de Máquinas',contact:'Carlos Oliveira',country:'巴西',lang:'葡萄牙语（巴西）',tags:['除湿机','询盘'],groupId:NONE,lastContact:'2026-12-04'};
-  const mx={id:bid(),company:'Importadora del Norte SA',contact:'Ana Ruiz',country:'墨西哥',lang:'西班牙语（墨西哥）',tags:['老客户'],groupId:(G[0]&&G[0].id)||NONE,lastContact:'2026-11-28'};
-  B=[br,mx];
-  S[br.id]={chat:[{who:'client',text:'Temos interesse no desumidificador com dois painéis. Por favor, envie a ficha técnica, o preço, a garantia e o prazo de entrega no porto de Santos.',zh:'我们有兴趣采购双面板除湿机。请发技术资料、报价、质保以及到桑托斯港的交期。',t:Date.now()-86400000*2}],pins:[],mode:'chat',src:'Temos interesse no desumidificador com dois painéis. Por favor, envie a ficha técnica, o preço, a garantia e o prazo de entrega no porto de Santos.',fromIntent:false};
-  S[mx.id]={chat:[],pins:[],mode:'mail',src:'',fromIntent:false};
-  persist();
-}
-const gid=()=>'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const bid=()=>'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const gname=id=>id===ALL?'全部买家':id===NONE?'未分组':(G.find(g=>g.id===id)||{name:'（已删除分组）'}).name;
-const buyer=id=>B.find(b=>b.id===id);
-function persist(){save(K.g,G);save(K.b,B);save(K.s,S);if(ACTIVE)localStorage.setItem(K.a,ACTIVE);else localStorage.removeItem(K.a)}
-
-/* ---------- 顶部买家条：会话页显示「买家公司 · 当前分组」 ---------- */
-function renderStrip(){
-  const el=$('buyerStrip');
-  const userIcon='<svg class="wb-icon" aria-hidden="true"><use href="#wb-user"></use></svg>';
-  const chevron='<svg class="wb-icon" aria-hidden="true"><use href="#wb-down"></use></svg>';
-  const avatar='<span class="wb-avatar">'+userIcon+'</span>';
-  if(!ACTIVE||!buyer(ACTIVE)){
-    el.innerHTML='<div class="wb-buyer-identity">'+avatar+'<div><span class="bs-name">未关联买家</span><span class="bs-hint">可将当前会话归到买家名下</span></div></div>'+
-      '<div class="wb-tools"><button class="wb-secondary" id="linkExisting" type="button">关联已有买家</button>'+
-      '<button class="wb-secondary" id="linkNew" type="button">新建买家</button></div>';
-  }else{
-    const b=buyer(ACTIVE), locale=[b.country,b.lang].filter(Boolean).map(esc).join(' · ');
-    el.innerHTML='<div class="wb-buyer-identity">'+avatar+'<div><div class="wb-buyer-name"><span class="bs-name">'+esc(b.company)+'</span>'+
-      '<button class="bs-group" id="stripGroup" type="button" title="点击更改分组，无需退出聊天">'+esc(gname(b.groupId))+chevron+'</button></div>'+
-      (locale?'<span class="bs-hint">'+locale+'</span>':'')+'</div></div>'+
-      '<div class="wb-tools"><button class="wb-secondary" id="switchBuyer" type="button">切换买家</button>'+
-      '<button class="wb-secondary" id="unlinkBuyer" type="button">取消关联</button></div>';
-  }
-  if($('linkExisting'))$('linkExisting').onclick=()=>openLinkModal('existing');
-  if($('linkNew'))$('linkNew').onclick=()=>openLinkModal('new');
-  if($('switchBuyer'))$('switchBuyer').onclick=()=>openLinkModal('switch');
-  if($('unlinkBuyer'))$('unlinkBuyer').onclick=()=>{
-    archiveCurrent(); // 先把当前消息归档回该买家，保证买家会话完整
-    S[LOOSE]=snapshot(); // 同一份内容另存为未关联会话，后续编辑不再覆盖别人
-    ACTIVE=null;localStorage.removeItem(K.a);save(K.s,S);renderStrip();
-    note('已取消关联。当前消息已作为未关联会话保留在本机，打开其他买家不会覆盖它。');
-  };
-  if($('stripGroup'))$('stripGroup').onclick=()=>openGroupPick(ACTIVE,[ACTIVE],false);
-}
-/* 把当前三步流程的工作状态归档到 active buyer（未关联则归到 LOOSE） */
-function archiveCurrent(){BUYERS_ARCHIVE()}
-/* 打开某买家会话：先归档当前，再载入目标会话，回到沟通台 */
-function openSession(id){
-  if(!buyer(id))return;
-  archiveCurrent();
-  ACTIVE=id;localStorage.setItem(K.a,id);
-  const s=S[id]||{chat:[],pins:[],mode:MODE,src:'',fromIntent:false};
-  S[id]=s; // 首次打开也落一条空会话，便于后续归档
-  CHAT=(s.chat||[]).slice();PINS=(s.pins||[]).slice();
-  FROM_INTENT=!!s.fromIntent;
-  if(s.src!==undefined)$('src').value=s.src;
-  setMode(s.mode||MODE);
-  save(K.s,S);
-  localStorage.setItem('latam_chat',JSON.stringify(CHAT)); // 同步全局镜像，避免两套状态打架
-  localStorage.setItem('latam_pins',JSON.stringify(PINS));
-  renderStrip();showView('chat');show(1);
-  note(''); // 当前买家已在工作台上下文条展示
-}
-
-/* ---------- 视图切换 ---------- */
-function showView(v){
-  $('view-chat').classList.toggle('on',v==='chat');
-  $('view-buyers').classList.toggle('on',v==='buyers');
-  $('navChat').classList.toggle('on',v==='chat');
-  $('navBuyers').classList.toggle('on',v==='buyers');
-  for(const id of ['navChat','navBuyers']){const el=$(id);if(el.classList.contains('on'))el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')}
-  if(v==='buyers')renderBuyers();
-  else renderStrip();
-  window.scrollTo(0,0);
-}
-$('navChat').onclick=()=>{archiveCurrent();showView('chat')};
-$('navBuyers').onclick=()=>{archiveCurrent();showView('buyers')};
-
-/* ---------- 模态框（不用 confirm/prompt，避免被屏蔽） ---------- */
-function modal(html){$('modalBox').innerHTML=html;$('modal').classList.add('on')}
-function closeModal(){$('modal').classList.remove('on');$('modalBox').innerHTML=''}
-$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()});
-
-/* ---------- 分组列表 ---------- */
-function renderGroups(){
-  const items=[{id:ALL,name:'全部买家'},{id:NONE,name:'未分组'}].concat(G);
-  const total=B.length;
-  $('groupList').innerHTML=items.map(g=>{
-    const n=g.id===ALL?total:B.filter(b=>b.groupId===g.id).length;
-    const del=(g.id===ALL||g.id===NONE)?'':'<button class="gi-x" data-gdel="'+g.id+'" title="重命名 / 删除" type="button">⋯</button>';
-    return '<button class="group-item'+(CURG===g.id?' on':'')+'" data-g="'+g.id+'" type="button">'+
-      '<span class="gi-name">'+esc(g.name)+'</span><span class="gi-n">'+n+'</span>'+del+'</button>';
-  }).join('');
-  $('groupList').querySelectorAll('[data-g]').forEach(el=>el.onclick=e=>{
-    if(e.target.dataset.gdel)return;
-    CURG=el.dataset.g;SELECTED.clear();renderGroups();renderBuyers();
-  });
-  $('groupList').querySelectorAll('[data-gdel]').forEach(el=>el.onclick=e=>{e.stopPropagation();openGroupEdit(el.dataset.gdel)});
-}
-$('groupNew').onclick=()=>{
-  modal("<h3>新建分组</h3><p class='m-sub'>分组仅保存在当前设备。系统不会按国籍、语言或询价自动判断买家价值并归类。</p>"+
-    "<label>分组名称</label><input type='text' id='mGName' placeholder='例如：重点跟进'>"+
-    "<div class='m-row'><button class='ghost' id='mCancel' type='button'>取消</button><button id='mOK' type='button'>创建</button></div>");
-  $('mCancel').onclick=closeModal;
-  $('mOK').onclick=()=>{
-    const n=$('mGName').value.trim();if(!n)return $('mGName').focus();
-    if(G.some(g=>g.name===n))return note('已有同名分组，请换一个名称。',true);
-    const g={id:gid(),name:n};G.push(g);CURG=g.id;persist();closeModal();renderGroups();renderBuyers();note('已新建分组「'+n+'」。');
-  };
-};
-function openGroupEdit(id){
-  const g=G.find(x=>x.id===id);if(!g)return;
-  const n=B.filter(b=>b.groupId===id).length;
-  modal("<h3>分组：「"+esc(g.name)+"」</h3><p class='m-sub'>组内 "+n+" 位买家。</p>"+
-    "<label>重命名</label><input type='text' id='mGName' value='"+esc(g.name)+"'>"+
-    "<div class='m-row'><button class='ghost' id='mCancel' type='button'>取消</button>"+
-    "<button class='ghost' id='mRename' type='button'>重命名</button>"+
-    "<button class='ghost' id='mDelete' type='button' style='color:var(--risk);border-color:var(--risk)'>删除分组</button></div>");
-  $('mCancel').onclick=closeModal;
-  $('mRename').onclick=()=>{
-    const v=$('mGName').value.trim();if(!v)return;
-    if(G.some(x=>x.name===v&&x.id!==id))return note('已有同名分组。',true);
-    g.name=v;persist();closeModal();renderGroups();renderBuyers();note('已重命名为「'+v+'」。');
-  };
-  $('mDelete').onclick=()=>{
-    modal("<h3>删除分组「"+esc(g.name)+"」？</h3>"+
-      "<div class='m-warn'>组内的 "+n+" 位买家将移至未分组，买家和聊天记录不会被删除。</div>"+
-      "<div class='m-row'><button class='ghost' id='mCancel2' type='button'>取消</button><button id='mOK2' type='button'>确认删除</button></div>");
-    $('mCancel2').onclick=closeModal;
-    $('mOK2').onclick=()=>{
-      const moved=B.filter(b=>b.groupId===id);
-      moved.forEach(b=>b.groupId=NONE);
-      G=G.filter(x=>x.id!==id);
-      if(CURG===id)CURG=NONE;
-      persist();closeModal();renderGroups();renderBuyers();renderStrip();
-      note('分组已删除，'+moved.length+' 位买家已移至未分组，聊天记录完整保留。');
-    };
-  };
-}
-/* 会话页顶部点分组名：就地改组，不退出聊天 */
-function openGroupPick(buyerId,ids,fromStrip){
-  modal("<h3>更改分组</h3><p class='m-sub'>"+(ids.length>1?'已选 '+ids.length+' 位买家':esc(buyer(ids[0]).company))+" · 只改归属，不改消息与记录。</p>"+
-    "<label>移动到</label><select id='mGroup'>"+
-    "<option value='"+NONE+"'>未分组</option>"+G.map(g=>"<option value='"+g.id+"'"+(buyer(ids[0]).groupId===g.id?' selected':'')+">"+esc(g.name)+"</option>").join('')+"</select>"+
-    "<div class='m-row'><button class='ghost' id='mCancel' type='button'>取消</button><button id='mOK' type='button'>移动</button></div>");
-  $('mCancel').onclick=closeModal;
-  $('mOK').onclick=()=>moveBuyers(ids,$('mGroup').value,closeModal);
-}
-
-/* ---------- 批量移动 + 撤销 ---------- */
-function moveBuyers(ids,target,done){
-  const changes=ids.map(id=>({id,from:buyer(id).groupId})).filter(c=>c.from!==target);
-  if(!changes.length){if(done)done();note('所选买家已在该分组。');return}
-  changes.forEach(c=>buyer(c.id).groupId=target);
-  UNDO=changes;persist();
-  if(done)done();
-  renderGroups();renderBuyers();renderStrip();
-  $('undoBar').style.display='flex';
-  $('undoText').textContent='已将 '+changes.length+' 位买家移至「'+gname(target)+'」。';
-  note('已移动 '+changes.length+' 位买家到「'+gname(target)+'」，两侧人数已同步。');
-}
-$('undoBtn').onclick=()=>{
-  if(!UNDO)return;
-  UNDO.forEach(c=>{if(buyer(c.id))buyer(c.id).groupId=c.from});
-  note('已撤销：'+UNDO.length+' 位买家恢复原分组。');
-  UNDO=null;$('undoBar').style.display='none';persist();renderGroups();renderBuyers();renderStrip();
-};
-
-/* ---------- 买家表格：搜索 / 筛选 / 勾选 ---------- */
-function fillFilters(){
-  const countries=[...new Set(B.map(b=>b.country))].filter(Boolean).sort();
-  const langs=[...new Set(B.map(b=>b.lang))].filter(Boolean).sort();
-  const tags=[...new Set(B.flatMap(b=>b.tags||[]))].filter(Boolean).sort();
-  const set=(id,arr,label,cur)=>{
-    const el=$(id);el.innerHTML='<option value="">'+label+'</option>'+arr.map(x=>'<option value="'+esc(x)+'"'+(cur===x?' selected':'')+'>'+esc(x)+'</option>').join('');
-  };
-  set('fCountry',countries,'全部国家',FC.country);
-  set('fLang',langs,'全部语言',FC.lang);
-  set('fTag',tags,'全部标签',FC.tag);
-}
-function filtered(){
-  const q=SEARCH.trim().toLowerCase();
-  return B.filter(b=>{
-    if(CURG===NONE?b.groupId!==NONE:CURG!==ALL?b.groupId!==CURG:false)return false;
-    if(q&&!(b.company.toLowerCase().includes(q)||b.contact.toLowerCase().includes(q)))return false;
-    if(FC.country&&b.country!==FC.country)return false;
-    if(FC.lang&&b.lang!==FC.lang)return false;
-    if(FC.tag&&!(b.tags||[]).includes(FC.tag))return false;
-    return true;
-  });
-}
-function renderBuyers(){
-  fillFilters();
-  const inGroup=CURG===ALL?B:B.filter(b=>b.groupId===CURG);
-  $('curGroupName').textContent=gname(CURG);
-  $('curGroupCount').textContent='（'+inGroup.length+' 位'+(CURG===ALL?'，'+G.length+' 个分组':'')+'）';
-  const rows=filtered();
-  const hasFilter=!!(SEARCH.trim()||FC.country||FC.lang||FC.tag);
-  $('buyerRows').innerHTML=rows.map(b=>
-    '<tr><td><input type="checkbox" data-sel="'+b.id+'"'+(SELECTED.has(b.id)?' checked':'')+'></td>'+
-    '<td class="co">'+esc(b.company)+(ACTIVE===b.id?' <span class="tag t-ok">当前会话</span>':'')+'</td>'+
-    '<td>'+esc(b.contact)+'</td><td>'+esc(b.country)+'</td><td>'+esc(b.lang)+'</td>'+
-    '<td>'+(b.tags||[]).map(t=>'<span class="tag t-cn">'+esc(t)+'</span>').join('')+'</td>'+
-    '<td>'+esc(b.lastContact)+'</td>'+
-    '<td><button class="opbtn" data-open="'+b.id+'" type="button">打开会话</button>'+
-    '<button class="opbtn ghost" data-move="'+b.id+'" type="button">移动分组</button></td></tr>'
-  ).join('');
-  const empty=$('buyerEmpty');
-  if(!rows.length){
-    empty.style.display='block';
-    empty.innerHTML=hasFilter?'<b>未找到匹配买家</b><br>试试调整搜索或筛选条件。':
-      (CURG===ALL||CURG===NONE?'<b>该分组暂无买家</b><br>点击右上「添加买家」录入。':'<b>该分组暂无买家</b><br>可从其他分组移动买家进来。');
-  }else empty.style.display='none';
-  $('buyerRows').querySelectorAll('[data-sel]').forEach(el=>el.onchange=()=>{
-    if(el.checked)SELECTED.add(el.dataset.sel);else SELECTED.delete(el.dataset.sel);renderBulk();
-    $('chkAll').checked=rows.length>0&&rows.every(b=>SELECTED.has(b.id));
-  });
-  $('buyerRows').querySelectorAll('[data-open]').forEach(el=>el.onclick=()=>openSession(el.dataset.open));
-  $('buyerRows').querySelectorAll('[data-move]').forEach(el=>el.onclick=()=>openGroupPick(el.dataset.move,[el.dataset.move],false));
-  $('chkAll').checked=rows.length>0&&rows.every(b=>SELECTED.has(b.id));
-  renderBulk();
-}
-function renderBulk(){
-  const bar=$('bulkBar');
-  if(!SELECTED.size){bar.style.display='none';return}
-  bar.style.display='flex';
-  $('bulkInfo').textContent='已选 '+SELECTED.size+' 位买家 →';
-  const cur=$('bulkTarget').value;
-  $('bulkTarget').innerHTML='<option value="'+NONE+'">未分组</option>'+G.map(g=>'<option value="'+g.id+'">'+esc(g.name)+'</option>').join('');
-  if([NONE].concat(G.map(g=>g.id)).includes(cur))$('bulkTarget').value=cur;
-}
-$('bulkCancel').onclick=()=>{SELECTED.clear();renderBuyers()};
-$('bulkMove').onclick=()=>moveBuyers([...SELECTED],$('bulkTarget').value,()=>{SELECTED.clear()});
-$('buyerSearch').oninput=e=>{SEARCH=e.target.value;renderBuyers()};
-['fCountry','fLang','fTag'].forEach(id=>$(id).onchange=e=>{FC[{fCountry:'country',fLang:'lang',fTag:'tag'}[id]]=e.target.value;renderBuyers()});
-
-/* ---------- 添加买家 / 关联会话（新建 or 已有） ---------- */
-function buyerForm(pre,okLabel){
-  return "<label>公司 *</label><input type='text' id='mCo' value='"+esc(pre.company||'')+"'>"+
-    "<label>联系人</label><input type='text' id='mCt' value='"+esc(pre.contact||'')+"'>"+
-    "<label>国家或地区</label><input type='text' id='mCountry' value='"+esc(pre.country||'')+"'>"+
-    "<label>沟通语言</label><input type='text' id='mLang' value='"+esc(pre.lang||'')+"'>"+
-    "<label>标签（用逗号分隔，可多个）</label><input type='text' id='mTags' value='"+esc((pre.tags||[]).join('，'))+"'>"+
-    "<label>分组</label><select id='mGroup'><option value='"+NONE+"'>未分组</option>"+G.map(g=>"<option value='"+g.id+"'"+(pre.groupId===g.id?' selected':'')+">"+esc(g.name)+"</option>").join('')+"</select>"+
-    "<div class='m-row'><button class='ghost' id='mCancel' type='button'>取消</button><button id='mOK' type='button'>"+okLabel+"</button></div>";
-}
-function readForm(){
-  return {company:$('mCo').value.trim(),contact:$('mCt').value.trim(),country:$('mCountry').value.trim(),
-    lang:$('mLang').value.trim(),tags:$('mTags').value.split(/[,，]/).map(s=>s.trim()).filter(Boolean),
-    groupId:$('mGroup').value};
-}
-function createBuyerFromForm(after){
-  const v=readForm();if(!v.company)return $('mCo').focus();
-  const dup=B.find(b=>b.company.toLowerCase()===v.company.toLowerCase());
-  if(dup){note('已存在公司「'+dup.company+'」，请改用「关联已有买家」避免重复客户。',true);return}
-  const b=Object.assign({id:bid(),lastContact:new Date().toISOString().slice(0,10)},v);
-  B.push(b);persist();closeModal();after(b);renderGroups();renderBuyers();renderStrip();
-  note('已新建买家「'+b.company+'」'+(ACTIVE===b.id?'并关联当前会话':'')+'。');
-}
-$('buyerAdd').onclick=()=>{
-  modal("<h3>添加买家</h3><p class='m-sub'>buyerId 独立生成，不按联系人姓名合并。</p>"+buyerForm({},'添加')+"<div style='font-size:12px;color:var(--tx2);margin-top:12px'>仅保存在当前设备。</div>");
-  $('mCancel').onclick=closeModal;
-  $('mOK').onclick=()=>createBuyerFromForm(()=>{});
-};
-function openLinkModal(mode){
-  if(mode==='new'){
-    modal("<h3>新建买家并关联会话</h3><p class='m-sub'>当前会话将归入新买家。buyerId 独立生成，不与已有客户合并。</p>"+buyerForm({},'新建并关联'));
-    $('mCancel').onclick=closeModal;
-    $('mOK').onclick=()=>createBuyerFromForm(b=>{
-      archiveCurrent(); // 先把当前会话存进 LOOSE
-      const loose=S[LOOSE]||{chat:[],pins:[]};
-      const s=S[b.id]||{chat:[],pins:[],mode:MODE,src:'',fromIntent:false};
-      s.chat=(loose.chat||[]).slice();s.pins=(loose.pins||[]).slice();
-      s.mode=s.mode||MODE;s.src=s.src!==undefined?s.src:$('src').value;s.fromIntent=!!s.fromIntent||FROM_INTENT;
-      S[b.id]=s;delete S[LOOSE]; // 转入新买家，清掉未关联副本
-      ACTIVE=b.id;localStorage.setItem(K.a,b.id);save(K.s,S);
-      localStorage.setItem('latam_chat',JSON.stringify(s.chat));localStorage.setItem('latam_pins',JSON.stringify(s.pins));
-    });
-    return;
-  }
-  const isSwitch=mode==='switch';
-  modal("<h3>"+(isSwitch?'切换买家会话':'关联已有买家')+"</h3><p class='m-sub'>"+
-    (isSwitch?'先归档当前会话，再打开所选买家的会话。消息不会复制给别的买家。':'把当前会话关联到已有客户，避免重复建档。不会新建买家，也不会复制消息。')+"</p>"+
-    (B.length?"<label>选择买家</label><select id='mPick'>"+B.map(b=>"<option value='"+b.id+"'>"+esc(b.company)+" · "+esc(b.contact)+(ACTIVE===b.id?'（当前）':'')+"</option>").join('')+"</select>"+
-      "<div class='m-row'><button class='ghost' id='mCancel' type='button'>取消</button><button id='mOK' type='button'>"+(isSwitch?'切换到该买家':'关联到该买家')+"</button></div>":
-      "<div class='m-warn'>还没有买家记录，请先新建买家。</div><div class='m-row'><button id='mCancel' type='button'>关闭</button></div>"));
-  $('mCancel').onclick=closeModal;
-  if($('mOK'))$('mOK').onclick=()=>{
-    const id=$('mPick').value;
-    if(isSwitch){closeModal();openSession(id);return} // 切换：走 openSession，原会话归档、不复制
-    // 关联：把当前未关联会话「转入」该买家，而不是复制过去
-    archiveCurrent(); // 当前状态先存进 LOOSE
-    const loose=S[LOOSE]||{chat:[],pins:[]};
-    const s=S[id]||{chat:[],pins:[],mode:MODE,src:'',fromIntent:false};
-    (loose.chat||[]).forEach(m=>{if(!(s.chat||[]).some(q=>q.text===m.text&&q.who===m.who&&q.t===m.t))s.chat.push(m)});
-    (loose.pins||[]).forEach(p=>{if(!(s.pins||[]).some(q=>q.text===p.text))s.pins.push(p)});
-    S[id]=s;delete S[LOOSE]; // 已转入，清掉未关联副本
-    ACTIVE=id;localStorage.setItem(K.a,id);save(K.s,S);
-    CHAT=(s.chat||[]).slice();PINS=(s.pins||[]).slice();
-    localStorage.setItem('latam_chat',JSON.stringify(CHAT));localStorage.setItem('latam_pins',JSON.stringify(PINS));
-    closeModal();renderStrip();renderChat();
-    note('当前会话已关联到「'+buyer(id).company+'」，未新建重复客户，消息已归入该买家。');
-  };
-}
-
-/* ---------- 初始化 ---------- */
-seed();
-// 页面刷新后：优先从活跃买家恢复；未关联时从 LOOSE 恢复，避免用全局空值覆盖真实消息
-var ss=ACTIVE&&buyer(ACTIVE)?S[ACTIVE]:S[LOOSE];
-if(ss){
-  CHAT=(ss.chat||[]).slice();PINS=(ss.pins||[]).slice();
-  FROM_INTENT=!!ss.fromIntent;
-  if(ss.src!==undefined)$('src').value=ss.src;
-  if(ss.mode){MODE=ss.mode;setMode(ss.mode)}
-  localStorage.setItem('latam_chat',JSON.stringify(CHAT));
-  localStorage.setItem('latam_pins',JSON.stringify(PINS));
-}
-renderGroups();renderBuyers();renderStrip();
-})();
-
+</script>
+<script src='buyers.js'></script>
+<script>
 /* ==================== 互动层 v2 ==================== */
 (function(){
 const $=id=>document.getElementById(id);

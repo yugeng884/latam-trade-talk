@@ -25,17 +25,17 @@
 body { background: radial-gradient(850px 480px at 16% -18%, #243044, transparent), var(--wb-canvas); }
 .wb-symbols { position: absolute; overflow: hidden; pointer-events: none; }
 .wb-icon { display: inline-block; flex: none; width: 1em; height: 1em; font-size: 18px; vertical-align: -.13em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-#siteHeader { padding: 0 24px; background: #13171ef5; border-color: var(--wb-line); backdrop-filter: blur(12px); }
-#siteHeader.stuck { box-shadow: 0 5px 20px #0a0d1288; border-color: var(--wb-edge); }
+#appHeader { padding: 0 24px; background: #13171ef5; border-color: var(--wb-line); backdrop-filter: blur(12px); }
+#appHeader.stuck { box-shadow: 0 5px 20px #0a0d1288; border-color: var(--wb-edge); }
 .wb-site-inner { width: min(100%, 1152px); min-height: 63px; margin-inline: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px 24px; }
-#siteHeader .brand { display: flex; align-items: center; gap: 10px; color: var(--wb-text); white-space: nowrap; font-size: 19px; letter-spacing: .025em; }
-#siteHeader .brand .cn { color: var(--wb-blue); }
-#siteHeader .brand .la { color: var(--wb-gold-text); }
+#appHeader .brand { display: flex; align-items: center; gap: 10px; color: var(--wb-text); white-space: nowrap; font-size: 19px; letter-spacing: .025em; }
+#appHeader .brand .cn { color: var(--wb-blue); }
+#appHeader .brand .la { color: var(--wb-gold-text); }
 .wb-logo { display: grid; place-items: center; width: 35px; height: 35px; border: 1px solid var(--wb-gold-line); border-radius: 9px; background: var(--wb-gold-bg); color: var(--wb-gold-text); }
-#siteHeader .mainnav { gap: 8px; }
-#siteHeader .mainnav button { display: inline-flex; align-items: center; gap: 6px; justify-content: center; min-height: 36px; padding: 5px 12px; border-color: var(--wb-edge); border-radius: 8px; background: var(--wb-inset); color: var(--wb-muted); white-space: nowrap; }
-#siteHeader .mainnav button .wb-icon { font-size: 16px; }
-#siteHeader .mainnav button.on { background: var(--wb-gold-bg); color: var(--wb-gold-text); border-color: var(--wb-gold-line); }
+#appHeader .mainnav { gap: 8px; }
+#appHeader .mainnav button { display: inline-flex; align-items: center; gap: 6px; justify-content: center; min-height: 36px; padding: 5px 12px; border-color: var(--wb-edge); border-radius: 8px; background: var(--wb-inset); color: var(--wb-muted); white-space: nowrap; }
+#appHeader .mainnav button .wb-icon { font-size: 16px; }
+#appHeader .mainnav button.on { background: var(--wb-gold-bg); color: var(--wb-gold-text); border-color: var(--wb-gold-line); }
 #apiNote { width: min(1000px, calc(100% - 48px)); overflow-wrap: anywhere; }
 
 #view-chat {
@@ -46,7 +46,7 @@ body { background: radial-gradient(850px 480px at 16% -18%, #243044, transparent
 #view-chat *, #view-chat *::before, #view-chat *::after { min-width: 0; }
 #view-chat [hidden] { display: none !important; }
 #view-chat .wb-body, #view-chat .wb-actions { overflow-wrap: anywhere; }
-#view-chat :is(button, summary, input, textarea, select, a):focus-visible, #siteHeader button:focus-visible { outline: 2px solid var(--wb-blue); outline-offset: 2px; }
+#view-chat :is(button, summary, input, textarea, select, a):focus-visible, #appHeader button:focus-visible { outline: 2px solid var(--wb-blue); outline-offset: 2px; }
 #view-chat [tabindex='-1']:focus { outline: 0; }
 #view-chat button { font-family: inherit; letter-spacing: 0; }
 #view-chat p { margin-block: 0; }
@@ -202,7 +202,7 @@ body { background: radial-gradient(850px 480px at 16% -18%, #243044, transparent
 
 @media (max-width: 760px) {
   main { padding: 19px 14px; }
-  #siteHeader { padding-inline: 14px; }
+  #appHeader { padding-inline: 14px; }
   .wb-order-grid { grid-template-columns: minmax(0,1fr); }
   #apiNote { width: calc(100% - 28px); }
   #view-chat .wb-segment, #view-chat .wb-strategies { max-width: 100%; }
@@ -210,12 +210,12 @@ body { background: radial-gradient(850px 480px at 16% -18%, #243044, transparent
 @media (max-width: 560px) {
   :root:has(#screen-replies.active) { scroll-padding-bottom: 115px; }
   .wb-site-inner { min-height: 58px; }
-  #siteHeader .brand { font-size: 16px; gap: 6px; letter-spacing: 0; }
+  #appHeader .brand { font-size: 16px; gap: 6px; letter-spacing: 0; }
   .wb-logo { width: 27px; height: 27px; border-radius: 7px; }
   .wb-logo .wb-icon { font-size: 15px; }
-  #siteHeader .mainnav { gap: 4px; }
-  #siteHeader .mainnav button { padding: 4px 7px; min-height: 33px; font-size: 12px; }
-  #siteHeader .mainnav button .wb-icon { display: none; }
+  #appHeader .mainnav { gap: 4px; }
+  #appHeader .mainnav button { padding: 4px 7px; min-height: 33px; font-size: 12px; }
+  #appHeader .mainnav button .wb-icon { display: none; }
   .wb-insights { grid-template-columns: minmax(0,1fr); }
   #view-chat .panel, #view-chat .wb-draft-section { padding: 13px; }
   #view-chat .wb-heading .sub { font-size: 15px; }
@@ -231,7 +231,7 @@ body { background: radial-gradient(850px 480px at 16% -18%, #243044, transparent
   .wb-disclosure > summary .wb-chevron { transition: none; }
 }
 @media (max-width: 360px) {
-  #siteHeader .brand { font-size: 14px; }
+  #appHeader .brand { font-size: 14px; }
   .wb-logo { display: none; }
   #view-chat .wb-action-hint { font-size: 12px; }
 }
