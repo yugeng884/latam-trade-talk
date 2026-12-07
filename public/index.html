@@ -17,6 +17,7 @@
       <a href='intro.html#how'>做什么</a>
       <a href='intro.html#basis'>为什么</a>
     </nav>
+    <span class='zh-user' id='zhUser'></span>
     <a class='btn solid' href='app.html'>进入工作台 <span class='ar'>→</span></a>
   </div>
 </header>
@@ -56,6 +57,53 @@
   window.addEventListener('scroll',sync,{passive:true});
   window.addEventListener('load',function(){ setTimeout(sync,80); });
   sync();
+})();
+</script>
+<script>
+(function () {
+  var box = document.getElementById('zhUser');
+  if (!box) return;
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function paint(state) {
+    if (state && state.loggedIn) {
+      var u = state.user || {};
+      var name = u.name || '已登录';
+      var face = u.avatar ? "<img alt='' src='" + esc(u.avatar) + "'>" : "<span class='zh-dot'></span>";
+      box.innerHTML = "<a class='zh-chip' href='/api/auth/zhihu/logout' title='点这里退出知乎登录'>" + face + '<span>' + esc(name) + '</span></a>';
+    } else {
+      box.innerHTML = "<a class='zh-login' href='/api/auth/zhihu/start'>用知乎登录</a>";
+    }
+  }
+  function toast(msg) {
+    var t = document.createElement('div');
+    t.className = 'zh-toast';
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(function () { t.classList.add('out'); }, 2600);
+    setTimeout(function () { t.remove(); }, 3300);
+  }
+  paint({ loggedIn: false });
+  fetch('/api/auth/zhihu/me', { credentials: 'same-origin' })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      paint(j || { loggedIn: false });
+      var p = new URLSearchParams(location.search);
+      if (p.get('login') === 'ok') {
+        toast('已用知乎账号登录');
+        history.replaceState(null, '', '/');
+      }
+      if (p.get('login') === 'fail') {
+        var why = p.get('reason') || '';
+        var map = { NOT_SET: '未配置密钥', ZHIHU_APP_KEY_NOT_SET: '还没配置 ZHIHU_APP_KEY', DENIED: '你取消了授权', NO_CODE: '知乎没有返回授权码', STATE: '校验失败，请重试', EXCHANGE: '换取登录凭证失败' };
+        toast('知乎登录未完成：' + (map[why] || why || '未知原因'));
+        history.replaceState(null, '', '/');
+      }
+    })
+    .catch(function () {});
 })();
 </script>
 </body>

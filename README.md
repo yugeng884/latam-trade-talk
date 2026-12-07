@@ -75,3 +75,42 @@ npm test                  # 识别测试 + 行业数据一致性校验
 - 改之前先同步最新版本；两人不要同时改同一个文件。
 - 提交说明写清改了什么，例如“terms.json 补充 20 个机械术语”。
 - 词库新增条目注明来源（如 ASALE《美洲词典》），未经母语者核实的标“待复核”。
+
+## 知乎登录（OAuth）
+
+首页右上角有「用知乎登录」按钮，接的是知乎开放平台的 OAuth 2.0 授权码流程。
+登录后按钮变成头像 + 昵称，点一下即退出。**不登录也能用全部功能**，登录只是身份标识。
+
+### 需要配置的两个地方
+
+1. **知乎开放平台**（一次性）：在应用里把「授权回调地址」填成
+   `https://www.latamtalk.online/api/auth/zhihu/callback`
+   必须一字不差，本地开发的地址无法完成登录（知乎要求公网 HTTPS 回调）。
+
+2. **Vercel 环境变量**（Settings → Environment Variables）：
+
+| 变量 | 值 | 说明 |
+|---|---|---|
+| `ZHIHU_APP_ID` | `1563` | 应用的 App ID |
+| `ZHIHU_APP_KEY` | 应用的 Secret | 换 access_token 用；不给前端、不进仓库 |
+| `ZHIHU_REDIRECT_URI` | 可选 | 不填则按当前域名 + `/api/auth/zhihu/callback` 推导 |
+
+改完环境变量要在 Deployments 里 Redeploy 一次才生效。
+
+### 接口
+
+| 路由 | 作用 |
+|---|---|
+| `GET /api/auth/zhihu/start` | 生成 state 存进 HttpOnly Cookie，302 到知乎授权页 |
+| `GET /api/auth/zhihu/callback` | 校验 state → 用 code 换 token → 写 Cookie → 回首页 |
+| `GET /api/auth/zhihu/me` | 返回 `{loggedIn, user}`，前端据此决定显示按钮还是头像 |
+| `GET /api/auth/zhihu/logout` | 清掉三个 Cookie |
+
+实现见 `lib/zhihuOAuth.js` 与 `api/auth/zhihu/*`。
+
+### 安全说明（如实写在这里）
+
+- 没配 `ZHIHU_APP_KEY` 时点登录不会跳走，会回首页并提示"还没配置 ZHIHU_APP_KEY"，不会白屏。
+- access_token 放在 HttpOnly + SameSite=Lax 的 Cookie 里，前端 JS 读不到，但**它明文存在浏览器 Cookie 中**。生产环境的正规做法是服务端会话存储；这里为了不改造成本用了 Cookie，属于可接受的折中。
+- 只用了 `app_id` + `app_key` 做登录。读取用户创作、关注、收藏那五项接口还需要另一个 `access_secret`（不是同一个密钥），本项目没用到，因此没有申请更高权限。
+- 登录失败的原因会以 `?login=fail&reason=CODE` 回到首页并提示，码表见 `public/index.html` 里的 `map`。

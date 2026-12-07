@@ -197,3 +197,24 @@ footer{border-top:1px solid var(--line-2);padding:26px 0 40px;color:var(--ink-3)
 .intro-head h1{margin:0 0 16px;font-size:clamp(30px,3.8vw,46px);line-height:1.24;letter-spacing:-.024em;font-weight:800;color:#0F1B2E;text-shadow:0 1px 0 rgba(255,255,255,.95),0 3px 1px rgba(24,44,76,.09),0 18px 30px rgba(16,34,62,.12)}
 .intro-head h1 em{font-style:normal;color:#2F5C97;text-shadow:0 1px 0 rgba(255,255,255,.85),0 3px 1px rgba(16,36,66,.18),0 10px 20px rgba(47,92,151,.22)}
 .intro-head p{margin:0;max-width:34em;color:#4A5568;font-size:15.5px;line-height:1.85}
+
+/* ── 知乎登录（OAuth）── */
+.zh-user{display:inline-flex;align-items:center;margin-right:6px}
+.zh-login{display:inline-flex;align-items:center;height:35px;padding:0 14px;border-radius:999px;
+  border:1px solid rgba(29,78,216,.28);color:#1D4ED8;background:rgba(255,255,255,.72);
+  font-size:13.5px;text-decoration:none;transition:background .2s,box-shadow .2s,transform .18s}
+.zh-login:hover{background:#fff;box-shadow:0 4px 12px -6px rgba(18,32,56,.28);transform:translateY(-1px)}
+.zh-chip{display:inline-flex;align-items:center;gap:7px;height:35px;padding:0 12px 0 5px;border-radius:999px;
+  border:1px solid rgba(17,28,46,.10);background:rgba(255,255,255,.82);text-decoration:none;
+  color:#1F2B3E;font-size:13.5px;font-weight:600;transition:background .2s,box-shadow .2s}
+.zh-chip:hover{background:#fff;box-shadow:0 4px 12px -6px rgba(18,32,56,.28)}
+.zh-chip img{width:25px;height:25px;border-radius:999px;object-fit:cover}
+.zh-dot{width:25px;height:25px;border-radius:999px;background:linear-gradient(180deg,#2F5FD8,#1D4ED8);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.zh-toast{position:fixed;left:50%;bottom:34px;z-index:500;text-align:center;
+  background:#1F2B3E;color:#FFFDF4;font-size:13.5px;padding:11px 18px;border-radius:12px;
+  box-shadow:0 16px 40px -18px rgba(15,23,42,.55);opacity:0;transform:translate(-50%,8px);
+  transition:opacity .3s,transform .3s;pointer-events:none}
+.zh-toast:not(.out){opacity:1;transform:translate(-50%,0)}
+@media (max-width:720px){.zh-login,.zh-chip{height:32px;font-size:12.5px}
+  .zh-chip img,.zh-dot{width:22px;height:22px}}

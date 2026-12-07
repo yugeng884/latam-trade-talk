@@ -15,7 +15,11 @@ if (fs.existsSync(envFile)) {
 const routes = {
   '/api/analyze': require('./api/analyze'),
   '/api/reply': require('./api/reply'),
-  '/api/backtranslate': require('./api/backtranslate')
+  '/api/backtranslate': require('./api/backtranslate'),
+  '/api/auth/zhihu/start': require('./api/auth/zhihu/start'),
+  '/api/auth/zhihu/callback': require('./api/auth/zhihu/callback'),
+  '/api/auth/zhihu/me': require('./api/auth/zhihu/me'),
+  '/api/auth/zhihu/logout': require('./api/auth/zhihu/logout')
 };
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml' };
 const PUB = path.join(__dirname, 'public');
