@@ -10,6 +10,7 @@
   --c-blue: #1d4ed8;
   --c-amber: #f5a623;
   --c-ok: #3f7a54;
+  --c-btn: #1b3a6b;
 }
 
 /* ============ 配色方案（?skin=celadon|rice|terra|mist，默认 celadon） ============ */
@@ -56,6 +57,21 @@ html[data-skin="terra"] {
   --c-ok: #6d6a3a;
 }
 
+/* 6 云端（Cloudy）：近黑主色、紫色强调 */
+html[data-skin="cloudy"] {
+  --c-paper: #fffaf5;
+  --c-card: #ffffff;
+  --c-ink: #14121a;
+  --c-ink2: #5f5b6b;
+  --c-ink3: #8d8899;
+  --c-line: rgba(40, 28, 80, 0.1);
+  --c-navy: #141019;
+  --c-blue: #7a5cf0;
+  --c-amber: #ff8a5b;
+  --c-ok: #3f7a54;
+  --c-btn: #17151c;
+}
+
 /* 5 鸢尾（配 g1 蓝紫极光底）：深靛主色、暖橙点缀 */
 html[data-skin="iris"] {
   --c-paper: #f7f5f0;
@@ -68,6 +84,7 @@ html[data-skin="iris"] {
   --c-blue: #5b3fd1;
   --c-amber: #e08a4a;
   --c-ok: #3f7a54;
+  --c-btn: #1b3a6b;
 }
 
 /* 4 雾蓝：冷灰蓝纸、深蓝主色、暖黄点缀 */
@@ -82,4 +99,5 @@ html[data-skin="mist"] {
   --c-blue: #1b3a6b;
   --c-amber: #c9822a;
   --c-ok: #3f7a54;
+  --c-btn: #1b3a6b;
 }

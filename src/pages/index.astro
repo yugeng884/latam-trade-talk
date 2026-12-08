@@ -24,11 +24,11 @@ const description =
     <script is:inline>
       document.documentElement.classList.add("js");
       const bg = new URLSearchParams(location.search).get("bg");
-      const BG = ["a", "b", "c", "d", "e", "g1", "g2", "g3"].includes(bg) ? bg : "g1";
+      const BG = ["a", "b", "c", "d", "e", "g1", "g2", "g3", "c1"].includes(bg) ? bg : "c1";
       document.documentElement.dataset.bg = BG;
       const skin = new URLSearchParams(location.search).get("skin");
-      const PAIR = { g1: "iris", g2: "mist", g3: "celadon" };
-      const SKIN = ["celadon", "rice", "terra", "mist", "iris"].includes(skin) ? skin : PAIR[BG] || "celadon";
+      const PAIR = { g1: "iris", g2: "mist", g3: "celadon", c1: "cloudy" };
+      const SKIN = ["celadon", "rice", "terra", "mist", "iris", "cloudy"].includes(skin) ? skin : PAIR[BG] || "celadon";
       document.documentElement.dataset.skin = SKIN;
     </script>
 

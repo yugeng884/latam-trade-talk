@@ -35,7 +35,8 @@ const steps = [
         <li
           data-reveal
           style={`--d:${i * 110}ms`}
-          class="group flex flex-col rounded-card border border-line bg-card p-7 shadow-card transition-transform duration-300 hover:-translate-y-1 hover:shadow-lift"
+          class="group flex flex-col rounded-card border border-line p-7 shadow-card transition-transform duration-300 hover:-translate-y-1 hover:shadow-lift"
+          style={`background: ${["linear-gradient(180deg,#efe8ff,#fbf9ff)", "linear-gradient(180deg,#ffe8ef,#fffafc)", "linear-gradient(180deg,#ffeede,#fffcf8)"][i]}`}
         >
           <span class="font-serif text-sm tracking-[0.2em] text-amber">{s.no}</span>
           <h3 class="title-serif mt-3 text-2xl font-bold text-ink">{s.title}</h3>
