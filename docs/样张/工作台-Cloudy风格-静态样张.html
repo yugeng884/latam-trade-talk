@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工作台 · Cloudy 风格样张</title>
+<style>
+  :root{
+    --ink:#14121a;
+    --ink2:#5f5b6b;
+    --ink3:#8d8899;
+    --line:#eeecf2;
+    --card:#ffffff;
+    --lav:#ece6ff;
+    --pink:#ffe4ec;
+    --cream:#fffaf4;
+    --peach:#ffe9dc;
+    --black:#17151c;
+    --fig: "Songti SC", STSong, SimSun, serif;
+    --ui: -apple-system, "Segoe UI", system-ui, "Microsoft YaHei", sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    font:14px/1.6 var(--ui);
+    color:var(--ink);
+    background:
+      radial-gradient(48% 42% at 92% 2%, #ffd9e6 0%, rgba(255,217,230,0) 62%),
+      radial-gradient(54% 46% at 6% -6%, #dfd5ff 0%, rgba(223,213,255,0) 64%),
+      radial-gradient(60% 50% at 50% 108%, #fff6ec 0%, rgba(255,246,236,0) 66%),
+      linear-gradient(176deg,#f6f2ff 0%, #fdf4f4 42%, #fffaf5 100%);
+    min-height:100vh;
+  }
+  .sheen{
+    position:fixed; inset:-20% -10% auto -10%; height:78vh; z-index:0; pointer-events:none;
+    background:
+      linear-gradient(104deg, rgba(255,255,255,0) 42%, rgba(255,255,255,.85) 52%, rgba(255,255,255,0) 64%),
+      linear-gradient(74deg, rgba(178,152,255,.35) 0%, rgba(255,255,255,0) 38%);
+    filter:blur(28px);
+    opacity:.75;
+  }
+  .app{position:relative; z-index:1; display:grid; grid-template-columns:228px minmax(0,1fr); min-height:100vh}
+
+  /* ---------- 左侧栏 ---------- */
+  aside{
+    display:flex; flex-direction:column;
+    padding:22px 16px; border-right:1px solid rgba(255,255,255,.9);
+    background:linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.72));
+    backdrop-filter:blur(18px) saturate(1.05);
+  }
+  .logo{display:flex; align-items:center; gap:8px; margin-bottom:26px; padding-left:6px; white-space:nowrap; overflow:hidden}
+  .logo i{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;
+    background:linear-gradient(160deg,#ff9d6e,#ff6f61); color:#fff; font-size:12px; font-style:normal}
+  .logo b{font-family:var(--fig); font-size:16px; letter-spacing:.01em}
+  .logo span{font-size:9px; letter-spacing:.12em; color:var(--ink3)}
+  .nav{display:flex; flex-direction:column; gap:4px}
+  .nav a{
+    display:flex; align-items:center; gap:10px; height:38px; padding:0 12px; border-radius:11px;
+    color:var(--ink2); text-decoration:none; font-size:13.5px;
+  }
+  .nav a.on{background:#fff; color:var(--ink); font-weight:600; box-shadow:0 6px 18px -12px rgba(60,40,110,.5)}
+  .nav a .dot{width:6px;height:6px;border-radius:50%;background:#d9d5e2}
+  .nav a.on .dot{background:#ff7a59}
+  .side-card{margin-top:auto; padding:12px 12px; border-radius:14px; background:#fff; border:1px solid var(--line)}
+  .side-card p{margin:0; font-size:12px; color:var(--ink2); line-height:1.5}
+  .side-card b{color:var(--ink)}
+
+  /* ---------- 主区 ---------- */
+  main{padding:22px 34px 40px}
+  .topbar{display:flex; align-items:center; justify-content:space-between; margin-bottom:34px}
+  .crumbs{font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink3)}
+  .top-actions{display:flex; align-items:center; gap:10px}
+  .pill{
+    display:inline-flex; align-items:center; gap:8px; height:36px; padding:0 16px; border-radius:999px;
+    font-size:13px; font-weight:600; text-decoration:none; border:1px solid var(--line); background:#fff; color:var(--ink);
+  }
+  .pill.dark{background:var(--black); border-color:var(--black); color:#fff}
+
+  .hero{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,0.92fr); gap:36px; align-items:center}
+  .eyebrow{font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#8b7fa8; margin-bottom:16px}
+  h1{font-family:var(--fig); font-weight:700; font-size:44px; line-height:1.18; letter-spacing:.01em; margin:0 0 14px}
+  h1 em{font-style:normal; color:#7a5cf0}
+  .lede{margin:0 0 22px; font-size:15px; color:var(--ink2); max-width:46ch}
+  .cta-row{display:flex; gap:10px; align-items:center}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 22px; border-radius:999px;
+    border:0; font:600 14px/1 var(--ui); cursor:pointer; background:var(--black); color:#fff;
+  }
+  .btn.ghost{background:#fff; color:var(--ink); border:1px solid #e6e3ee}
+  .tiny{margin-top:14px; font-size:12px; color:var(--ink3)}
+
+  /* 右侧漂浮卡片堆 */
+  .stack{position:relative; height:440px}
+  .float{
+    position:absolute; border-radius:18px; background:#fff; border:1px solid rgba(255,255,255,.9);
+    box-shadow:0 28px 60px -34px rgba(58,38,110,.42), 0 2px 6px rgba(58,38,110,.05);
+    padding:16px 18px;
+  }
+  .f1{top:0; left:0; width:70%; transform:rotate(-4deg)}
+  .f2{top:152px; right:0; width:62%; transform:rotate(2.6deg)}
+  .f3{top:296px; left:4%; width:68%; transform:rotate(-1.4deg)}
+  .float h4{margin:0 0 8px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink3)}
+  .float .es{font-size:13.5px; color:#3d3750; line-height:1.65}
+  .float mark{background:linear-gradient(180deg,transparent 62%, rgba(255,214,102,.75) 62%); color:inherit; font-weight:600}
+  .float .kv{display:flex; gap:10px; align-items:baseline; margin-top:8px; font-size:12.5px; color:var(--ink2)}
+  .float .kv b{color:#3f7a54}
+  .chips{display:flex; gap:6px; margin-top:10px; flex-wrap:wrap}
+  .chip{height:24px; padding:0 10px; border-radius:999px; display:inline-flex; align-items:center; font-size:11.5px; background:#f4f2fb; color:#5b4b8a}
+  .chip.p{background:#fff1e8; color:#a75a2a}
+
+  /* 信任条 */
+  .strip{
+    margin-top:44px; padding:16px 22px; border-radius:16px; background:rgba(255,255,255,.7);
+    border:1px solid rgba(255,255,255,.9); display:flex; gap:34px; align-items:center; backdrop-filter:blur(10px);
+  }
+  .strip div{font-size:12px; color:var(--ink3); letter-spacing:.04em}
+  .strip b{display:block; font-family:var(--fig); font-size:20px; color:var(--ink); letter-spacing:0}
+
+  /* 特性卡 */
+  .cards{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:16px}
+  .feat{padding:18px 18px 20px; border-radius:16px; border:1px solid rgba(255,255,255,.9); background:#fff}
+  .feat.t1{background:linear-gradient(180deg,#f3efff,#fff)}
+  .feat.t2{background:linear-gradient(180deg,#ffeef3,#fff)}
+  .feat.t3{background:linear-gradient(180deg,#fff4e8,#fff)}
+  .feat .ic{width:30px;height:30px;border-radius:9px;background:#fff;display:grid;place-items:center;border:1px solid var(--line); margin-bottom:12px; font-size:14px}
+  .feat h3{margin:0 0 6px; font-size:14.5px}
+  .feat p{margin:0; font-size:12.5px; color:var(--ink2); line-height:1.6}
+
+  .note{margin:26px 0 0; font-size:11.5px; color:var(--ink3); text-align:center}
+</style>
+</head>
+<body>
+<div class="sheen"></div>
+<div class="app">
+  <aside>
+    <div class="logo"><i>言</i><b>言外之意</b><span>ENTRELÍNEAS</span></div>
+    <nav class="nav">
+      <a class="on" href="#"><span class="dot"></span>沟通台</a>
+      <a href="#"><span class="dot"></span>买家</a>
+      <a href="#"><span class="dot"></span>询盘记录</a>
+      <a href="#"><span class="dot"></span>术语库</a>
+    </nav>
+    <div class="side-card">
+      <p>已识别 <b>9 个国家</b>的用语差异，<b>11 个行业</b>共 84 条术语</p>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div class="crumbs">中拉商务沟通 · ZH ⇄ ES / PT</div>
+      <div class="top-actions">
+        <a class="pill" href="#">用知乎登录</a>
+        <a class="pill dark" href="#">进入工作台 →</a>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">把邮件贴进来 · 30 秒读懂潜台词</div>
+        <h1>读懂<em>言外之意</em>，<br>回得有分寸。</h1>
+        <p class="lede">拉美客户的邮件和 WhatsApp 消息贴进来，拆出他真正在说什么——哪句是嫌贵，哪句是拖延，哪句其实已经是拒绝——再给三套能直接发出去的回复。</p>
+        <div class="cta-row">
+          <button class="btn">分析一封邮件 →</button>
+          <button class="btn ghost">先看示例</button>
+        </div>
+        <p class="tiny">免注册 · 记录只留在你自己的浏览器里 · 西班牙语完整支持，葡萄牙语（巴西）可用</p>
+      </div>
+
+      <div class="stack">
+        <div class="float f1">
+          <h4>客户来信 · 墨西哥 · 还价</h4>
+          <div class="es">El precio nos parece <mark>muy caro</mark> para el volumen de 2.000 unidades. Nuestro objetivo es 10 USD por pieza. <mark>Ahorita</mark> lo vemos con el jefe y le avisamos antes de fin de mes.</div>
+        </div>
+        <div class="float f2">
+          <h4>读到</h4>
+          <div class="kv"><span>判断</span><b>嫌贵，但不是拒绝</b></div>
+          <div class="kv"><span>动作</span><span>别先动价格，先锁量</span></div>
+          <div class="chips"><span class="chip">议价</span><span class="chip p">还价 · 目标价 10</span><span class="chip">月末口头预期</span></div>
+        </div>
+        <div class="float f3">
+          <h4>三套回复 · 已选「置换」</h4>
+          <div class="es">Podemos ofrecer 11.0 USD si confirman el pedido con pago T/T completo. Con eso adelantamos la producción y les entregamos antes de fin de mes.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="strip">
+      <div><b>11</b>个行业术语库</div>
+      <div><b>9</b>个国家用语差异</div>
+      <div><b>70</b>组评测用例</div>
+      <div><b>3</b>套可直接发出的回复</div>
+    </div>
+
+    <div class="cards">
+      <div class="feat t1">
+        <div class="ic">✂</div>
+        <h3>拆到句子上</h3>
+        <p>议价、拖延、上报请示、委婉拒绝——逐句标出来，点开看它为什么这么说。</p>
+      </div>
+      <div class="feat t2">
+        <div class="ic">◐</div>
+        <h3>先算账，再回话</h3>
+        <p>目标价、我方报价、保本价摆在一起，这一单还能赚多少、让到哪一步不亏。</p>
+      </div>
+      <div class="feat t3">
+        <div class="ic">✉</div>
+        <h3>三套回复，各带预判</h3>
+        <p>守价、置换、让步，每套都是能直接发出去的西语，附中文回译和对方可能的反应。</p>
+      </div>
+    </div>
+
+    <p class="note">样张 · 只是视觉方向示意，功能与布局未定型</p>
+  </main>
+</div>
+</body>
+</html>

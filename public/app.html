@@ -314,8 +314,27 @@ header{position:sticky;top:0;z-index:100;background:#0F1117ee;
 <div id='view-chat' class='view on'>
 <div id='buyerStrip'></div>
 <section id='screen-input' class='screen active'>
-<h1>读懂拉美客户的真实意思</h1>
-<p class='sub'>把客户邮件贴进来，30 秒告诉你他真正在说什么，并给出三套可直接发送的回复。</p>
+<section class='chero'>
+<div class='chero-l'>
+<p class='ceyebrow'>把邮件贴进来 · 30 秒读懂潜台词</p>
+<h1>读懂<em>言外之意</em>，<br>回得有分寸。</h1>
+<p class='cled'>拉美客户的邮件和 WhatsApp 消息贴进来，拆出他真正在说什么——哪句是嫌贵，哪句是拖延，哪句其实已经是拒绝——再给三套能直接发出去的回复。</p>
+<div class='cbtns'><a class='cbtn dark' href='#src'>分析一封邮件 →</a><button class='cbtn ghost' type='button' onclick="document.getElementById('sample').click();document.getElementById('src').focus()">先看示例</button></div>
+<p class='cfine'>免注册 · 记录只留在你自己的浏览器里 · 西班牙语完整支持，葡萄牙语（巴西）可用</p>
+</div>
+<div class='cstack'>
+<div class='cfloat f1'><h4>客户来信 · 墨西哥 · 还价</h4><div class='ces'>El precio nos parece <mark>muy caro</mark> para el volumen de 2.000 unidades. Nuestro objetivo es 10 USD por pieza. <mark>Ahorita</mark> lo vemos con el jefe y le avisamos antes de fin de mes.</div></div>
+<div class='cfloat f2'><h4>读到</h4><div class='ckv'><span>判断</span><b>嫌贵，但不是拒绝</b></div><div class='ckv'><span>动作</span><span>别先动价格，先锁量</span></div><div class='cchips'><span class='cchip'>议价</span><span class='cchip p'>还价 · 目标价 10</span><span class='cchip'>月末口头预期</span></div></div>
+<div class='cfloat f3'><h4>三套回复 · 已选「置换」</h4><div class='ces'>Podemos ofrecer 11.0 USD si confirman el pedido con pago T/T completo. Con eso adelantamos la producción y les entregamos antes de fin de mes.</div></div>
+</div>
+</section>
+<div class='cstrip'><div><b>11</b>个行业术语库</div><div><b>9</b>个国家用语差异</div><div><b>70</b>组评测用例</div><div><b>3</b>套可直接发出的回复</div></div>
+<div class='ccards'>
+<div class='ccard t1'><h3>拆到句子上</h3><p>议价、拖延、上报请示、委婉拒绝——逐句标出来，点开看它为什么这么说。</p></div>
+<div class='ccard t2'><h3>先算账，再回话</h3><p>目标价、我方报价、保本价摆在一起，这一单还能赚多少、让到哪一步不亏。</p></div>
+<div class='ccard t3'><h3>三套回复，各带预判</h3><p>守价、置换、让步，每套都是能直接发出去的西语，附中文回译和对方可能的反应。</p></div>
+</div>
+<div class='cstart'><span>开始分析</span></div>
 <div class='row' style='margin-bottom:12px'><div>模式：<span class='seg-ctl'><button id='mMail' class='on' type='button'>翻译邮件</button><button id='mChat' type='button'>翻译对话</button></span></div><span class='sub' id='modeTip' style='margin:0'>单封邮件，分析完即结束</span></div>
 <div class='panel' id='chatBox' style='display:none;margin-bottom:16px'>
 <div class='row'><h2 style='margin:0'>对话记录 <span class='sub' id='chatCount' style='margin:0'></span></h2><div><button class='ghost' id='addMine' type='button'>把输入框内容记为我方已发</button> <button class='ghost' id='endChat' type='button'>结束对话</button></div></div>
