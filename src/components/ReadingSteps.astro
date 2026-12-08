@@ -1,0 +1,55 @@
+---
+import ContentSection from "./ContentSection.astro";
+
+const steps = [
+  {
+    no: "01",
+    title: "逐句拆解",
+    body: "把邮件拆到句子：哪句是议价、哪句是上报请示、哪句是委婉拒绝。点开看它为什么这么说，并给出中文回译。",
+    points: ["议价 / 拖延 / 拒绝 三类语气标记", "Ahorita 这类词按国别分辨含义"],
+  },
+  {
+    no: "02",
+    title: "先算账，再回话",
+    body: "目标价、我方报价、保本价摆在一起，海运费和出厂成本都算进去。这一单还能赚多少、让到哪一步不亏，页面直接告诉你。",
+    points: ["保本价 / 客户目标价 / 我方报价 三条基准线", "拖动滑块即时试算"],
+  },
+  {
+    no: "03",
+    title: "三套回复，各带预判",
+    body: "守价、置换、让步，每套都是能直接发出去的西语；附中文回译，还有一句「他大概率会怎么回」。",
+    points: ["守价 / 置换 / 让步 三种策略", "西班牙语、葡萄牙语（巴西）"],
+  },
+];
+---
+
+<ContentSection
+  id="how"
+  eyebrow="它怎么读一封邮件"
+  title="它不翻译字，它告诉你这句话在谈什么。"
+  lead="同一封邮件，机翻给你中文，我们给你判断：哪句是嫌贵，哪句是拖延，哪句其实已经拒绝，以及这一单还能让到哪一步。"
+>
+  <ol class="grid gap-5 lg:grid-cols-3">
+    {
+      steps.map((s, i) => (
+        <li
+          data-reveal
+          style={`--d:${i * 110}ms`}
+          class="group flex flex-col rounded-card border border-line bg-card p-7 shadow-card transition-transform duration-300 hover:-translate-y-1 hover:shadow-lift"
+        >
+          <span class="font-serif text-sm tracking-[0.2em] text-amber">{s.no}</span>
+          <h3 class="title-serif mt-3 text-2xl font-bold text-ink">{s.title}</h3>
+          <p class="mt-3 text-[14.5px] leading-[1.85] text-ink2">{s.body}</p>
+          <ul class="mt-5 space-y-2 border-t border-line pt-4 text-[13px] text-ink3">
+            {s.points.map((p) => (
+              <li class="flex gap-2">
+                <span class="mt-[7px] size-[4px] shrink-0 rounded-full bg-amber" />
+                <span>{p}</span>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ol>
+</ContentSection>

@@ -8,3 +8,5 @@ desktop.ini
 docs/评测集/run.log
 docs/评测集/results-round1.json
 docs/评测集/results-round2.json
+dist
+.astro

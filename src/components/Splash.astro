@@ -1,0 +1,79 @@
+---
+import SampleCard from "./SampleCard.astro";
+---
+
+<section class="relative overflow-hidden px-5 pb-16 pt-28 sm:px-8 sm:pb-24 sm:pt-32">
+  <div class="mesh"></div>
+
+  <div class="relative mx-auto grid max-w-[1180px] items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+    <div>
+      <p class="flex items-center gap-3 text-xs tracking-[0.18em] text-ink3">
+        <span class="h-[2px] w-6 bg-amber"></span>
+        中拉商务沟通 · ZH ⇄ ES / PT
+      </p>
+
+      <h1 class="title-serif mt-6 font-bold leading-[1.14] text-[clamp(38px,6.4vw,66px)] text-ink">
+        读懂<span class="mark-blue">言外之意</span>，<br />回得有分寸。
+      </h1>
+
+      <p class="mt-6 max-w-[34em] text-[15.5px] leading-[1.95] text-ink2 sm:text-[16.5px]">
+        拉美客户的邮件和 WhatsApp 消息贴进来，30 秒拆出他
+        <b class="mark-amber">真正在说什么</b>——哪句是嫌贵，哪句是拖延，哪句其实已经是拒绝——再给三套能直接发出去的回复。
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a class="btn-primary" href="/app.html">进入工作台 <span aria-hidden="true">→</span></a>
+        <a class="btn-ghost" href="/intro.html#sample">先看一封还价邮件</a>
+      </div>
+
+      <p class="mt-5 text-xs text-ink3">免注册 · 记录只留在你自己的浏览器里 · 西班牙语完整支持，葡萄牙语（巴西）可用</p>
+    </div>
+
+    <div data-reveal style="--d:120ms">
+      <SampleCard compact={true} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    height: 46px;
+    padding: 0 26px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #2f5c97, var(--c-navy));
+    color: #fff;
+    font-size: 14.5px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 16px 30px -18px rgba(22, 48, 92, 0.95);
+    transition: transform 0.18s, filter 0.2s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.07);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    height: 46px;
+    padding: 0 24px;
+    border-radius: 999px;
+    border: 1px solid rgba(17, 28, 46, 0.14);
+    background: rgba(255, 255, 255, 0.66);
+    color: var(--c-ink);
+    font-size: 14.5px;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s, transform 0.18s;
+  }
+
+  .btn-ghost:hover {
+    background: #fff;
+    border-color: rgba(29, 78, 216, 0.3);
+    transform: translateY(-1px);
+  }
+</style>

@@ -1,0 +1,12 @@
+:root {
+  /* 言外之意 · 品牌色（淡黄底、奶白卡、蓝主色、黄点缀） */
+  --c-paper: #f6eed6;
+  --c-card: #fffdf4;
+  --c-ink: #1f2b3e;
+  --c-ink2: #4a5568;
+  --c-ink3: #7c8792;
+  --c-line: rgba(122, 90, 20, 0.14);
+  --c-navy: #16305c;
+  --c-blue: #1d4ed8;
+  --c-amber: #f5a623;
+}

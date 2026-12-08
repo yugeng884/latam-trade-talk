@@ -1,0 +1,76 @@
+---
+import "@fontsource-variable/inter";
+import Closing from "~/components/Closing.astro";
+import Footer from "~/components/Footer.astro";
+import Header from "~/components/Header.astro";
+import ReadingSteps from "~/components/ReadingSteps.astro";
+import Replies from "~/components/Replies.astro";
+import Splash from "~/components/Splash.astro";
+import Stats from "~/components/Stats.astro";
+import "~/styles/index.css";
+
+const description =
+  "读懂拉美客户的言外之意，回得有分寸。把拉美客户的邮件和 WhatsApp 消息贴进来，30 秒拆出真实意图，并给出三套可直接发送的西班牙语、葡萄牙语回复。";
+---
+
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>言外之意 Entrelíneas · 中拉商务沟通</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#F6EED6" />
+    <script is:inline>document.documentElement.classList.add("js");</script>
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="言外之意 Entrelíneas" />
+    <meta property="og:title" content="言外之意 Entrelíneas · 中拉商务沟通" />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content="https://www.latamtalk.online/" />
+    <meta property="og:image" content="https://www.latamtalk.online/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://www.latamtalk.online/og-cover.png" />
+  </head>
+
+  <body class="min-h-full overflow-x-hidden">
+    <Header />
+    <main>
+      <Splash />
+      <div class="mx-auto max-w-[1180px] space-y-24 px-5 py-20 sm:space-y-32 sm:px-8 sm:py-28">
+        <ReadingSteps />
+        <Replies />
+        <Stats />
+      </div>
+      <Closing />
+    </main>
+    <Footer />
+    <script>
+      // 卡片依次浮现；同时兜底：1.2 秒后无论观察器是否生效都全部显示
+      const reveal = () => document.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-in"));
+
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-in");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: "0px 0px -12% 0px", threshold: 0.12 },
+        );
+        document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+        window.setTimeout(reveal, 1200);
+      } else {
+        reveal();
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+---
+import ContentSection from "./ContentSection.astro";
+
+const stats = [
+  {
+    n: "11",
+    unit: "个行业",
+    body: "工业配件、消费电子、汽车与摩托车配件、新能源、家居家具、纺织服装、食品农产品、医疗器械、安防监控、五金建材、玩具礼品，共 84 条术语。选好行业，标出来的是行内话——电池要写 batería，别单写 pila（在秘鲁和萨尔瓦多是口语甚至粗俗义）。",
+  },
+  {
+    n: "9",
+    unit: "个国家",
+    body: "墨西哥、阿根廷、乌拉圭、智利、哥伦比亚、秘鲁、委内瑞拉、厄瓜多尔、玻利维亚。一样东西各国叫法不同：轮胎在墨西哥是 llanta、智利是 neumático、阿根廷和乌拉圭是 cubierta。",
+  },
+  {
+    n: "70",
+    unit: "组用例",
+    body: "每改一版都跑一遍，记录语种、国别、术语命中与语气标签的变化，改动前后对着数字看，不凭感觉。",
+  },
+];
+---
+
+<ContentSection
+  id="basis"
+  eyebrow="依据"
+  title="为什么它读得比机翻准"
+  lead="拉美不是一个「西班牙语市场」。同一样东西，墨西哥、阿根廷、智利叫法不一样；同一句话，客气和敷衍只差一个词。"
+>
+  <dl class="grid gap-8 border-t border-line pt-10 md:grid-cols-3">
+    {
+      stats.map((s, i) => (
+        <div data-reveal style={`--d:${i * 110}ms`} class="border-line md:border-l md:pl-6 md:first:border-l-0 md:first:pl-0">
+          <dt class="flex items-baseline gap-2">
+            <span class="title-serif text-5xl font-bold text-blue">{s.n}</span>
+            <span class="text-sm text-ink3">{s.unit}</span>
+          </dt>
+          <dd class="mt-3 text-[13.5px] leading-[1.85] text-ink2">{s.body}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</ContentSection>

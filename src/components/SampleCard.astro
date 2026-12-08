@@ -1,0 +1,72 @@
+---
+// 一封真实的还价邮件怎么被读出来：字面 → 读到 → 动作
+export interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+<figure
+  class:list={[
+    "relative overflow-hidden rounded-card border border-line bg-card shadow-card",
+    compact ? "p-5" : "p-6 sm:p-9",
+  ]}
+>
+  <header class="flex flex-wrap items-center gap-2 text-xs text-ink3">
+    <span>客户来信</span>
+    <span class="tag">墨西哥 · 西语</span>
+    <span class="tag tag--blue">还价</span>
+  </header>
+
+  <p class:list={["mt-5 font-serif text-ink", compact ? "text-[15px] leading-[1.8]" : "text-[17px] leading-[1.9]"]}>
+    El precio nos parece <mark class="hl-amber">muy caro</mark> para el volumen de 2.000 unidades.
+    Nuestro objetivo es 10 USD por pieza. <mark class="hl-amber">Ahorita</mark> lo vemos con el jefe y le
+    avisamos antes de fin de mes.
+  </p>
+
+  <dl class:list={["mt-6 grid gap-x-6 gap-y-4 border-t border-line pt-5", compact ? "text-[13.5px]" : "text-[14.5px]"]}>
+    <div class="grid gap-1.5 sm:grid-cols-[64px_1fr]">
+      <dt class="mark-kai text-ink3">字面</dt>
+      <dd class="leading-relaxed text-ink2">
+        这个价格对 2000 件来说是太贵了。我们的目标是每件 10 美元。现在先跟老板看一下，月底前通知您。
+      </dd>
+    </div>
+    <div class="grid gap-1.5 sm:grid-cols-[64px_1fr]">
+      <dt class="mark-kai text-ink3">读到</dt>
+      <dd class="leading-relaxed text-ink2">
+        <b class="text-[#3F7A54]">嫌贵，但不是拒绝。</b>他在报量、探你的让价空间，还没到底线；
+        <b class="text-ink">Ahorita 不是「马上」，是「不急」</b>，月底只是口头预期。
+      </dd>
+    </div>
+    <div class="grid gap-1.5 sm:grid-cols-[64px_1fr]">
+      <dt class="mark-kai text-ink3">动作</dt>
+      <dd class="leading-relaxed text-ink2">别先动价格。先锁量，再给梯队价；把「月底」换成书面日期。</dd>
+    </div>
+  </dl>
+</figure>
+
+<style>
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    height: 21px;
+    padding: 0 9px;
+    border-radius: 999px;
+    border: 1px solid var(--c-line);
+    background: rgba(255, 255, 255, 0.7);
+    font-size: 11.5px;
+    color: var(--c-ink2);
+  }
+
+  .tag--blue {
+    border-color: rgba(29, 78, 216, 0.26);
+    color: var(--c-blue);
+    background: rgba(29, 78, 216, 0.06);
+  }
+
+  .hl-amber {
+    background: linear-gradient(180deg, transparent 62%, rgba(245, 166, 35, 0.42) 62%);
+    color: inherit;
+    padding: 0 1px;
+  }
+</style>

@@ -1,0 +1,75 @@
+@import "theme.css";
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--c-paper);
+  color: var(--c-ink);
+}
+
+/* 宋体标题：略带立体，不喧宾夺主 */
+.title-serif {
+  font-family: theme("fontFamily.serif");
+  letter-spacing: 0.01em;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 1px rgba(255, 255, 255, 0.55),
+    0 10px 24px rgba(120, 86, 20, 0.14);
+}
+
+.mark-kai {
+  font-family: theme("fontFamily.kai");
+}
+
+.mark-blue {
+  color: var(--c-blue);
+}
+
+.mark-amber {
+  background: linear-gradient(180deg, transparent 62%, rgba(245, 166, 35, 0.4) 62%);
+  color: var(--c-ink);
+}
+
+/* 网格渐变底：白 → 淡蓝 → 暖黄 */
+.mesh {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 42% at 82% 6%, rgba(29, 78, 216, 0.2), rgba(29, 78, 216, 0) 68%),
+    radial-gradient(30% 34% at 96% 46%, rgba(96, 165, 250, 0.3), rgba(96, 165, 250, 0) 66%),
+    radial-gradient(44% 46% at 12% 96%, rgba(245, 166, 35, 0.28), rgba(245, 166, 35, 0) 70%),
+    radial-gradient(60% 66% at 0% 0%, #fffdf4, rgba(255, 253, 244, 0) 66%),
+    radial-gradient(52% 54% at 26% 100%, #fffdf4, rgba(255, 253, 244, 0) 62%);
+  filter: blur(14px) saturate(1.02);
+  animation: mesh-drift 30s ease-in-out infinite alternate;
+  -webkit-mask-image: linear-gradient(180deg, #000 68%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(180deg, #000 68%, rgba(0, 0, 0, 0) 100%);
+}
+
+@keyframes mesh-drift {
+  from { transform: translate3d(0, 0, 0) scale(1.02); }
+  to   { transform: translate3d(-1.4%, 1%, 0) scale(1.06); }
+}
+
+/* 卡片依次浮现（对应原来站点里的“三栏扇出”） */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) rotate(-0.6deg);
+  transition: opacity 0.72s cubic-bezier(0.16, 0.84, 0.24, 1.06),
+              transform 0.72s cubic-bezier(0.16, 0.84, 0.24, 1.06);
+  transition-delay: var(--d, 0ms);
+}
+
+html.js [data-reveal].is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotate(0deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .mesh { animation: none; }
+}

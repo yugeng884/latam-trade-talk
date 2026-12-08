@@ -1,0 +1,59 @@
+---
+import ContentSection from "./ContentSection.astro";
+
+const replies = [
+  {
+    tag: "守价",
+    es: "Entendemos su posición. Para mantener la calidad que ofrecemos, no podemos bajar de 12.0 USD. Si el pedido aumenta a 1.000 piezas, con gusto revisamos el precio.",
+    zh: "我们理解您的立场。为了维持我们提供的质量，价格不能低于 12.0 美元。如果订单增加到 1,000 件，我们乐意重新看价格。",
+    reaction: "对方大概率继续压价，但会开始谈数量。",
+    picked: false,
+  },
+  {
+    tag: "置换",
+    es: "Podemos ofrecer 11.0 USD si confirman el pedido con pago T/T completo. Con eso adelantamos la producción y les entregamos antes de fin de mes.",
+    zh: "如果你们确认订单并以 T/T 全款支付，我们可以给到 11.0 美元。这样可以提前排产，在月底前交货。",
+    reaction: "对方有真实交期压力，接受概率较高。你用交期换到了付款条件。",
+    picked: true,
+  },
+  {
+    tag: "让步",
+    es: "Gracias por la información. Dejamos el precio a consideración suya y quedamos atentos.",
+    zh: "谢谢您的信息。价格由您来考虑，我们静候消息。",
+    reaction: "没有任何可决策内容，对方很可能继续拖延。",
+    picked: false,
+  },
+];
+---
+
+<ContentSection
+  id="replies"
+  eyebrow="第三步"
+  title="三套回复，各带预判"
+  lead="不只给你一句话。同一封信给三种策略：硬守、换条件、让一步，每套都附中文回译和「他大概率会怎么回」。"
+>
+  <ul class="grid gap-5 lg:grid-cols-3">
+    {
+      replies.map((r, i) => (
+        <li
+          data-reveal
+          style={`--d:${i * 110}ms`}
+          class:list={[
+            "flex flex-col rounded-card border bg-card p-6 shadow-card transition-transform duration-300 hover:-translate-y-1 hover:shadow-lift",
+            r.picked ? "border-[rgba(29,78,216,.35)] ring-1 ring-[rgba(29,78,216,.18)]" : "border-line",
+          ]}
+        >
+          <div class="flex items-center justify-between">
+            <h3 class="title-serif text-xl font-bold text-ink">{r.tag}</h3>
+            {r.picked && <span class="rounded-full border border-[rgba(29,78,216,.3)] bg-[rgba(29,78,216,.07)] px-2 py-[2px] text-[11px] text-blue">已选</span>}
+          </div>
+          <p class="mt-4 font-serif text-[13.5px] leading-[1.85] text-ink">{r.es}</p>
+          <p class="mt-3 border-t border-line pt-3 text-[12.5px] leading-[1.8] text-ink3">{r.zh}</p>
+          <p class="mt-3 text-[12.5px] leading-[1.8] text-ink2">
+            <span class="text-ink3">预期反应：</span>{r.reaction}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+</ContentSection>

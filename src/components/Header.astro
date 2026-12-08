@@ -1,0 +1,143 @@
+
+<header id="page-header" class="fixed inset-x-0 top-0 z-40 transition-all duration-300">
+  <div class="mx-auto flex max-w-[1180px] items-center justify-between gap-3 px-4 py-3 sm:gap-6 sm:px-8">
+    <a href="/" class="flex shrink-0 items-baseline gap-2 no-underline">
+      <span class="title-serif whitespace-nowrap text-lg font-bold tracking-wide text-ink sm:text-xl">言外之意</span>
+      <span class="hidden whitespace-nowrap text-[11px] font-semibold tracking-[0.22em] text-ink3 sm:inline">ENTRELÍNEAS</span>
+      <span class="mb-[3px] inline-block size-[6px] rounded-[1px] bg-amber"></span>
+    </a>
+
+    <div class="flex shrink-0 items-center gap-2 sm:gap-3">
+      <nav class="hidden items-center gap-2 md:flex">
+        <a class="nav-pill" href="/intro.html#sample">读一封</a>
+        <a class="nav-pill" href="/intro.html#how">做什么</a>
+        <a class="nav-pill" href="/intro.html#basis">为什么</a>
+      </nav>
+      <button id="zhihu-login" type="button" class="nav-pill nav-pill--accent" data-state="out">用知乎登录</button>
+      <a class="cta-pill" href="/app.html">进入工作台 <span aria-hidden="true" class="hidden sm:inline">→</span></a>
+    </div>
+  </div>
+</header>
+
+<style>
+  #page-header.is-stuck {
+    backdrop-filter: blur(14px) saturate(1.2);
+    background: rgba(246, 238, 214, 0.72);
+    box-shadow: 0 1px 0 var(--c-line), 0 12px 30px -24px rgba(70, 50, 10, 0.5);
+  }
+
+  .nav-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 92px;
+    height: 35px;
+    padding: 0 15px;
+    border-radius: 999px;
+    border: 1px solid rgba(17, 28, 46, 0.1);
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--c-ink2);
+    font-size: 13.5px;
+    text-decoration: none;
+    box-shadow: 0 1px 1px rgba(18, 32, 56, 0.04);
+    transition: color 0.2s, background 0.2s, border-color 0.2s, transform 0.18s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+
+  .nav-pill:hover {
+    color: var(--c-blue);
+    background: #fff;
+    border-color: rgba(29, 78, 216, 0.3);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px -8px rgba(18, 32, 56, 0.35);
+  }
+
+  .nav-pill--accent {
+    min-width: 104px;
+    color: var(--c-blue);
+    border-color: rgba(29, 78, 216, 0.28);
+  }
+
+  .nav-pill--accent[data-state="in"] {
+    color: var(--c-ink);
+    gap: 6px;
+  }
+
+  .cta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #2f5c97, var(--c-navy));
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 10px 22px -14px rgba(22, 48, 92, 0.9);
+    transition: transform 0.18s, box-shadow 0.2s, filter 0.2s;
+  }
+
+  @media (min-width: 640px) {
+    .cta-pill {
+      padding: 0 20px;
+    }
+  }
+
+  /* 窄屏：登录键收窄，保证一行放得下 */
+  @media (max-width: 639px) {
+    .nav-pill {
+      min-width: 0;
+      padding: 0 12px;
+      font-size: 12.5px;
+    }
+
+    .nav-pill--accent {
+      min-width: 0;
+    }
+
+    .cta-pill {
+      font-size: 12.5px;
+      padding: 0 14px;
+    }
+  }
+
+  .cta-pill:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+    box-shadow: 0 16px 30px -16px rgba(22, 48, 92, 0.95);
+  }
+</style>
+
+<script>
+  const header = document.querySelector("#page-header") as HTMLElement | null;
+  const onScroll = () => header?.classList.toggle("is-stuck", window.scrollY > 8);
+  onScroll();
+  document.addEventListener("scroll", onScroll, { passive: true });
+
+  // 用知乎登录：已登录显示昵称，点击退出；未登录点击授权
+  const btn = document.querySelector("#zhihu-login") as HTMLButtonElement | null;
+  if (btn) {
+    let name: string | null = null;
+    const render = () => {
+      if (name) {
+        btn.dataset.state = "in";
+        btn.textContent = `${name} · 退出`;
+      } else {
+        btn.dataset.state = "out";
+        btn.textContent = "用知乎登录";
+      }
+    };
+    fetch("/api/auth/zhihu/me", { credentials: "same-origin" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d?.loggedIn) name = d.user?.name || "已登录";
+        render();
+      })
+      .catch(() => render());
+    btn.addEventListener("click", () => {
+      location.href = name ? "/api/auth/zhihu/logout" : "/api/auth/zhihu/start";
+    });
+  }
+</script>
