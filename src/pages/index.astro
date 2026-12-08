@@ -21,7 +21,16 @@ const description =
     <title>言外之意 Entrelíneas · 中拉商务沟通</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#F6EED6" />
-    <script is:inline>document.documentElement.classList.add("js");</script>
+    <script is:inline>
+      document.documentElement.classList.add("js");
+      const bg = new URLSearchParams(location.search).get("bg");
+      const BG = ["a", "b", "c", "d", "e", "g1", "g2", "g3"].includes(bg) ? bg : "g1";
+      document.documentElement.dataset.bg = BG;
+      const skin = new URLSearchParams(location.search).get("skin");
+      const PAIR = { g1: "iris", g2: "mist", g3: "celadon" };
+      const SKIN = ["celadon", "rice", "terra", "mist", "iris"].includes(skin) ? skin : PAIR[BG] || "celadon";
+      document.documentElement.dataset.skin = SKIN;
+    </script>
 
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

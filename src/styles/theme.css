@@ -9,4 +9,77 @@
   --c-navy: #16305c;
   --c-blue: #1d4ed8;
   --c-amber: #f5a623;
+  --c-ok: #3f7a54;
+}
+
+/* ============ 配色方案（?skin=celadon|rice|terra|mist，默认 celadon） ============ */
+
+/* 1 青瓷：淡灰绿纸、墨绿主色、淡金点缀 */
+html[data-skin="celadon"] {
+  --c-paper: #e6efe7;
+  --c-card: #fbfdf9;
+  --c-ink: #14251f;
+  --c-ink2: #3f544c;
+  --c-ink3: #6f8479;
+  --c-line: rgba(31, 74, 68, 0.16);
+  --c-navy: #14342f;
+  --c-blue: #1f4a44;
+  --c-amber: #c9a227;
+  --c-ok: #2b6b4f;
+}
+
+/* 2 宣纸：暖灰纸、纯黑墨、赭石点缀 */
+html[data-skin="rice"] {
+  --c-paper: #f1efea;
+  --c-card: #fdfcf9;
+  --c-ink: #1b1b19;
+  --c-ink2: #4c4a45;
+  --c-ink3: #7b786f;
+  --c-line: rgba(60, 54, 40, 0.16);
+  --c-navy: #26241f;
+  --c-blue: #2f2b23;
+  --c-amber: #a8622f;
+  --c-ok: #4c6b4a;
+}
+
+/* 3 陶土：淡赭纸、砖红主色、深蓝点缀（拉美气质） */
+html[data-skin="terra"] {
+  --c-paper: #f4e4d7;
+  --c-card: #fffaf5;
+  --c-ink: #2a1a14;
+  --c-ink2: #5a4034;
+  --c-ink3: #8a6d5c;
+  --c-line: rgba(140, 59, 46, 0.16);
+  --c-navy: #47231b;
+  --c-blue: #8c3b2e;
+  --c-amber: #1f4e79;
+  --c-ok: #6d6a3a;
+}
+
+/* 5 鸢尾（配 g1 蓝紫极光底）：深靛主色、暖橙点缀 */
+html[data-skin="iris"] {
+  --c-paper: #f7f5f0;
+  --c-card: #ffffff;
+  --c-ink: #191631;
+  --c-ink2: #48456a;
+  --c-ink3: #787495;
+  --c-line: rgba(70, 50, 140, 0.16);
+  --c-navy: #251a4d;
+  --c-blue: #5b3fd1;
+  --c-amber: #e08a4a;
+  --c-ok: #3f7a54;
+}
+
+/* 4 雾蓝：冷灰蓝纸、深蓝主色、暖黄点缀 */
+html[data-skin="mist"] {
+  --c-paper: #e7edf5;
+  --c-card: #fdfefe;
+  --c-ink: #16203a;
+  --c-ink2: #46536b;
+  --c-ink3: #78859b;
+  --c-line: rgba(27, 58, 107, 0.16);
+  --c-navy: #142c53;
+  --c-blue: #1b3a6b;
+  --c-amber: #c9822a;
+  --c-ok: #3f7a54;
 }

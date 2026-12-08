@@ -33,27 +33,6 @@ body {
   color: var(--c-ink);
 }
 
-/* 网格渐变底：白 → 淡蓝 → 暖黄 */
-.mesh {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(40% 42% at 82% 6%, rgba(29, 78, 216, 0.2), rgba(29, 78, 216, 0) 68%),
-    radial-gradient(30% 34% at 96% 46%, rgba(96, 165, 250, 0.3), rgba(96, 165, 250, 0) 66%),
-    radial-gradient(44% 46% at 12% 96%, rgba(245, 166, 35, 0.28), rgba(245, 166, 35, 0) 70%),
-    radial-gradient(60% 66% at 0% 0%, #fffdf4, rgba(255, 253, 244, 0) 66%),
-    radial-gradient(52% 54% at 26% 100%, #fffdf4, rgba(255, 253, 244, 0) 62%);
-  filter: blur(14px) saturate(1.02);
-  animation: mesh-drift 30s ease-in-out infinite alternate;
-  -webkit-mask-image: linear-gradient(180deg, #000 68%, rgba(0, 0, 0, 0) 100%);
-  mask-image: linear-gradient(180deg, #000 68%, rgba(0, 0, 0, 0) 100%);
-}
-
-@keyframes mesh-drift {
-  from { transform: translate3d(0, 0, 0) scale(1.02); }
-  to   { transform: translate3d(-1.4%, 1%, 0) scale(1.06); }
-}
 
 /* 卡片依次浮现（对应原来站点里的“三栏扇出”） */
 html.js [data-reveal] {
@@ -72,4 +51,92 @@ html.js [data-reveal].is-in {
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] { opacity: 1; transform: none; transition: none; }
   .mesh { animation: none; }
+}
+
+/* ============ 背景方案（?bg=a|b|c|d|e，默认 b） ============
+   a 稿纸方格   b 纸纹噪点   c 顶部柔光   d 纯色平底   e 网格渐变（旧版） */
+html[data-bg] body {
+  background-color: var(--c-paper);
+  background-attachment: fixed;
+}
+
+html[data-bg="a"] body {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(122, 90, 20, 0.055) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(90deg, rgba(122, 90, 20, 0.055) 0 1px, transparent 1px 26px);
+}
+
+html[data-bg="b"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+html[data-bg="c"] body {
+  background-image:
+    radial-gradient(58% 42% at 50% -6%, rgba(96, 165, 250, 0.24), rgba(96, 165, 250, 0) 70%),
+    radial-gradient(52% 36% at 88% 104%, rgba(245, 166, 35, 0.16), rgba(245, 166, 35, 0) 72%);
+}
+
+html[data-bg="e"] body {
+  background-image:
+    radial-gradient(40% 42% at 82% 6%, rgba(29, 78, 216, 0.2), rgba(29, 78, 216, 0) 68%),
+    radial-gradient(30% 34% at 96% 46%, rgba(96, 165, 250, 0.3), rgba(96, 165, 250, 0) 66%),
+    radial-gradient(44% 46% at 12% 96%, rgba(245, 166, 35, 0.28), rgba(245, 166, 35, 0) 70%),
+    radial-gradient(60% 66% at 0% 0%, #fffdf4, rgba(255, 253, 244, 0) 66%);
+}
+
+/* ============ 极光渐变背景（?bg=g1|g2|g3）============
+   g1 蓝紫→粉（参考「Cloudy」那类 SaaS 首屏）
+   g2 品牌色：雾蓝→淡紫→暖杏
+   g3 青瓷→淡金 */
+html[data-bg^="g"] body {
+  background-color: #f7f5f0;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: 100% 100%;
+}
+
+html[data-bg="g1"] body {
+  background-image:
+    linear-gradient(180deg, rgba(247, 245, 240, 0) 0%, rgba(247, 245, 240, 0.10) 34%, rgba(247, 245, 240, 0.72) 60%, rgba(247, 245, 240, 0.95) 78%, rgba(247, 245, 240, 0.99) 90%),
+    radial-gradient(64% 46% at 6% -8%, rgba(104, 68, 232, 0.58), rgba(110, 76, 226, 0) 62%),
+    radial-gradient(58% 42% at 92% -6%, rgba(255, 112, 148, 0.52), rgba(255, 128, 160, 0) 60%),
+    radial-gradient(50% 34% at 58% 6%, rgba(255, 200, 150, 0.52), rgba(255, 206, 158, 0) 66%);
+}
+
+html[data-bg="g2"] body {
+  background-image:
+    linear-gradient(180deg, rgba(247, 245, 240, 0) 0%, rgba(247, 245, 240, 0.10) 34%, rgba(247, 245, 240, 0.72) 60%, rgba(247, 245, 240, 0.95) 78%, rgba(247, 245, 240, 0.99) 90%),
+    radial-gradient(60% 44% at 4% -6%, rgba(90, 132, 205, 0.40), rgba(96, 140, 205, 0) 62%),
+    radial-gradient(56% 40% at 94% -4%, rgba(150, 122, 214, 0.36), rgba(158, 132, 214, 0) 62%),
+    radial-gradient(48% 32% at 55% 8%, rgba(245, 196, 140, 0.46), rgba(245, 196, 140, 0) 66%);
+}
+
+html[data-bg="g3"] body {
+  background-image:
+    linear-gradient(180deg, rgba(247, 245, 240, 0) 0%, rgba(247, 245, 240, 0.10) 34%, rgba(247, 245, 240, 0.72) 60%, rgba(247, 245, 240, 0.95) 78%, rgba(247, 245, 240, 0.99) 90%),
+    radial-gradient(60% 44% at 4% -6%, rgba(104, 152, 134, 0.40), rgba(112, 158, 140, 0) 62%),
+    radial-gradient(54% 38% at 92% -4%, rgba(198, 186, 138, 0.40), rgba(206, 196, 150, 0) 62%),
+    radial-gradient(46% 30% at 55% 8%, rgba(226, 214, 176, 0.50), rgba(226, 214, 176, 0) 66%);
+}
+
+/* 极光底上：卡片改成略带通透，压在渐变上更像浮起来的白纸 */
+html[data-bg^="g"] .bg-card {
+  background-color: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(6px) saturate(1.02);
+}
+
+html[data-bg^="g"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
 }

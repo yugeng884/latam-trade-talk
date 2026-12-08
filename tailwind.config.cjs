@@ -18,6 +18,7 @@ module.exports = {
         navy: "var(--c-navy)",
         blue: "var(--c-blue)",
         amber: "var(--c-amber)",
+        ok: "var(--c-ok)",
       },
       backgroundColor: { default: "var(--c-paper)", offset: "var(--c-card)" },
       textColor: { default: "var(--c-ink)", offset: "var(--c-ink2)" },

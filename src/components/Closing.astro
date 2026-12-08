@@ -2,7 +2,6 @@
 ---
 
 <section class="relative overflow-hidden px-5 py-20 sm:px-8 sm:py-28">
-  <div class="glow"></div>
   <div class="relative mx-auto max-w-2xl text-center">
     <h2 class="title-serif text-[clamp(28px,4.4vw,46px)] font-bold leading-tight text-ink">
       生意是<span class="mark-blue">先听懂</span>，再谈成。
@@ -13,16 +12,6 @@
 </section>
 
 <style>
-  .glow {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background:
-      radial-gradient(52% 62% at 50% -6%, rgba(96, 165, 250, 0.22), rgba(96, 165, 250, 0) 64%),
-      radial-gradient(46% 56% at 84% 106%, rgba(245, 166, 35, 0.18), rgba(245, 166, 35, 0) 68%);
-    filter: blur(10px);
-  }
-
   .cta {
     display: inline-flex;
     align-items: center;
@@ -31,7 +20,7 @@
     margin-top: 28px;
     padding: 0 30px;
     border-radius: 999px;
-    background: linear-gradient(180deg, #2f5c97, var(--c-navy));
+    background: linear-gradient(180deg, var(--c-blue), var(--c-navy));
     color: #fff;
     font-size: 14.5px;
     font-weight: 600;
