@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang='zh-CN'>
+<html lang='zh-CN' class='cloudy'>
 <head>
 <meta charset='utf-8'>
 <meta name='viewport' content='width=device-width,initial-scale=1'>
@@ -303,6 +303,9 @@ header{position:sticky;top:0;z-index:100;background:#0F1117ee;
 </style>
 <link rel='stylesheet' href='app-theme.css'>
 <link rel='stylesheet' href='skin-2026.css'>
+<link rel='stylesheet' href='cloudy.css'>
+<link rel="stylesheet" href="/motion.css">
+<script defer src="/motion.js"></script>
 </head>
 <body>
 <header>
@@ -314,6 +317,7 @@ header{position:sticky;top:0;z-index:100;background:#0F1117ee;
 <div id='view-chat' class='view on'>
 <div id='buyerStrip'></div>
 <section id='screen-input' class='screen active'>
+<h1 class='desk-title'><small>ENTRELÍNEAS　/　ES · PT</small>解读客户来信</h1>
 <div class='row' style='margin-bottom:12px'><div>模式：<span class='seg-ctl'><button id='mMail' class='on' type='button'>翻译邮件</button><button id='mChat' type='button'>翻译对话</button></span></div><span class='sub' id='modeTip' style='margin:0'>单封邮件，分析完即结束</span></div>
 <div class='panel' id='chatBox' style='display:none;margin-bottom:16px'>
 <div class='row'><h2 style='margin:0'>对话记录 <span class='sub' id='chatCount' style='margin:0'></span></h2><div><button class='ghost' id='addMine' type='button'>把输入框内容记为我方已发</button> <button class='ghost' id='endChat' type='button'>结束对话</button></div></div>

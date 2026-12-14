@@ -45,9 +45,20 @@ const description =
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://www.latamtalk.online/og-cover.png" />
+    <link rel="stylesheet" href="/motion.css" />
+    <script is:inline defer src="/motion.js"></script>
   </head>
 
   <body class="min-h-full overflow-x-hidden">
+    <style is:global>
+      html[data-bg='c1'] body {background:#fff!important;--c-ink:#1c1817;--c-blue:#594ffe;--c-amber:#fb611f;--c-btn:#1c1817;--c-ink3:#645e60}
+      #page-header nav a.nav-pill{background:none;border:none;box-shadow:none;color:#1c1817;font-weight:600;min-width:auto}
+      #page-header a:first-child .title-serif:before{content:'✽';color:#fb611f;font:26px/1 sans-serif;margin-right:7px}
+      main section[id]{scroll-margin-top:96px}
+      main :is(h2,h3).title-serif{font-family:inherit;letter-spacing:-.035em}
+      #how ol>li>span:first-child{background:#fff;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;color:#594ffe;font:700 15px Inter,sans-serif;letter-spacing:0}
+      @media(max-width:420px){#page-header>div{padding-inline:9px;gap:4px}#page-header .nav-pill,#page-header .cta-pill{padding-inline:8px;font-size:12px}#page-header .title-serif{font-size:16px}}
+    </style>
     <Header />
     <main>
       <Splash />

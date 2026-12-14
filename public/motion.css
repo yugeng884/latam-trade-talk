@@ -1,0 +1,26 @@
+/* Feedback uses independent layers; leave the original transforms intact. */
+@media (prefers-reduced-motion:no-preference) {
+  :is(.pitch a:first-of-type,.cta-pill,.btn-primary,.btn.solid,#go,.bw-primary,#tour button) {
+    position:relative; isolation:isolate; overflow:hidden;
+  }
+  :is(.pitch a:first-of-type,.cta-pill,.btn-primary,.btn.solid,#go,.bw-primary,#tour button)::before {
+    content:''; position:absolute; inset:0; pointer-events:none; z-index:-1;
+    background:linear-gradient(110deg,#4532c9,#6354fa);clip-path:circle(0% at 10% 100%);
+    transition:clip-path .42s cubic-bezier(.22,.7,.23,1);
+  }
+  :is(.pitch a:first-of-type,.cta-pill,.btn-primary,.btn.solid,#go,.bw-primary,#tour button):is(:hover,:focus-visible):not(:disabled)::before {clip-path:circle(150% at 10% 100%)}
+  :is(.pitch a,.cta-pill,.btn.solid,.btn-primary)>span{display:inline-block;transition:translate .25s ease}
+  :is(.pitch a,.cta-pill,.btn.solid,.btn-primary):is(:hover,:focus-visible)>span{translate:4px 0}
+  :is(.mainnav button,.seg-ctl button,.bw-button,.ghost,.nav-pill,.cta-pill,.pitch a,.btn,#go):active:not(:disabled){scale:.97}
+  .cloud-halo{position:relative;isolation:isolate}
+  .cloud-halo::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(190px circle at var(--mx) var(--my),#8874ff21,transparent);box-shadow:inset 0 0 0 1px #7960ff44;opacity:0;transition:opacity .24s}
+  .cloud-halo:hover::after{opacity:1}
+  .cloud-chart .bars i{transform-origin:bottom;animation:bar-rise .72s cubic-bezier(.18,.76,.28,1) backwards}
+  .cloud-chart .bars div:nth-child(2) i{animation-delay:.09s}
+  .cloud-chart .bars div:nth-child(3) i{animation-delay:.18s}
+  @keyframes bar-rise{from{transform:scaleY(.04);opacity:.25}}
+  @keyframes cloud-wave{from{transform:scale(.04);opacity:.55}to{transform:scale(1);opacity:0}}
+  .cloud-wave{position:fixed;z-index:2147483646;pointer-events:none;overflow:hidden}
+  .cloud-wave i{position:absolute;border-radius:50%;background:#b8aaff99;animation:cloud-wave .42s ease-out forwards}
+}
+@media(prefers-reduced-motion:reduce){html.scroll-smooth{scroll-behavior:auto}}

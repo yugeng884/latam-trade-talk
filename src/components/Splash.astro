@@ -1,206 +1,63 @@
 ---
+// Adapted from Aymu Cloudy / hero-home, MIT (public/cloudy-license.txt).
+const routes = ['México','Argentina','Chile','Colombia','Perú','Uruguay'];
 ---
-
-<section class="relative overflow-hidden px-5 pb-16 pt-28 sm:px-8 sm:pb-24 sm:pt-32">
-
-  <div class="relative mx-auto grid max-w-[1180px] items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
-    <div>
-      <p class="flex items-center gap-3 text-xs tracking-[0.18em] text-ink3">
-        <span class="h-[2px] w-6 bg-amber"></span>
-        中拉商务沟通 · ZH ⇄ ES / PT
-      </p>
-
-      <h1 class="title-serif mt-6 font-bold leading-[1.14] text-[clamp(38px,6.4vw,66px)] text-ink">
-        读懂<span class="mark-blue">言外之意</span>，<br />回得有分寸。
-      </h1>
-
-      <p class="mt-6 max-w-[34em] text-[15.5px] leading-[1.95] text-ink2 sm:text-[16.5px]">
-        拉美客户的邮件和 WhatsApp 消息贴进来，30 秒拆出他
-        <b class="mark-amber">真正在说什么</b>——哪句是嫌贵，哪句是拖延，哪句其实已经是拒绝——再给三套能直接发出去的回复。
-      </p>
-
-      <div class="mt-8 flex flex-wrap items-center gap-3">
-        <a class="btn-primary" href="/app.html">进入工作台 <span aria-hidden="true">→</span></a>
-        <a class="btn-ghost" href="/intro.html#sample">先看一封还价邮件</a>
-      </div>
-
-      <p class="mt-5 text-xs text-ink3">免注册 · 记录只留在你自己的浏览器里 · 西班牙语完整支持，葡萄牙语（巴西）可用</p>
+<section class="wash">
+  <div class="stage">
+    <div class="pitch" data-reveal>
+      <span class="caption">中拉商务沟通　 /　 ES · PT</span>
+      <h1>读懂拉美客户的<br/>言外之意，<br/>回得有分寸。</h1>
+      <p>把邮件或 WhatsApp 消息贴进来。逐句看懂客户在谈什么，算清让价空间，再用西语或葡语回复。</p>
+      <a href="/app.html">开始分析 <span aria-hidden="true">↗</span></a>
+      <a class="example" href="/intro.html#sample">看还价示例 →</a>
     </div>
-
-    <div class="collage" data-reveal style="--d:120ms">
-      <article class="cf f1">
-        <h4>客户来信 · 墨西哥 · 还价</h4>
-        <p class="es">El precio nos parece <mark>muy caro</mark> para el volumen de 2.000 unidades. Nuestro objetivo es 10 USD por pieza. <mark>Ahorita</mark> lo vemos con el jefe y le avisamos antes de fin de mes.</p>
-      </article>
-      <article class="cf f2">
-        <h4>读到</h4>
-        <div class="kv"><span>判断</span><b>嫌贵，但不是拒绝</b></div>
-        <div class="kv"><span>动作</span><span>别先动价格，先锁量</span></div>
-        <div class="chips"><i>议价</i><i class="p">还价 · 目标价 10</i><i>月末口头预期</i></div>
-      </article>
-      <article class="cf f3">
-        <h4>三套回复 · 已选「置换」</h4>
-        <p class="es">Podemos ofrecer 11.0 USD si confirman el pedido con pago T/T completo. Con eso adelantamos la producción y les entregamos antes de fin de mes.</p>
-      </article>
+    <div class="art" data-reveal style="--d:140ms">
+      <div class="float">
+        <article class="report">
+          <small>墨西哥　/　询价示例</small>
+          <h2>订单报价 <em>USD / 件</em></h2>
+          <div class="bars">{['保本价','目标价','我方报价'].map((label,i)=><div><b>${[9,10,12][i]}</b><i style={`height:${[41,64,110][i]}px`}></i>{label}</div>)}</div>
+        </article>
+        <img class="suit" src="/cloudy-suit.jpg" alt="" />
+        <img class="navy" src="/cloudy-navy.jpg" alt="" />
+        <article class="deal">
+          <small>还价幅度 · 2,000 件</small>
+          <div class="gauge"><strong>16.7%</strong></div>
+          <p lang="es">“Nuestro objetivo es <mark>10 USD</mark> por pieza.”</p>
+          <a href="#replies">对比三种回法 ↗</a>
+        </article>
+      </div>
     </div>
   </div>
 </section>
-
+<div class="markets"><p>覆盖 9 个拉美国家的用语差异 · 部分市场</p><div>{routes.map(name=><span>{name}</span>)}</div></div>
+<script>
+ const art = document.querySelector<HTMLElement>('.float');
+ if (art) {
+   const motion=matchMedia('(prefers-reduced-motion: reduce)');
+   const drift=()=>art.style.setProperty('--shift',`${motion.matches?0:Math.min(scrollY*.065,42)}px`);
+   motion.addEventListener('change',drift); window.addEventListener('scroll',drift,{passive:true}); drift();
+ }
+</script>
 <style>
-  .collage {
-    position: relative;
-    height: 404px;
-  }
-
-  .cf {
-    position: absolute;
-    margin: 0;
-    padding: 14px 16px;
-    border-radius: 18px;
-    background: var(--c-card);
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    box-shadow:
-      0 30px 60px -36px rgba(58, 38, 110, 0.45),
-      0 2px 6px rgba(58, 38, 110, 0.05);
-  }
-
-  .f1 {
-    top: 0;
-    left: 0;
-    width: 70%;
-    transform: rotate(-4deg);
-  }
-
-  .f2 {
-    top: 136px;
-    right: 0;
-    width: 62%;
-    transform: rotate(2.6deg);
-  }
-
-  .f3 {
-    top: 268px;
-    left: 4%;
-    width: 68%;
-    transform: rotate(-1.4deg);
-  }
-
-  .cf h4 {
-    margin: 0 0 7px;
-    font-size: 10.5px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--c-ink3);
-  }
-
-  .cf .es {
-    margin: 0;
-    font-family: Constantia, Georgia, "Times New Roman", serif;
-    font-size: 13px;
-    line-height: 1.62;
-    color: var(--c-ink);
-  }
-
-  .cf mark {
-    background: linear-gradient(180deg, transparent 62%, rgba(255, 214, 102, 0.8) 62%);
-    color: inherit;
-    font-weight: 600;
-  }
-
-  .cf .kv {
-    display: flex;
-    gap: 9px;
-    align-items: baseline;
-    margin-top: 6px;
-    font-size: 12.5px;
-    color: var(--c-ink2);
-  }
-
-  .cf .kv > span:first-child {
-    color: var(--c-ink3);
-    min-width: 28px;
-  }
-
-  .cf .kv b {
-    color: var(--c-ok);
-  }
-
-  .cf .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 9px;
-  }
-
-  .cf .chips i {
-    display: inline-flex;
-    align-items: center;
-    height: 23px;
-    padding: 0 10px;
-    border-radius: 999px;
-    background: #f4f2fb;
-    color: #5b4b8a;
-    font-size: 11.5px;
-    font-style: normal;
-  }
-
-  .cf .chips i.p {
-    background: #fff1e8;
-    color: #a75a2a;
-  }
-
-  @media (max-width: 1023px) {
-    .collage {
-      height: auto;
-      display: grid;
-      gap: 12px;
-    }
-
-    .cf {
-      position: static;
-      width: auto !important;
-      transform: none !important;
-    }
-  }
-
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    height: 46px;
-    padding: 0 26px;
-    border-radius: 999px;
-    background: var(--c-btn);
-    color: #fff;
-    font-size: 14.5px;
-    font-weight: 600;
-    text-decoration: none;
-    box-shadow: 0 16px 30px -18px rgba(22, 48, 92, 0.95);
-    transition: transform 0.18s, filter 0.2s;
-  }
-
-  .btn-primary:hover {
-    transform: translateY(-1px);
-    filter: brightness(1.07);
-  }
-
-  .btn-ghost {
-    display: inline-flex;
-    align-items: center;
-    height: 46px;
-    padding: 0 24px;
-    border-radius: 999px;
-    border: 1px solid rgba(17, 28, 46, 0.14);
-    background: rgba(255, 255, 255, 0.66);
-    color: var(--c-ink);
-    font-size: 14.5px;
-    text-decoration: none;
-    transition: background 0.2s, border-color 0.2s, transform 0.18s;
-  }
-
-  .btn-ghost:hover {
-    background: #fff;
-    border-color: rgba(29, 78, 216, 0.3);
-    transform: translateY(-1px);
-  }
+.wash{position:relative;isolation:isolate;overflow:hidden;color:#1c1817;background:radial-gradient(29% 47% at 98% 48%,#a3a6ff,#bdb9f8 42%,transparent),radial-gradient(32% 60% at 58% 95%,#ec8593,transparent),radial-gradient(ellipse 41% 72% at 92% 60%,#fbe7ec 80%,#f6aab6 89%,transparent),radial-gradient(42% 55% at 48% 8%,#f9ebfd,transparent),#fcf3f3}
+.wash:after{content:'';position:absolute;inset:76% 0 -1px;background:white;clip-path:polygon(100% 0,100% 100%,0 100%);z-index:-1}
+.stage{width:min(89%,1180px);margin:auto;display:grid;grid-template-columns:46% 54%;align-items:center;padding:150px 0 138px}
+.caption{font-size:12px;letter-spacing:.1em;background:#ffffffa8;border-radius:25px;padding:8px 16px;font-weight:600}
+h1{margin:32px 0 20px;font-size:clamp(44px,4.7vw,69px);letter-spacing:-.045em;line-height:1.15;font-weight:750}
+.pitch p{color:#4f4b48;line-height:1.85;max-width:26em;margin-bottom:30px;font-size:17px}
+.pitch a{display:inline-flex;align-items:center;gap:24px;background:#1c1817;color:white;border-radius:50px;padding:16px 26px;font-weight:600;text-decoration:none;transition:transform .25s}
+.pitch a:hover{transform:translateY(-3px)}.pitch .example{background:none;color:inherit;font-size:14px;padding:14px}
+.art{container-type:inline-size}.float{position:relative;aspect-ratio:1.28;font-size:clamp(12px,2.45cqw,16px)}
+article,img{position:absolute;box-shadow:0 18px 50px #4b22351a,0 3px 8px #4b223509;border-radius:1.35em;background:white}
+article{padding:4.4%;transition:scale .3s}article:hover{scale:1.035;z-index:3}small{color:#665f5d;font-size:.84em}h2{font-size:1.32em;font-weight:700;margin:.55em 0}em{font-size:.56em;font-style:normal;color:#70686a;font-weight:500}
+.report{width:54%;left:5%;top:4%;transform:translateY(var(--shift,0px)) rotate(-8deg)}
+.bars{display:flex;align-items:end;justify-content:space-around;text-align:center;background:repeating-linear-gradient(transparent 0 32px,#f1edf4 32px 33px);font-size:.82em;color:#58545e}.bars i{display:block;width:3.2em;background:#e4deff;margin:6px auto;border-radius:7px 7px 2px 2px}.bars div:nth-child(2) i{background:#fb611f}.bars div:last-child i{background:#594ffe}.bars b{color:#1c1817;font-size:1.25em}
+.deal{width:45%;right:1%;top:35%;transform:translateY(calc(-1 * var(--shift,0px))) rotate(8deg)}.deal p{font-size:.96em;line-height:1.45;margin:1em 0}.deal mark{background:#ffe1ca}.deal a{font-size:.86em;color:#5043db;font-weight:650}
+.gauge{position:relative;margin:1.2em auto 0;width:86%;aspect-ratio:2;overflow:hidden;text-align:center}.gauge:before{content:'';position:absolute;inset:0 0 -100%;border-radius:50%;background:conic-gradient(from 270deg,#fb611f 30deg,#eeeaff 30deg);mask:radial-gradient(closest-side,transparent 76%,black 77%)}strong{position:absolute;inset:auto 0 0;font-size:2em;line-height:1.1;letter-spacing:-.05em}
+img{width:16%;border:4px solid white;animation:bob 6s ease-in-out infinite alternate}.suit{right:15%;top:2%;rotate:10deg}.navy{left:26%;top:73%;rotate:-11deg;animation-delay:-3s}@keyframes bob{to{translate:0 -12px}}
+.markets{text-align:center;font-size:14px;color:#676067;padding:38px 5% 0}.markets div{max-width:1040px;margin:28px auto 0;display:grid;grid-template-columns:repeat(6,1fr);gap:18px;color:#39353c;font-weight:750;font-size:clamp(18px,2vw,28px);letter-spacing:-.05em}.markets span:nth-child(even){font-family:Georgia,serif;font-style:italic}
+@media(max-width:980px){.stage{grid-template-columns:1fr;text-align:center;padding:120px 0 80px;gap:44px}.pitch p{margin:0 auto 23px}.art{width:min(100%,560px);margin:auto;text-align:left}.wash:after{top:92%}.markets div{grid-template-columns:repeat(3,1fr)}.wash{background:radial-gradient(80% 35% at 98% 70%,#afa7ff,transparent),linear-gradient(160deg,#fcf3f3,#f9ebfd 38%,#f6aab6)}}
+@media(max-width:550px){.stage{width:92%;padding:110px 0 55px}.pitch p{font-size:15px;padding:0 10px}.pitch a{font-size:14px;padding:13px 16px;gap:12px}h1{font-size:11vw}.float{aspect-ratio:1.02}.bars i{width:2em;max-height:19vw}.bars div:first-child i{max-height:8vw}.bars div:nth-child(2) i{max-height:13vw}.report{left:2%;width:56%}.deal{width:48%;right:3%;top:38%}.navy{top:69%;left:20%}.gauge strong{font-size:1.6em}.markets div{gap:12px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){img{animation:none}article,.pitch a{transition:none}}
 </style>
